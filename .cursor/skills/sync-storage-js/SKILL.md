@@ -12,6 +12,9 @@ description: >-
 
 - Do **not** finalize test-result status via `PUT /api/v2/testResults/{id}`. Finals = Work X / send-test-result.
 - Prefer port bump (`preferred .. +SYNC_STORAGE_PORT_MAX_BUMP`) over fail-fast / silent “no sync-storage” when the preferred port has another `testRunId` or start/register loses a race.
+- After `/register`: **keep-alive** every ~25s; stop on `completed` / teardown. Quiet generic keep-alive 404 (only WARN on `Worker not found`).
+- Pin sync-storage to **0.4.x** with `/keep_alive` + `/health.testRunId` (`v0.4.2` main; TMS 6.0: `v0.4.3-tms-6.0`).
+- Docs: `sync-storage-adapter-compat.md`, `sync-storage-0.4-cross-adapter-guide.md`, port-bump + verification checklist.
 
 ## Process exit / kill — do not reintroduce CI regressions
 
