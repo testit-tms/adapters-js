@@ -194,10 +194,12 @@ Env: `SYNC_STORAGE_PORT`, `SYNC_STORAGE_PORT_MAX_BUMP`.
 
 ## 7. JavaScript status (adapters-js)
 
-Implemented in `testit-js-commons` `SyncStorageRunner`:
+Implemented in `testit-js-commons` `SyncStorageRunner` (see also [sync-storage-adapter-compat.md](./sync-storage-adapter-compat.md), [sync-storage-0.4-cross-adapter-guide.md](./sync-storage-0.4-cross-adapter-guide.md)):
 
 - Port loop `preferred .. +SYNC_STORAGE_PORT_MAX_BUMP` (default **10**); foreign id → next; same id → attach.
 - Start/register race → cleanup failed spawn + next port (no silent no-SS while ports remain).
+- **Keep-alive** `POST /keep_alive` every 25s after register; stop on `completed` / `completeProcessing`; quiet generic 404.
+- Pin SS floor **`v0.4.3-tms-6.0`** (needs `/keep_alive` + `/health.testRunId`).
 - Spawn uses `detached: true` + `unref`; **no** `process.on('exit')` kill/wait.
 - Work X wait stays in adapter teardown: `completeProcessing()` → `/wait-completion` (and force fallback).
 - `/health.testRunId` read via raw HTTP (bundled HealthStatus model may omit the field).

@@ -1,6 +1,6 @@
 import { createWriteStream, existsSync, mkdirSync } from "fs";
 import { chmod } from "fs/promises";
-import { get as httpGet } from "http";
+import { get as httpGet, request as httpRequest } from "http";
 import { get } from "https";
 import { join } from "path";
 import { arch, platform } from "process";
@@ -21,7 +21,8 @@ type PortAction = "START_NEW" | "ATTACH" | "TRY_NEXT";
 const SyncStorageClient = require("../../sync-storage/dist/index");
 
 export class SyncStorageRunner implements ISyncStorageRunner {
-  private static readonly VERSION = "v0.3.12-tms-5.8";
+  /** Floor+channel: binary must expose /keep_alive and /health.testRunId (0.4.x). */
+  private static readonly VERSION = "v0.4.3-tms-6.0";
   private static readonly STARTUP_TIMEOUT_MS = 30000;
   private static readonly STARTUP_POLL_MS = 1000;
   private static readonly PROCESS_WARMUP_MS = 2000;
@@ -29,6 +30,8 @@ export class SyncStorageRunner implements ISyncStorageRunner {
   private static readonly RETRY_COUNT = 3;
   private static readonly IN_PROGRESS_POLL_MS = 200;
   private static readonly DEFAULT_PORT_MAX_BUMP = 10;
+  private static readonly KEEP_ALIVE_INTERVAL_MS = 25000;
+  private static readonly KEEP_ALIVE_TIMEOUT_MS = 5000;
   private static readonly REPO_BASE =
     "https://github.com/testit-tms/sync-storage-public/releases/download";
 
@@ -42,6 +45,7 @@ export class SyncStorageRunner implements ISyncStorageRunner {
   private inProgressPublishing = false;
   private running = false;
   private syncStorageProcess?: ChildProcess;
+  private keepAliveTimer?: ReturnType<typeof setInterval>;
   private healthApi: any;
   private workersApi: any;
   private testResultsApi: any;
@@ -209,6 +213,7 @@ export class SyncStorageRunner implements ISyncStorageRunner {
         SyncStorageRunner.RETRY_COUNT
       );
       this.isMaster = Boolean(response?.is_master);
+      this.startKeepAlive();
       return true;
     } catch (error) {
       logger.warn(`Sync storage register failed on port ${this.port}: ${error}`);
@@ -336,12 +341,17 @@ export class SyncStorageRunner implements ISyncStorageRunner {
         async () => this.workersApi.setWorkerStatusPost(request),
         SyncStorageRunner.RETRY_COUNT
       );
+      if (status === "completed") {
+        // Stop keep-alive only — do not wait-completion here (multi-suite mid-run).
+        this.stopKeepAlive();
+      }
     } catch (error) {
       logger.warn(`Sync storage set worker status failed: ${error}`);
     }
   }
 
   public async completeProcessing(): Promise<void> {
+    this.stopKeepAlive();
     if (!this.running || !this.isMaster) {
       return;
     }
@@ -364,6 +374,74 @@ export class SyncStorageRunner implements ISyncStorageRunner {
     } catch (error) {
       logger.warn(`Sync storage completion failed: ${error}`);
     }
+  }
+
+  private startKeepAlive(): void {
+    this.stopKeepAlive();
+    this.keepAliveTimer = setInterval(() => {
+      void this.sendKeepAlive();
+    }, SyncStorageRunner.KEEP_ALIVE_INTERVAL_MS);
+    // Do not keep the event loop alive solely for keep-alive.
+    this.keepAliveTimer.unref?.();
+  }
+
+  private stopKeepAlive(): void {
+    if (this.keepAliveTimer) {
+      clearInterval(this.keepAliveTimer);
+      this.keepAliveTimer = undefined;
+    }
+  }
+
+  private sendKeepAlive(): Promise<void> {
+    return new Promise((resolve) => {
+      const payload = JSON.stringify({
+        pid: this.workerPid,
+        testRunId: this.testRunId,
+      });
+      const requestOptions = {
+        hostname: "localhost",
+        port: Number(this.port),
+        path: "/keep_alive",
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Content-Length": Buffer.byteLength(payload),
+        },
+        timeout: SyncStorageRunner.KEEP_ALIVE_TIMEOUT_MS,
+      };
+      const httpReq = httpRequest(requestOptions, (res) => {
+        let body = "";
+        res.on("data", (chunk) => {
+          body += chunk;
+        });
+        res.on("end", () => {
+          if (res.statusCode === 404) {
+            if (body.includes("Worker not found")) {
+              logger.warn(`keep_alive: worker not found (pid=${this.workerPid})`);
+            } else {
+              logger.debug(
+                `keep_alive endpoint unavailable (HTTP 404, pid=${this.workerPid})`
+              );
+            }
+          } else if (res.statusCode && res.statusCode >= 400) {
+            logger.debug(
+              `keep_alive failed: HTTP ${res.statusCode} (pid=${this.workerPid})`
+            );
+          }
+          resolve();
+        });
+      });
+      httpReq.on("error", (err) => {
+        logger.debug(`keep_alive failed for pid=${this.workerPid}: ${err}`);
+        resolve();
+      });
+      httpReq.on("timeout", () => {
+        httpReq.destroy();
+        resolve();
+      });
+      httpReq.write(payload);
+      httpReq.end();
+    });
   }
 
   private async healthcheck(): Promise<boolean> {
@@ -451,6 +529,7 @@ export class SyncStorageRunner implements ISyncStorageRunner {
   }
 
   private cleanupFailedSpawn(): void {
+    this.stopKeepAlive();
     this.running = false;
     this.isMaster = false;
     if (this.syncStorageProcess && !this.syncStorageProcess.killed) {

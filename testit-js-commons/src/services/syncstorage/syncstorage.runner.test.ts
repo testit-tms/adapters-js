@@ -165,4 +165,28 @@ describe("SyncStorageRunner", () => {
     expect(ok).toBe(false);
     expect(internal.testResultsApi.inProgressTestResultPost).not.toHaveBeenCalled();
   });
+
+  it("starts keep-alive after register and stops on completed", async () => {
+    const runner = new SyncStorageRunner("run-1", makeConfig());
+    const internal = runner as any;
+    internal.healthcheck = jest.fn().mockResolvedValue(true);
+    internal.fetchHealthTestRunId = jest.fn().mockResolvedValue("run-1");
+    internal.workersApi = {
+      registerPost: jest.fn().mockResolvedValue({ is_master: true }),
+      setWorkerStatusPost: jest.fn().mockResolvedValue({}),
+    };
+    internal.setWorkerStatusRequestModel = { constructFromObject: (obj: any) => obj };
+    const startKa = jest.spyOn(internal, "startKeepAlive");
+    const stopKa = jest.spyOn(internal, "stopKeepAlive");
+
+    await runner.start();
+    expect(startKa).toHaveBeenCalled();
+
+    await runner.setWorkerStatus("completed");
+    expect(stopKa).toHaveBeenCalled();
+  });
+
+  it("pins sync-storage to 0.4.x with keep_alive support", () => {
+    expect((SyncStorageRunner as any).VERSION).toMatch(/^v0\.4\./);
+  });
 });
