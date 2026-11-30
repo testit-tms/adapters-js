@@ -8,6 +8,7 @@ import { spawn, ChildProcess } from "child_process";
 import { AdapterConfig } from "../../common";
 import { isSyncStorageDebug } from "../../common/utils";
 import { ISyncStorageRunner, TestResultCutModel, WorkerStatus } from "./syncstorage.type";
+import { resolveLatest } from "./syncstorage.release-resolver";
 import logger from "../../logger";
 
 type RegisterResponse = {
@@ -21,8 +22,8 @@ type PortAction = "START_NEW" | "ATTACH" | "TRY_NEXT";
 const SyncStorageClient = require("../../sync-storage/dist/index");
 
 export class SyncStorageRunner implements ISyncStorageRunner {
-  /** Floor: binary must expose /keep_alive and /health.testRunId (0.4.x). */
-  private static readonly VERSION = "v0.4.2";
+  /** Floor: newest patch on the same major.minor + channel is resolved at download. */
+  private static readonly VERSION = "v0.4.3";
   private static readonly STARTUP_TIMEOUT_MS = 30000;
   private static readonly STARTUP_POLL_MS = 1000;
   private static readonly PROCESS_WARMUP_MS = 2000;
@@ -46,6 +47,7 @@ export class SyncStorageRunner implements ISyncStorageRunner {
   private running = false;
   private syncStorageProcess?: ChildProcess;
   private keepAliveTimer?: ReturnType<typeof setInterval>;
+  private resolvedVersion?: string;
   private healthApi: any;
   private workersApi: any;
   private testResultsApi: any;
@@ -553,16 +555,24 @@ export class SyncStorageRunner implements ISyncStorageRunner {
     return false;
   }
 
+  private async resolvedSyncStorageVersion(): Promise<string> {
+    if (!this.resolvedVersion) {
+      this.resolvedVersion = await resolveLatest(SyncStorageRunner.VERSION);
+    }
+    return this.resolvedVersion;
+  }
+
   private async prepareExecutable(): Promise<string> {
     const cachesDir = join(process.cwd(), "build", ".caches");
     if (!existsSync(cachesDir)) {
       mkdirSync(cachesDir, { recursive: true });
     }
 
-    const fileName = this.getBinaryName();
+    const version = await this.resolvedSyncStorageVersion();
+    const fileName = this.getBinaryName(version);
     const targetPath = join(cachesDir, fileName);
     if (!existsSync(targetPath)) {
-      const url = `${SyncStorageRunner.REPO_BASE}/${SyncStorageRunner.VERSION}/${fileName}`;
+      const url = `${SyncStorageRunner.REPO_BASE}/${version}/${fileName}`;
       await this.downloadFile(url, targetPath);
     }
 
@@ -572,11 +582,11 @@ export class SyncStorageRunner implements ISyncStorageRunner {
     return targetPath;
   }
 
-  private getBinaryName(): string {
+  private getBinaryName(version: string): string {
     const osPart = this.getOsPart();
     const archPart = this.getArchPart();
     const ext = osPart === "windows" ? ".exe" : "";
-    return `syncstorage-${SyncStorageRunner.VERSION}-${osPart}_${archPart}${ext}`;
+    return `syncstorage-${version}-${osPart}_${archPart}${ext}`;
   }
 
   private getOsPart(): string {
