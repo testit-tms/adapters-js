@@ -22,7 +22,7 @@ const SyncStorageClient = require("../../sync-storage/dist/index");
 
 export class SyncStorageRunner implements ISyncStorageRunner {
   /** Floor: binary must expose /keep_alive and /health.testRunId (0.4.x). */
-  private static readonly VERSION = "v0.4.2";
+  private static readonly VERSION = "v0.4.3";
   private static readonly STARTUP_TIMEOUT_MS = 30000;
   private static readonly STARTUP_POLL_MS = 1000;
   private static readonly PROCESS_WARMUP_MS = 2000;
