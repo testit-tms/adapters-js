@@ -7,8 +7,8 @@ export type SyncStorageVersionConstraint = {
   raw: string;
 };
 
-const TAG =
-  /^v?(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)(?:-tms-(?<tms>[\d.]+))?$/;
+// Numbered groups: tsconfig target is es2016 (no named capturing groups).
+const TAG = /^v?(\d+)\.(\d+)\.(\d+)(?:-tms-([\d.]+))?$/;
 
 export function parseVersionConstraint(tag: string): SyncStorageVersionConstraint {
   const trimmed = String(tag ?? "").trim();
@@ -16,15 +16,15 @@ export function parseVersionConstraint(tag: string): SyncStorageVersionConstrain
     throw new Error("Sync Storage version is empty");
   }
   const match = TAG.exec(trimmed);
-  if (!match?.groups) {
+  if (!match) {
     throw new Error(`Unsupported Sync Storage version: ${trimmed}`);
   }
   const raw = trimmed.startsWith("v") ? trimmed : `v${trimmed}`;
   return {
-    major: Number(match.groups.major),
-    minor: Number(match.groups.minor),
-    patch: Number(match.groups.patch),
-    tmsChannel: match.groups.tms ?? "",
+    major: Number(match[1]),
+    minor: Number(match[2]),
+    patch: Number(match[3]),
+    tmsChannel: match[4] ?? "",
     raw,
   };
 }
