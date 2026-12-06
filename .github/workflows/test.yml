@@ -323,10 +323,10 @@ jobs:
       - name: Validate Again (update)
         run: |
           export TMS_TEST_RUN_ID=skip
-          dotnet test --configuration Debug --no-build --filter "FullyQualifiedName!~ClearProjectAutoTests" --logger:"console;verbosity=detailed" api-validator-dotnet
+          dotnet test --configuration Debug --no-build --logger:"console;verbosity=detailed" api-validator-dotnet
 
       # --- Mode 0: full suite, adapter filters by filled test run ---
-      - name: Create filled TestRun Mode 0 (update)
+      - name: Create filled TestRun Mode 0
         if: matrix.supports_mode0
         run: |
           pip install ./testit-cli
@@ -341,7 +341,7 @@ jobs:
             --output "${{ env.TEMP_FILE }}"
           echo "TMS_TEST_RUN_ID=$(<${{ env.TEMP_FILE }})" >> $GITHUB_ENV
 
-      - name: Test Adapter Mode 0 (update)
+      - name: Test Adapter Mode 0
         if: matrix.supports_mode0
         run: |
           export TMS_ADAPTER_MODE=0
@@ -366,14 +366,14 @@ jobs:
           curl -v http://127.0.0.1:${{ env.TMS_SYNC_STORAGE_PORT }}/wait-completion?testRunId=${{ env.TMS_TEST_RUN_ID }} || true
           cat service.log
 
-      - name: Validate Mode 0 (update)
+      - name: Validate Mode 0
         if: matrix.supports_mode0
         run: |
           export TMS_EXPECTED_EXTERNAL_IDS_FILE="${GITHUB_WORKSPACE}/${{ env.SUBSET_IDS_FILE }}"
-          dotnet test --configuration Debug --no-build --filter "FullyQualifiedName!~ClearProjectAutoTests" --logger:"console;verbosity=detailed" api-validator-dotnet
+          dotnet test --configuration Debug --no-build --logger:"console;verbosity=detailed" api-validator-dotnet
 
       # --- autotests_filter + mode 1: framework runs only subset ---
-      - name: Create filled TestRun Filter (update)
+      - name: Create filled TestRun Filter
         if: matrix.supports_filter
         run: |
           pip install ./testit-cli
@@ -396,7 +396,7 @@ jobs:
             --output "${{ env.FILTER_FILE }}"
           echo "Filter file:" && cat "${{ env.FILTER_FILE }}"
 
-      - name: Test with autotests_filter (update)
+      - name: Test with autotests_filter
         if: matrix.supports_filter
         run: |
           export TMS_ADAPTER_MODE=1
@@ -441,8 +441,8 @@ jobs:
           curl -v http://127.0.0.1:${{ env.TMS_SYNC_STORAGE_PORT }}/wait-completion?testRunId=${{ env.TMS_TEST_RUN_ID }} || true
           cat service.log
 
-      - name: Validate Filter (update)
+      - name: Validate Filter
         if: matrix.supports_filter
         run: |
           export TMS_EXPECTED_EXTERNAL_IDS_FILE="${GITHUB_WORKSPACE}/${{ env.SUBSET_IDS_FILE }}"
-          dotnet test --configuration Debug --no-build --filter "FullyQualifiedName!~ClearProjectAutoTests" --logger:"console;verbosity=detailed" api-validator-dotnet
+          dotnet test --configuration Debug --no-build --logger:"console;verbosity=detailed" api-validator-dotnet
