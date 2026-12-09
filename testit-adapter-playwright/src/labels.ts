@@ -1,8 +1,13 @@
 import { randomUUID } from "crypto";
 import test from "@playwright/test";
 import { Link, Label, Attachment, Utils, logger } from "testit-js-commons";
+import { annotations } from "./annotations";
+import type { DeclaredMetadata, TestAnnotation } from "./annotations";
 import { patchTestMetadataForRun } from "./metadata-store";
 import { processAttachmentNameExtensions } from "./utils";
+
+export { annotations, AnnotationType, metadataFromAnnotations } from "./annotations";
+export type { DeclaredMetadata, TestAnnotation } from "./annotations";
 
 export interface MetadataMessage {
   workItemIds?: string[];
@@ -57,6 +62,14 @@ export enum Extensions {
 type Parameters = Record<string, string>;
 
 export class testit {
+  /**
+   * Declaration-time TMS metadata for Playwright `test(..., { annotation }, body)`.
+   * Available to the reporter even when the body never runs (fixture / beforeAll failure).
+   */
+  static annotations(meta: DeclaredMetadata): TestAnnotation[] {
+    return annotations(meta);
+  }
+
   private static isMetadataAttachment(attachment: {
     name: string;
     contentType: string;
