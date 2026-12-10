@@ -61,7 +61,15 @@ export class AutotestsService extends BaseService implements IAutotestService {
     if (!originAutotest) {
       logger.debug("[autotests] loadAutotest → create", { externalId: autotest.externalId, status });
       await this.createAutotest(autotest);
-      originAutotest = await this.getAutotestByExternalId(autotest.externalId);
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        originAutotest = await this.getAutotestByExternalId(autotest.externalId);
+        if (originAutotest) {
+          break;
+        }
+        if (attempt < 3) {
+          await new Promise((resolve) => setTimeout(resolve, 500 * attempt));
+        }
+      }
       if (!originAutotest) {
         logger.log(`Cannot load autotest "${autotest.name}": not found after create`);
         return;

@@ -63,7 +63,7 @@ jobs:
             filter_framework: codeceptjs
             supports_mode0: false
             supports_filter: true
-            wi_rewrite_files: ""
+            wi_rewrite_files: js-examples/codecept/tests/annotations_test.ts
           - adapter_name: testit-adapter-cucumber
             project_name: cucumber
             filter_framework: cucumberjs
