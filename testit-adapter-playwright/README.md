@@ -155,6 +155,34 @@ Description of methods:
 - `testit.addAttachments` - uploading files in the autotest result
 - `testit.addMessage` - information about autotest in the autotest result
 - `testit.step` - information about step in the autotest result
+- `testit.annotations` - **declaration-time** metadata for Playwright `test(..., { annotation }, body)` (see below)
+
+### Declaration-time metadata (recommended for identity)
+
+Calls like `testit.externalId()` / `testit.namespace()` inside the test body write a `tms-metadata.json` attachment. If the test fails **before** the body runs (auto-fixture, custom fixture before `await use()`, worker `beforeAll`, etc.), those calls never execute and the reporter falls back to `hash(title)` — which creates duplicate autotests and breaks the namespace/classname tree in Test IT.
+
+Put stable identity on the **test declaration** via Playwright annotations so the reporter always sees it:
+
+```js
+import { test } from "@playwright/test";
+import { testit } from "testit-adapter-playwright";
+
+test('Мой тест', {
+  annotation: testit.annotations({
+    externalId: 'stable_id',
+    namespace: 'Suite',
+    classname: 'Module',
+    workItemIds: ['12345'],
+    displayName: 'Мой тест',
+  }),
+}, async ({ prepared }) => {
+  // Body may still call testit.* for result-only data (addMessage, addLinks, steps, …)
+});
+```
+
+Supported declaration fields: `externalId`, `displayName`, `title`, `description`, `namespace`, `classname`, `layer`, `externalKey`, `workItemIds`, `labels`, `tags`, `links`, `params`.
+
+Merge priority in the reporter: defaults → declaration annotations → runtime attachments / in-process store (runtime wins on conflict).
 
 ### Examples
 

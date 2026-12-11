@@ -18,6 +18,7 @@ import {
   logger,
 } from "testit-js-commons";
 import { Converter } from "./converter";
+import { metadataFromAnnotations } from "./annotations";
 import { MetadataMessage } from "./labels";
 import { applyMetadataTo, releaseTestMetadata, resolveTestMetadata } from "./metadata-store";
 import { processAttachmentExtensions, resolveAttachmentParentStep, stepAttachRegexp } from "./utils";
@@ -269,6 +270,9 @@ class TmsReporter implements Reporter {
       addAttachments: [],
       externalKey: test.title,
     };
+
+    // Declaration-time annotations survive fixture / beforeAll failures (body never runs).
+    applyMetadataTo(autotestData, metadataFromAnnotations(test.annotations));
 
     for (const attachment of result.attachments) {
       if (this.isMetadataAttachment(attachment)) {
