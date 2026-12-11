@@ -127,7 +127,7 @@ describe("cucumber mappers", () => {
 
     expect(autotest.setup).toHaveLength(1);
     expect(autotest.setup?.[0]?.title).toBe("Parameters");
-    expect(autotest.externalId).toBe("parametrized test_success");
+    expect(autotest.externalId).toBe("parametrized_test_success");
     expect(autotest.externalId).not.toContain("__");
   });
 
@@ -151,6 +151,6 @@ describe("cucumber mappers", () => {
       stepText: "return true",
     });
 
-    expect(resolvePickleExternalId([outlineDoc], pickle)).toBe("parametrized test_success");
+    expect(resolvePickleExternalId([outlineDoc], pickle)).toBe("parametrized_test_success");
   });
 });

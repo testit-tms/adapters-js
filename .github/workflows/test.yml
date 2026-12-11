@@ -19,57 +19,97 @@ env:
   NODE_VERSION: 21
   PYTHON_VERSION: 3.12
   TEMP_FILE: tmp/output.txt
+  FILTER_FILE: tmp/filter.txt
   TMS_ADAPTER_MODE: 1
   TMS_CERT_VALIDATION: false
   TMS_OVERWRITE_EXPECTED: false
   TMS_IS_CI: true
   TMS_PRIVATE_TOKEN: ${{ secrets.TESTIT_PRIVATE_TOKEN }}
+  TMS_TOKEN: ${{ secrets.TESTIT_PRIVATE_TOKEN }}
   TMS_URL: ${{ secrets.TESTIT_URL }}
   LOG_LEVEL: debug
+
+concurrency:
+  group: e2e-${{ github.repository }}-pr-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
+  check-label:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - name: Check run-e2e label or workflow_dispatch
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || \
+             [ "${{ contains(github.event.pull_request.labels.*.name, 'run-e2e') }}" = "true" ]; then
+            echo "should_run=true" >> $GITHUB_OUTPUT
+          else
+            echo "should_run=false" >> $GITHUB_OUTPUT
+          fi
+
   test:
     name: ${{ matrix.project_name }}
+    needs: check-label
+    if: needs.check-label.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         include:
           - adapter_name: testit-adapter-codecept
-            configuration_id: CODECEPT_CONFIGURATION_ID
-            project_id: CODECEPT_PROJECT_ID
             project_name: codecept
+            filter_framework: codeceptjs
+            supports_mode0: false
+            supports_filter: true
+            wi_rewrite_files: js-examples/codecept/tests/annotations_test.ts
           - adapter_name: testit-adapter-cucumber
-            configuration_id: CUCUMBER_CONFIGURATION_ID
-            project_id: CUCUMBER_PROJECT_ID
             project_name: cucumber
+            filter_framework: cucumberjs
+            supports_mode0: true
+            supports_filter: true
+            wi_rewrite_files: js-examples/cucumber/features/annotations-tests.feature
           - adapter_name: testit-adapter-jest
-            configuration_id: JEST_CONFIGURATION_ID
-            project_id: JEST_PROJECT_ID
             project_name: jest
+            filter_framework: jest
+            supports_mode0: false
+            supports_filter: true
+            wi_rewrite_files: js-examples/jest/tests/annotations.test.js
           - adapter_name: testit-adapter-mocha
-            configuration_id: MOCHA_CONFIGURATION_ID
-            project_id: MOCHA_PROJECT_ID
             project_name: mocha
+            filter_framework: mocha
+            supports_mode0: false
+            supports_filter: true
+            wi_rewrite_files: js-examples/mocha/tests/annotation.spec.js
           - adapter_name: testit-adapter-playwright
-            configuration_id: PLAYWRIGHT_CONFIGURATION_ID
-            project_id: PLAYWRIGHT_PROJECT_ID
             project_name: playwright
+            filter_framework: playwright
+            supports_mode0: false
+            supports_filter: true
+            wi_rewrite_files: js-examples/playwright/tests/annotations.test.ts
           - adapter_name: testit-adapter-cypress
-            configuration_id: CYPRESS_CONFIGURATION_ID
-            project_id: CYPRESS_PROJECT_ID
             project_name: cypress
+            filter_framework: cypress
+            supports_mode0: false
+            # Skip filter: no explicit externalId in examples; @cypress/grep not wired in cypress.config.js
+            supports_filter: false
+            wi_rewrite_files: js-examples/cypress/cypress/e2e/methods.cy.js
           - adapter_name: testcafe-reporter-testit
-            configuration_id: TESTCAFE_CONFIGURATION_ID
-            project_id: TESTCAFE_PROJECT_ID
             project_name: testcafe
+            filter_framework: testcafe
+            supports_mode0: false
+            # No FilterFactory entry for testcafe
+            supports_filter: false
+            wi_rewrite_files: js-examples/testcafe/tests/annotations.spec.ts
     env:
-      TMS_CONFIGURATION_ID: ${{ secrets[matrix.configuration_id] }}
-      TMS_PROJECT_ID: ${{ secrets[matrix.project_id] }}
       TMS_TEST_RUN_NAME: ${{ matrix.project_name }} TestRun
+      TMS_EXPECTED_DIR: ${{ matrix.project_name }}
       TMS_IMPORT_REALTIME: true
       TMS_ADAPTER_MODE: 1
       TMS_SYNC_STORAGE_PORT: 49153
       TMS_DEBUG_SYNC_STORAGE: 1
+      SUBSET_IDS_FILE: api-validator-dotnet/ci/mode0/${{ matrix.project_name }}/external-ids.txt
       #TMS_DEBUG_LOAD_TEST_RUN: 1
     steps:
       - name: Checkout adapters-js
@@ -84,7 +124,6 @@ jobs:
         uses: actions/checkout@v6
         with:
           repository: testit-tms/js-examples
-          ref: examples_for_tests
           path: js-examples
       - name: Setup dotnet
         uses: actions/setup-dotnet@v5
@@ -132,9 +171,41 @@ jobs:
           cd ../..
 
           dotnet build --configuration Debug --property WarningLevel=0 api-validator-dotnet
-          pip install testit-cli
+          pip3 install testit-cli
+      - name: Ensure CI project and rewrite WI ids
+        env:
+          TMS_TEST_RUN_ID: skip
+          TMS_WI_REWRITE_FILES: ${{ matrix.wi_rewrite_files }}
+        run: |
+          REPO_SLUG="${GITHUB_REPOSITORY##*/}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PROJECT_NAME="ci-${REPO_SLUG}-${{ matrix.project_name }}-run-${{ github.run_id }}"
+            echo "CI_DELETE_PROJECT_NAME=${PROJECT_NAME}" >> "$GITHUB_ENV"
+          else
+            PROJECT_NAME="ci-${REPO_SLUG}-${{ matrix.project_name }}-pr-${{ github.event.pull_request.number }}"
+          fi
+          export TMS_CI_PROJECT_NAME="${PROJECT_NAME}"
+          unset TMS_PROJECT_ID || true
+          for attempt in 1 2 3; do
+            if dotnet test --configuration Debug --no-build --filter "FullyQualifiedName~EnsureCiProjectTests" --logger:"console;verbosity=detailed" api-validator-dotnet; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "EnsureCiProject failed after 3 attempts" >&2
+              exit 1
+            fi
+            sleep_secs=$((attempt * 15))
+            echo "EnsureCiProject failed (attempt $attempt); retrying in ${sleep_secs}s..."
+            sleep "$sleep_secs"
+          done
 
-      - name: Create TestRun
+      - name: Clear Project AutoTests
+        env:
+          TMS_TEST_RUN_ID: skip
+        run: |
+          dotnet test --configuration Debug --no-build --filter "FullyQualifiedName~ClearProjectAutoTests" --logger:"console;verbosity=detailed" api-validator-dotnet
+
+      - name: Create TestRun (create)
         run: |
           testit testrun create --token ${{ env.TMS_PRIVATE_TOKEN }} --output ${{ env.TEMP_FILE }}
 
@@ -162,7 +233,7 @@ jobs:
           echo "${{ env.TMS_ADAPTER_MODE }}"
           echo "$GITHUB_ENV"
 
-      - name: Test
+      - name: Test (create)
         run: |
 
           chmod +x ./scripts/get_sync_storage.sh
@@ -192,12 +263,13 @@ jobs:
           curl -v http://127.0.0.1:${{ env.TMS_SYNC_STORAGE_PORT }}/wait-completion?testRunId=${{ env.TMS_TEST_RUN_ID }} || true
           cat service.log
 
-      - name: Validate
+      - name: Validate (create)
         run: |
-          dotnet test --configuration Debug --no-build --logger:"console;verbosity=detailed" api-validator-dotnet
+          dotnet test --configuration Debug --no-build --filter "FullyQualifiedName!~ClearProjectAutoTests&FullyQualifiedName!~EnsureCi&FullyQualifiedName!~CleanupCi&FullyQualifiedName!~DeleteCi" --logger:"console;verbosity=detailed" api-validator-dotnet
 
 
-      - name: Create TestRun
+      # --- update: subsequent uploads against existing AT library ---
+      - name: Create TestRun (update)
         run: |
           testit testrun create --token ${{ env.TMS_PRIVATE_TOKEN }} --output ${{ env.TEMP_FILE }}
 
@@ -210,7 +282,7 @@ jobs:
           echo "${{ env.TMS_ADAPTER_MODE }}"
           echo "$GITHUB_ENV"
 
-      - name: Test import realtime false
+      - name: Test import realtime false (update)
         run: |
           export TMS_IMPORT_REALTIME=false
 
@@ -241,12 +313,12 @@ jobs:
           curl -v http://127.0.0.1:${{ env.TMS_SYNC_STORAGE_PORT }}/wait-completion?testRunId=${{ env.TMS_TEST_RUN_ID }} || true
           cat service2.log
 
-      - name: Validate import realtime false
+      - name: Validate import realtime false (update)
         run: |
-          dotnet test --configuration Debug --no-build --logger:"console;verbosity=detailed" api-validator-dotnet
+          dotnet test --configuration Debug --no-build --filter "FullyQualifiedName!~ClearProjectAutoTests&FullyQualifiedName!~EnsureCi&FullyQualifiedName!~CleanupCi&FullyQualifiedName!~DeleteCi" --logger:"console;verbosity=detailed" api-validator-dotnet
 
 
-      - name: Test Adapter Mode 2
+      - name: Test Adapter Mode 2 (update)
         run: |
 
           export TMS_ADAPTER_MODE=2
@@ -263,7 +335,138 @@ jobs:
           curl -v http://127.0.0.1:${{ env.TMS_SYNC_STORAGE_PORT }}/wait-completion || true
           # cat service.log
 
-      - name: Validate Again
+      - name: Validate Again (update)
         run: |
           export TMS_TEST_RUN_ID=skip
-          dotnet test --configuration Debug --no-build --logger:"console;verbosity=detailed" api-validator-dotnet
+          dotnet test --configuration Debug --no-build --filter "FullyQualifiedName!~ClearProjectAutoTests&FullyQualifiedName!~EnsureCi&FullyQualifiedName!~CleanupCi&FullyQualifiedName!~DeleteCi" --logger:"console;verbosity=detailed" api-validator-dotnet
+
+      # --- Mode 0: full suite, adapter filters by filled test run ---
+      - name: Create filled TestRun Mode 0 (update)
+        if: matrix.supports_mode0
+        run: |
+          
+          mkdir -p tmp
+          testit testrun create launch \
+            --url "${{ env.TMS_URL }}" \
+            --token "${{ env.TMS_PRIVATE_TOKEN }}" \
+            --project-id "${{ env.TMS_PROJECT_ID }}" \
+            --configuration-id "${{ env.TMS_CONFIGURATION_ID }}" \
+            --autotest-external-ids-file "${GITHUB_WORKSPACE}/${{ env.SUBSET_IDS_FILE }}" \
+            --testrun-name "${{ matrix.project_name }} Mode0" \
+            --output "${{ env.TEMP_FILE }}"
+          echo "TMS_TEST_RUN_ID=$(<${{ env.TEMP_FILE }})" >> $GITHUB_ENV
+
+      - name: Test Adapter Mode 0 (update)
+        if: matrix.supports_mode0
+        run: |
+          export TMS_ADAPTER_MODE=0
+
+          chmod +x ./scripts/get_sync_storage.sh
+          chmod +x ./scripts/wait_sync_storage_health.sh
+          export SYNC_STORAGE_VERSION=$(grep -o 'VERSION = "[^"]*"' testit-js-commons/src/services/syncstorage/syncstorage.runner.ts | cut -d'"' -f2)
+
+          cd js-examples/${{ matrix.project_name }}
+
+          ../../scripts/get_sync_storage.sh $SYNC_STORAGE_VERSION
+          pkill -f 'syncstorage-linux-amd64.*--port ${{ env.TMS_SYNC_STORAGE_PORT }}' 2>/dev/null || true
+          sleep 1
+          nohup .caches/syncstorage-linux-amd64 --testRunId ${{ env.TMS_TEST_RUN_ID }} --port ${{ env.TMS_SYNC_STORAGE_PORT }} \
+          --baseURL ${{ env.TMS_URL }} --privateToken ${{ env.TMS_PRIVATE_TOKEN }}  > service.log 2>&1 &
+          ../../scripts/wait_sync_storage_health.sh ${{ env.TMS_SYNC_STORAGE_PORT }} service.log
+
+          # Full suite вЂ” adapter keeps only tests present in the filled run
+          export HEADLESS=true
+          npm run test || true
+
+          curl -v http://127.0.0.1:${{ env.TMS_SYNC_STORAGE_PORT }}/wait-completion?testRunId=${{ env.TMS_TEST_RUN_ID }} || true
+          cat service.log
+
+      - name: Validate Mode 0 (update)
+        if: matrix.supports_mode0
+        run: |
+          export TMS_EXPECTED_EXTERNAL_IDS_FILE="${GITHUB_WORKSPACE}/${{ env.SUBSET_IDS_FILE }}"
+          dotnet test --configuration Debug --no-build --filter "FullyQualifiedName!~ClearProjectAutoTests&FullyQualifiedName!~EnsureCi&FullyQualifiedName!~CleanupCi&FullyQualifiedName!~DeleteCi" --logger:"console;verbosity=detailed" api-validator-dotnet
+
+      # --- autotests_filter + mode 1: framework runs only subset ---
+      - name: Create filled TestRun Filter (update)
+        if: matrix.supports_filter
+        run: |
+          
+          mkdir -p tmp
+          testit testrun create launch \
+            --url "${{ env.TMS_URL }}" \
+            --token "${{ env.TMS_PRIVATE_TOKEN }}" \
+            --project-id "${{ env.TMS_PROJECT_ID }}" \
+            --configuration-id "${{ env.TMS_CONFIGURATION_ID }}" \
+            --autotest-external-ids-file "${GITHUB_WORKSPACE}/${{ env.SUBSET_IDS_FILE }}" \
+            --testrun-name "${{ matrix.project_name }} Filter" \
+            --output "${{ env.TEMP_FILE }}"
+          echo "TMS_TEST_RUN_ID=$(<${{ env.TEMP_FILE }})" >> $GITHUB_ENV
+          testit autotests_filter \
+            --url "${{ env.TMS_URL }}" \
+            --token "${{ env.TMS_PRIVATE_TOKEN }}" \
+            --configuration-id "${{ env.TMS_CONFIGURATION_ID }}" \
+            --testrun-id "$(<${{ env.TEMP_FILE }})" \
+            --framework "${{ matrix.filter_framework }}" \
+            --output "${{ env.FILTER_FILE }}"
+          echo "Filter file:" && cat "${{ env.FILTER_FILE }}"
+
+      - name: Test with autotests_filter (update)
+        if: matrix.supports_filter
+        run: |
+          export TMS_ADAPTER_MODE=1
+
+          chmod +x ./scripts/get_sync_storage.sh
+          chmod +x ./scripts/wait_sync_storage_health.sh
+          export SYNC_STORAGE_VERSION=$(grep -o 'VERSION = "[^"]*"' testit-js-commons/src/services/syncstorage/syncstorage.runner.ts | cut -d'"' -f2)
+
+          cd js-examples/${{ matrix.project_name }}
+
+          ../../scripts/get_sync_storage.sh $SYNC_STORAGE_VERSION
+          pkill -f 'syncstorage-linux-amd64.*--port ${{ env.TMS_SYNC_STORAGE_PORT }}' 2>/dev/null || true
+          sleep 1
+          nohup .caches/syncstorage-linux-amd64 --testRunId ${{ env.TMS_TEST_RUN_ID }} --port ${{ env.TMS_SYNC_STORAGE_PORT }} \
+          --baseURL ${{ env.TMS_URL }} --privateToken ${{ env.TMS_PRIVATE_TOKEN }}  > service.log 2>&1 &
+          ../../scripts/wait_sync_storage_health.sh ${{ env.TMS_SYNC_STORAGE_PORT }} service.log
+
+          FILTER="$(cat ../../${{ env.FILTER_FILE }})"
+          export HEADLESS=true
+          case "${{ matrix.filter_framework }}" in
+            jest)
+              npx jest -t "$FILTER" || true
+              ;;
+            playwright)
+              npx playwright test --grep "$FILTER" || true
+              ;;
+            mocha)
+              npx mocha --grep "$FILTER" || true
+              ;;
+            codeceptjs)
+              npx codeceptjs run --grep "$FILTER" || true
+              ;;
+            cucumberjs)
+              npx cucumber-js --name "$FILTER" || true
+              ;;
+            *)
+              echo "Unknown filter_framework: ${{ matrix.filter_framework }}" >&2
+              exit 1
+              ;;
+          esac
+
+          curl -v http://127.0.0.1:${{ env.TMS_SYNC_STORAGE_PORT }}/wait-completion?testRunId=${{ env.TMS_TEST_RUN_ID }} || true
+          cat service.log
+
+      - name: Validate Filter (update)
+        if: matrix.supports_filter
+        run: |
+          export TMS_EXPECTED_EXTERNAL_IDS_FILE="${GITHUB_WORKSPACE}/${{ env.SUBSET_IDS_FILE }}"
+          dotnet test --configuration Debug --no-build --filter "FullyQualifiedName!~ClearProjectAutoTests&FullyQualifiedName!~EnsureCi&FullyQualifiedName!~CleanupCi&FullyQualifiedName!~DeleteCi" --logger:"console;verbosity=detailed" api-validator-dotnet
+
+      - name: Delete workflow_dispatch CI project
+        if: always() && github.event_name == 'workflow_dispatch' && env.CI_DELETE_PROJECT_NAME != ''
+        env:
+          TMS_TEST_RUN_ID: skip
+          TMS_PROJECT_ID: skip
+          TMS_CI_PROJECT_NAME: ${{ env.CI_DELETE_PROJECT_NAME }}
+        run: |
+          dotnet test --configuration Debug --no-build --filter "FullyQualifiedName~DeleteCiProjectByNameTests" --logger:"console;verbosity=detailed" api-validator-dotnet

@@ -91,7 +91,7 @@ describe("cucumber Storage", () => {
     const id2 = storage.resolvePickleExternalId(row2);
 
     expect(id1).toBe(id2);
-    expect(id1).toBe("parametrized test_success");
+    expect(id1).toBe("parametrized_test_success");
     expect(id1).not.toContain("__");
   });
 

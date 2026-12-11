@@ -16,3 +16,20 @@ describe("parseTags layer", () => {
     expect(parsed.layer).toBe("my-custom-layer");
   });
 });
+
+describe("parseSpaceInTag via parseTags", () => {
+  it("keeps plain underscores in ExternalId", () => {
+    const parsed = parseTags([{ name: "@ExternalId=With_external_id_annotation_success" }]);
+    expect(parsed.externalId).toBe("With_external_id_annotation_success");
+  });
+
+  it("turns \\_ into a space", () => {
+    const parsed = parseTags([{ name: "@ExternalId=With\\_spaced_id" }]);
+    expect(parsed.externalId).toBe("With spaced_id");
+  });
+
+  it("keeps plain underscores in Description", () => {
+    const parsed = parseTags([{ name: "@Description=Cannot_Write_With_Spaces" }]);
+    expect(parsed.description).toBe("Cannot_Write_With_Spaces");
+  });
+});

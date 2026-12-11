@@ -191,5 +191,5 @@ export function calculateResultOutcome(outcomes: Outcome[]): Outcome {
 }
 
 function parseSpaceInTag(tag: string): string {
-  return tag.replace("\_", " ");
+  return tag.replace(/\\_/g, " ");
 }
