@@ -184,21 +184,20 @@ jobs:
           # rm -rf node_modules/testit-api-client
           # cp -r ../../testit-js-commons/node_modules/testit-api-client node_modules/testit-api-client
 
-          # Copy testit-js-commons
-          cp -r ../../testit-js-commons/lib node_modules/testit-js-commons/
+          # wdio uses file: deps (symlinks to built packages) — cp overlay is unnecessary and fails
+          if [ "${{ matrix.project_name }}" != "wdio" ]; then
+            # Copy testit-js-commons
+            cp -r ../../testit-js-commons/lib node_modules/testit-js-commons/
 
-          # Copy the specific adapter
-          # Handle different output directories for different adapters
-          if [ "${{ matrix.adapter_name }}" = "testit-adapter-mocha" ] || [ "${{ matrix.adapter_name }}" = "testcafe-reporter-testit" ] || [ "${{ matrix.adapter_name }}" = "testit-adapter-wdio" ]; then
-            cp -r ../../${{ matrix.adapter_name }}/lib node_modules/${{ matrix.adapter_name }}
-          elif [ "${{ matrix.adapter_name }}" = "testit-adapter-codecept" ]; then
-            cp -r ../../${{ matrix.adapter_name }}/build node_modules/${{ matrix.adapter_name }}
-          else
-            cp -r ../../${{ matrix.adapter_name }}/dist node_modules/${{ matrix.adapter_name }}
-          fi
-
-          if [ "${{ matrix.project_name }}" = "wdio" ]; then
-            cp -r ../../testit-adapter-mocha/lib node_modules/testit-adapter-mocha
+            # Copy the specific adapter
+            # Handle different output directories for different adapters
+            if [ "${{ matrix.adapter_name }}" = "testit-adapter-mocha" ] || [ "${{ matrix.adapter_name }}" = "testcafe-reporter-testit" ] || [ "${{ matrix.adapter_name }}" = "testit-adapter-wdio" ]; then
+              cp -r ../../${{ matrix.adapter_name }}/lib node_modules/${{ matrix.adapter_name }}
+            elif [ "${{ matrix.adapter_name }}" = "testit-adapter-codecept" ]; then
+              cp -r ../../${{ matrix.adapter_name }}/build node_modules/${{ matrix.adapter_name }}
+            else
+              cp -r ../../${{ matrix.adapter_name }}/dist node_modules/${{ matrix.adapter_name }}
+            fi
           fi
 
           # Playwright browsers only for codecept / testcafe examples
