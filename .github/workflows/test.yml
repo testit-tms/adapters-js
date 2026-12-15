@@ -169,8 +169,11 @@ jobs:
           cd ${{ matrix.adapter_name }}
           npm run build && npm link
 
-          # WDIO example also needs mocha adapter built
+          # WDIO: file: deps point at ../../adapters-js/... (local sibling layout);
+          # CI checks out js-examples inside this repo, so link global packages instead.
           if [ "${{ matrix.project_name }}" = "wdio" ]; then
+            cd ../testit-js-commons
+            npm link
             cd ../testit-adapter-mocha
             npm run build && npm link
             cd ../${{ matrix.adapter_name }}
@@ -180,12 +183,13 @@ jobs:
           cd ../js-examples/${{ matrix.project_name }}
           npm i
 
-          # Copy testit-api-client
-          # rm -rf node_modules/testit-api-client
-          # cp -r ../../testit-js-commons/node_modules/testit-api-client node_modules/testit-api-client
+          if [ "${{ matrix.project_name }}" = "wdio" ]; then
+            npm link testit-js-commons testit-adapter-wdio testit-adapter-mocha
+          else
+            # Copy testit-api-client
+            # rm -rf node_modules/testit-api-client
+            # cp -r ../../testit-js-commons/node_modules/testit-api-client node_modules/testit-api-client
 
-          # wdio uses file: deps (symlinks to built packages) — cp overlay is unnecessary and fails
-          if [ "${{ matrix.project_name }}" != "wdio" ]; then
             # Copy testit-js-commons
             cp -r ../../testit-js-commons/lib node_modules/testit-js-commons/
 
