@@ -2,34 +2,32 @@
 
 ![Test IT](https://raw.githubusercontent.com/testit-tms/adapters-js/main/images/banner.png)
 
-Companion adapter for WebdriverIO (Appium) sessions. Use it **together** with a
-framework adapter and `testit-js-commons`.
-Lifecycle, adapter modes, sync-storage and metadata stay in the framework adapter;
-this package attaches session artifacts on failure.
+WebdriverIO / Appium adapter for Test IT. Under WDIO, Mocha/Jasmine reporters are
+forced to NOOP — **this service owns TMS lifecycle** (setup / results / teardown)
+and FAIL session artifacts. Outside WDIO, use `AppiumListener` as a companion next
+to your framework adapter.
 
 Cross-language contract: [docs/appium-companion-contract.md](../docs/appium-companion-contract.md).
 
 ## Supported runners
 
-| Runner (framework adapter) | Support |
-|----------------------------|---------|
-| WebdriverIO + framework adapter | **Primary.** WDIO `services: [['testit-adapter-wdio', options]]`; artifacts on failed tests via `afterTest`. Lifecycle / TMS modes stay in the framework adapter (reporter may be NOOP under WDIO — merge steps in hooks) |
+| Runner | Support |
+|--------|---------|
+| WebdriverIO | **Primary.** `services: [['testit-adapter-wdio', options]]` — lifecycle + FAIL artifacts. Do **not** set `mochaOpts.reporter` to `testit-adapter-mocha`. |
 | Pure Appium helper (`AppiumListener`) | Same package: manual `onFail` / `withCommand` for custom wiring |
-| Jest / Playwright / Cypress / … | **Not** a drop-in Appium companion for those runners — use their Test IT adapters; this package targets WDIO |
+| Jest / Playwright / Cypress / … | Use their Test IT adapters; this package targets WDIO |
 
 ## Getting Started
 
 ### Installation
 
 ```
-npm install testit-adapter-wdio testit-js-commons
+npm install testit-adapter-wdio
 ```
-
-Also install your Test IT framework adapter (lifecycle / `addAttachments`).
 
 ### Adapter connection
 
-`wdio.conf.js` — register the companion service; connect your framework adapter’s reporter / lifecycle separately:
+`wdio.conf.js` — register the service:
 
 ```js
 exports.config = {
@@ -41,7 +39,7 @@ exports.config = {
         saveScreenshots: true,
         savePageSource: true,
         saveLogs: ["driver"],
-        includeAppiumSteps: false,
+        includeAppiumSteps: true,
       },
     ],
   ],
@@ -56,10 +54,23 @@ const TestitWdioService = require("testit-adapter-wdio");
 services: [[TestitWdioService, { saveScreenshots: true, savePageSource: true }]];
 ```
 
+In specs, use `step` / `listener` from this package (mocha `addSteps` is unavailable under WDIO):
+
+```js
+const { step, listener } = require("testit-adapter-wdio");
+
+await step("openPage", async () => {
+  await listener.withCommand("openPage", async () => {
+    await browser.url("https://testit.software/");
+  });
+});
+```
+
+Metadata can be set on the Mocha context (`this.displayName`, `this.labels`, …) in `beforeEach` / the test.
+
 ## Configuration
 
-Settings are applied through the framework adapter / `testit-js-commons` (same `tms.config.json` / env).
-
+Settings are applied through `testit-js-commons` (same `tms.config.json` / env).
 #### Log level
 
 The adapter includes a custom logger; the default level is `warn`. Set another level at runtime with the `LOG_LEVEL` environment variable: `error`, `warn`, `info`, or `debug`.
@@ -88,6 +99,10 @@ The adapter includes a custom logger; the default level is `warn`. Set another l
 | `saveLogs` | `[]` | Log types to attach on failure |
 | `includeAppiumSteps` | `false` | Enable `beforeCommand` / `afterCommand` / `withCommand` UI steps |
 | `attachFn` | — | Custom attach callback |
+| `tmsOptions` | — | Optional partial TMS config override |
+
+Namespace is derived as a path **relative to `process.cwd()`** (e.g. `tests`).
+When `includeAppiumSteps` is on, the service merges `listener` UI steps under framework `step()`.
 
 ### File
 
@@ -147,8 +162,9 @@ $ npm test
 
 ### WDIO service
 
-On failed tests the service captures artifacts from `browser` and attaches them via
-`context.addAttachments` when the framework Test IT adapter provides it.
+The service runs TMS `setup` / `loadAutotest` / `loadTestRun` / `teardown`. On failed
+tests it also captures artifacts from `browser` and attaches them via `Additions`
+(or `attachFn` / `context.addAttachments`).
 
 ### Pure Appium helper
 
@@ -183,15 +199,13 @@ await listener.onFail();
 ### Appium UI steps
 
 `includeAppiumSteps(true)` only **allows** UI steps. Driver commands are not intercepted
-automatically — use `beforeCommand` / `afterCommand` or `withCommand(title, fn)`. Under WDIO,
-collect steps with `snapshotSteps()` in hooks when the framework reporter is NOOP.
+automatically — use `beforeCommand` / `afterCommand` or `withCommand(title, fn)`.
+Under WDIO the service merges framework `step()` results with `listener` UI steps on `afterTest`.
 
-### Framework steps (runner adapter)
+### Framework steps (WDIO)
 
-Steps can also be created via the framework adapter (`addSteps` / equivalent API). This companion
-does not replace them; both can be nested (framework step around `withCommand`).
-
-See the [adapters-js](https://github.com/testit-tms/adapters-js) README for your framework adapter.
+Use `step(title, fn)` from this package. Nest `listener.withCommand` inside `step` for
+Appium UI children. Mocha `addSteps` does not run under WDIO.
 
 ## Examples
 

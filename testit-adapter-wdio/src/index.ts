@@ -1,7 +1,13 @@
-export { default as TestitWdioService } from "./service";
+export {
+  default as TestitWdioService,
+  sharedAppiumListener,
+  sharedAppiumListener as listener,
+} from "./service";
 export { default } from "./service";
 export { AppiumListener } from "./listener";
 export type { AppiumStepDefinition, AppiumStepResult } from "./listener";
+export { step, snapshotFrameworkSteps, resetFrameworkSteps } from "./frameworkSteps";
+export type { FrameworkStepDefinition, FrameworkStepResult } from "./frameworkSteps";
 export {
   captureArtifacts,
   captureScreenshot,
@@ -13,4 +19,4 @@ export type {
   AttachFn,
   DriverLike,
 } from "./types";
-export type { TestitWdioServiceOptions } from "./service";
+export type { TestitWdioServiceOptions, WdioTestMeta } from "./service";

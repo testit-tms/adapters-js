@@ -169,39 +169,25 @@ jobs:
           cd ${{ matrix.adapter_name }}
           npm run build && npm link
 
-          # WDIO: file: deps point at ../../adapters-js/... (local sibling layout);
-          # CI checks out js-examples inside this repo, so link global packages instead.
-          if [ "${{ matrix.project_name }}" = "wdio" ]; then
-            cd ../testit-js-commons
-            npm link
-            cd ../testit-adapter-mocha
-            npm run build && npm link
-            cd ../${{ matrix.adapter_name }}
-          fi
-
           # Copy built packages to examples directory node_modules
           cd ../js-examples/${{ matrix.project_name }}
           npm i
 
-          if [ "${{ matrix.project_name }}" = "wdio" ]; then
-            npm link testit-js-commons testit-adapter-wdio testit-adapter-mocha
+          # Copy testit-api-client
+          # rm -rf node_modules/testit-api-client
+          # cp -r ../../testit-js-commons/node_modules/testit-api-client node_modules/testit-api-client
+
+          # Copy testit-js-commons
+          cp -r ../../testit-js-commons/lib node_modules/testit-js-commons/
+
+          # Copy the specific adapter
+          # Handle different output directories for different adapters
+          if [ "${{ matrix.adapter_name }}" = "testit-adapter-mocha" ] || [ "${{ matrix.adapter_name }}" = "testcafe-reporter-testit" ] || [ "${{ matrix.adapter_name }}" = "testit-adapter-wdio" ]; then
+            cp -r ../../${{ matrix.adapter_name }}/lib node_modules/${{ matrix.adapter_name }}
+          elif [ "${{ matrix.adapter_name }}" = "testit-adapter-codecept" ]; then
+            cp -r ../../${{ matrix.adapter_name }}/build node_modules/${{ matrix.adapter_name }}
           else
-            # Copy testit-api-client
-            # rm -rf node_modules/testit-api-client
-            # cp -r ../../testit-js-commons/node_modules/testit-api-client node_modules/testit-api-client
-
-            # Copy testit-js-commons
-            cp -r ../../testit-js-commons/lib node_modules/testit-js-commons/
-
-            # Copy the specific adapter
-            # Handle different output directories for different adapters
-            if [ "${{ matrix.adapter_name }}" = "testit-adapter-mocha" ] || [ "${{ matrix.adapter_name }}" = "testcafe-reporter-testit" ] || [ "${{ matrix.adapter_name }}" = "testit-adapter-wdio" ]; then
-              cp -r ../../${{ matrix.adapter_name }}/lib node_modules/${{ matrix.adapter_name }}
-            elif [ "${{ matrix.adapter_name }}" = "testit-adapter-codecept" ]; then
-              cp -r ../../${{ matrix.adapter_name }}/build node_modules/${{ matrix.adapter_name }}
-            else
-              cp -r ../../${{ matrix.adapter_name }}/dist node_modules/${{ matrix.adapter_name }}
-            fi
+            cp -r ../../${{ matrix.adapter_name }}/dist node_modules/${{ matrix.adapter_name }}
           fi
 
           # Playwright browsers only for codecept / testcafe examples

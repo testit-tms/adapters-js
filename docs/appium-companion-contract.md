@@ -4,9 +4,11 @@ Same contract as Java/Python/.NET companions. Package: `testit-adapter-wdio`.
 
 ## Roles
 
-- Framework adapter (`testit-adapter-mocha`, Jest, …): lifecycle, modes, sync-storage, metadata
+- Framework adapters (`testit-adapter-mocha`, Jest, …): lifecycle, modes, sync-storage, metadata — when the runner hosts them natively
 - `testit-js-commons`: client / strategy / `Additions`
-- `testit-adapter-wdio`: FAIL artifacts from Appium / WDIO session
+- `testit-adapter-wdio`:
+  - **Under WDIO:** TMS lifecycle host (setup / loadAutotest / loadTestRun / teardown) **and** FAIL artifacts. Mocha/Jasmine reporters are NOOP by WDIO design, so lifecycle cannot live in `testit-adapter-mocha`.
+  - **Pure Appium / custom client:** FAIL artifacts via `AppiumListener` / `onFail()`; lifecycle stays in the framework adapter
 
 ## Toggles
 
@@ -16,16 +18,20 @@ Same contract as Java/Python/.NET companions. Package: `testit-adapter-wdio`.
 | `savePageSource` | `true` (service) | page/XML source on failure |
 | `saveLogs` | `[]` | log types on failure |
 | `includeAppiumSteps` | `false` | enable `beforeCommand` / `afterCommand` / `withCommand` UI steps |
-| `attachFn` | — | custom attach; else `context.addAttachments` |
+| `attachFn` | — | custom attach; else service `Additions` |
+| `tmsOptions` | — | optional partial TMS config override |
 
 ## APIs
 
-- WDIO: default export `TestitWdioService` (`afterTest`)
+- WDIO: default export `TestitWdioService` (`before` / `beforeTest` / `afterTest` / `after`)
+- Framework steps under WDIO: `step(title, fn)` (mocha `addSteps` is unavailable)
+- Shared listener: `listener` / `sharedAppiumListener` for `withCommand`
 - Pure client: `AppiumListener` + `onFail()`
-- UI steps: `includeAppiumSteps(true)` then `beforeCommand` / `afterCommand` or `withCommand(title, fn)`; collect via `snapshotSteps()` / `resetSteps()`
+- UI steps: `includeAppiumSteps(true)` then `beforeCommand` / `afterCommand` or `withCommand(title, fn)`
 
-UI steps are not automatic. Framework steps (Mocha `addSteps`) remain in the framework adapter and can wrap Appium UI steps.
+Namespace for autotests uses a path **relative to `process.cwd()`** (e.g. `tests`), not an absolute filesystem path.
 
 ## Non-goals
 
-No `StrategyFactory`, adapter modes, or sync-storage in this package.
+- Do not register `testit-adapter-mocha` as `mochaOpts.reporter` under WDIO — it will never run
+- Outside WDIO, this package does not replace framework adapters for Jest / Playwright / Cypress / …
