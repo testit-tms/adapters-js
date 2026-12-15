@@ -17,7 +17,7 @@ on:
 env:
   DOTNET_VERSION: 8
   GITHUB_PAT: ${{ secrets.SERVICE_ACCOUNT_TOKEN }}
-  NODE_VERSION: 21
+  NODE_VERSION: 22
   PYTHON_VERSION: 3.12
   TEMP_FILE: tmp/output.txt
   FILTER_FILE: tmp/filter.txt
@@ -150,7 +150,7 @@ jobs:
       - name: Setup Appium Server
         if: matrix.needs_appium == true
         run: |
-          npm i -g appium@3
+          npm i -g appium
           appium driver install chromium
           nohup appium --address 127.0.0.1 --port 4723 > appium.log 2>&1 &
           for i in $(seq 1 30); do
