@@ -29,8 +29,9 @@
     "prettier": "^2.8.8"
   },
   "dependencies": {
-    "mocha": "^10.2.0",
     "deasync-promise": "^1.0.1",
+    "mocha": "^10.2.0",
+    "superagent": "^10.4.2",
     "testit-js-commons": "5.1.4"
   },
   "files": [

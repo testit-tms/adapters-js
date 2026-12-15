@@ -10,6 +10,7 @@ on:
       - "testit-adapter-mocha/**"
       - "testit-adapter-playwright/**"
       - "testit-adapter-cypress/**"
+      - "testit-adapter-wdio/**"
       - ".github/**/test.yml"
 
   workflow_dispatch:
@@ -102,6 +103,13 @@ jobs:
             # No FilterFactory entry for testcafe
             supports_filter: false
             wi_rewrite_files: js-examples/testcafe/tests/annotations.spec.ts
+          - adapter_name: testit-adapter-wdio
+            project_name: wdio
+            filter_framework: mocha
+            supports_mode0: true
+            supports_filter: false
+            needs_appium: true
+            wi_rewrite_files: ""
     env:
       TMS_TEST_RUN_NAME: ${{ matrix.project_name }} TestRun
       TMS_EXPECTED_DIR: ${{ matrix.project_name }}
@@ -120,11 +128,13 @@ jobs:
           repository: testit-tms/api-validator-dotnet
           token: ${{ env.GITHUB_PAT }}
           path: api-validator-dotnet
+          ref: feat/TMS-42677
       - name: Checkout js-examples
         uses: actions/checkout@v6
         with:
           repository: testit-tms/js-examples
           path: js-examples
+          ref: feat/TMS-42677
       - name: Setup dotnet
         uses: actions/setup-dotnet@v5
         with:
@@ -137,11 +147,34 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
+      - name: Setup Appium Server
+        if: matrix.needs_appium == true
+        run: |
+          npm i -g appium
+          appium driver install chromium
+          nohup appium --address 127.0.0.1 --port 4723 > appium.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:4723/status >/dev/null; then
+              echo "Appium is ready"
+              break
+            fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:4723/status || (cat appium.log; exit 1)
+          echo "APPIUM_URL=http://127.0.0.1:4723" >> $GITHUB_ENV
+          echo "APPIUM_CHROME_ARGS=--headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --remote-allow-origins=*" >> $GITHUB_ENV
       - name: Setup environment
         run: |
         
           cd ${{ matrix.adapter_name }}
           npm run build && npm link
+
+          # WDIO example also needs mocha adapter built
+          if [ "${{ matrix.project_name }}" = "wdio" ]; then
+            cd ../testit-adapter-mocha
+            npm run build && npm link
+            cd ../${{ matrix.adapter_name }}
+          fi
 
           # Copy built packages to examples directory node_modules
           cd ../js-examples/${{ matrix.project_name }}
@@ -156,12 +189,16 @@ jobs:
 
           # Copy the specific adapter
           # Handle different output directories for different adapters
-          if [ "${{ matrix.adapter_name }}" = "testit-adapter-mocha" ] || [ "${{ matrix.adapter_name }}" = "testcafe-reporter-testit" ]; then
+          if [ "${{ matrix.adapter_name }}" = "testit-adapter-mocha" ] || [ "${{ matrix.adapter_name }}" = "testcafe-reporter-testit" ] || [ "${{ matrix.adapter_name }}" = "testit-adapter-wdio" ]; then
             cp -r ../../${{ matrix.adapter_name }}/lib node_modules/${{ matrix.adapter_name }}
           elif [ "${{ matrix.adapter_name }}" = "testit-adapter-codecept" ]; then
             cp -r ../../${{ matrix.adapter_name }}/build node_modules/${{ matrix.adapter_name }}
           else
             cp -r ../../${{ matrix.adapter_name }}/dist node_modules/${{ matrix.adapter_name }}
+          fi
+
+          if [ "${{ matrix.project_name }}" = "wdio" ]; then
+            cp -r ../../testit-adapter-mocha/lib node_modules/testit-adapter-mocha
           fi
 
           # Playwright browsers only for codecept / testcafe examples

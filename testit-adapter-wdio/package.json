@@ -1,0 +1,40 @@
+{
+  "name": "testit-adapter-wdio",
+  "version": "5.1.4",
+  "description": "WebdriverIO / Appium companion adapter for Test IT",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "prebuild": "npm --prefix ../testit-js-commons run build && npm link ../testit-js-commons",
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "node --test lib/**/*.test.js"
+  },
+  "author": {
+    "name": "Integration team",
+    "email": "integrations@testit.software"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/testit-tms/adapters-js.git"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^20.2.4",
+    "typescript": "^5.0.4"
+  },
+  "dependencies": {
+    "testit-js-commons": "5.1.4"
+  },
+  "peerDependencies": {
+    "@wdio/types": ">=8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@wdio/types": {
+      "optional": true
+    }
+  },
+  "files": [
+    "lib"
+  ]
+}
