@@ -150,7 +150,7 @@ jobs:
       - name: Setup Appium Server
         if: matrix.needs_appium == true
         run: |
-          npm i -g appium
+          npm i -g appium@3
           appium driver install chromium
           nohup appium --address 127.0.0.1 --port 4723 > appium.log 2>&1 &
           for i in $(seq 1 30); do
