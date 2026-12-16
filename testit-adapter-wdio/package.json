@@ -1,6 +1,6 @@
 {
   "name": "testit-adapter-wdio",
-  "version": "5.1.4",
+  "version": "5.1.5",
   "description": "WebdriverIO / Appium companion adapter for Test IT",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
@@ -24,7 +24,7 @@
     "typescript": "^5.0.4"
   },
   "dependencies": {
-    "testit-js-commons": "5.1.4"
+    "testit-js-commons": "5.1.5"
   },
   "peerDependencies": {
     "@wdio/types": ">=8.0.0"

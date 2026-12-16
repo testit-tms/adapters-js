@@ -13,7 +13,7 @@ Cross-language contract: [docs/appium-companion-contract.md](../docs/appium-comp
 
 | Runner | Support |
 |--------|---------|
-| WebdriverIO | **Primary.** `services: [['testit-adapter-wdio', options]]` — lifecycle + FAIL artifacts. Do **not** set `mochaOpts.reporter` to `testit-adapter-mocha`. |
+| WebdriverIO | **Primary.** Register `TestitWdioService` via `require` — lifecycle + FAIL artifacts. Do **not** set `mochaOpts.reporter` to `testit-adapter-mocha`. |
 | Pure Appium helper (`AppiumListener`) | Same package: manual `onFail` / `withCommand` for custom wiring |
 | Jest / Playwright / Cypress / … | Use their Test IT adapters; this package targets WDIO |
 
@@ -27,14 +27,17 @@ npm install testit-adapter-wdio
 
 ### Adapter connection
 
-`wdio.conf.js` — register the service:
+`wdio.conf.js` — register the service **by class** (a string name is resolved as
+`wdio-*-service` / `@wdio/*-service` and will not find this package):
 
 ```js
+const { TestitWdioService } = require("testit-adapter-wdio");
+
 exports.config = {
   // ...
   services: [
     [
-      "testit-adapter-wdio",
+      TestitWdioService,
       {
         saveScreenshots: true,
         savePageSource: true,
@@ -44,14 +47,6 @@ exports.config = {
     ],
   ],
 };
-```
-
-Or register the class directly:
-
-```js
-const TestitWdioService = require("testit-adapter-wdio");
-
-services: [[TestitWdioService, { saveScreenshots: true, savePageSource: true }]];
 ```
 
 In specs, use `step` / `listener` from this package (mocha `addSteps` is unavailable under WDIO):
