@@ -10,7 +10,7 @@ jobs:
     strategy:
       matrix:
         os: [windows-latest]
-        node-version: [21]
+        node-version: [22]
         package: [
             testit-adapter-codecept,
             testit-adapter-cucumber,
@@ -18,7 +18,8 @@ jobs:
             testit-adapter-mocha,
             testit-adapter-playwright,
             testcafe-reporter-testit,
-            testit-adapter-cypress
+            testit-adapter-cypress,
+            testit-adapter-wdio
         ]
     steps:
       - name: Get repository code [${{ matrix.package }}]
