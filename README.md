@@ -16,7 +16,7 @@ The repository contains new versions of adapters for JS test frameworks.
 | 5.6     | 3.6.0-TMS-5.6   | 3.6.0-TMS-5.6   | 3.6.0-TMS-5.6   | 3.6.0-TMS-5.6   | 3.6.0-TMS-5.6   | 3.6.0-TMS-5.6   | -               | -               |
 | 5.7     | 3.7.9-TMS-5.7   | 3.7.9-TMS-5.7   | 3.7.9-TMS-5.7   | 3.7.9-TMS-5.7   | 3.7.9-TMS-5.7   | 3.7.9-TMS-5.7   | 3.7.9-TMS-5.7   | -               |
 | 5.8     | 4.2.0-TMS-5.8   | 4.2.0-TMS-5.8   | 4.2.0-TMS-5.8   | 4.2.0-TMS-5.8   | 4.2.0-TMS-5.8   | 4.2.0-TMS-5.8   | 4.2.0-TMS-5.8   | -               |
-| Cloud   | 3.7.0 +         | 3.7.0 +         | 3.7.0 +         | 3.7.0 +         | 3.7.0 +         | 3.7.0 +         | 3.7.7 +         | 5.1.4 +         |
+| Cloud   | 3.7.0 +         | 3.7.0 +         | 3.7.0 +         | 3.7.0 +         | 3.7.0 +         | 3.7.0 +         | 3.7.7 +         | 5.1.5 +         |
 
 1. For current versions, see the releases tab. 
 2. Starting with 5.2, we have added a TMS postscript, which means that the utility is compatible with a specific enterprise version. 
