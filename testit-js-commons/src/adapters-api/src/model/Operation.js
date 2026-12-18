@@ -22,10 +22,11 @@ class Operation {
     /**
      * Constructs a new <code>Operation</code>.
      * @alias module:model/Operation
+     * @param value {Object} 
      */
-    constructor() { 
+    constructor(value) { 
         
-        Operation.initialize(this);
+        Operation.initialize(this, value);
     }
 
     /**
@@ -33,7 +34,8 @@ class Operation {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj) { 
+    static initialize(obj, value) { 
+        obj['value'] = value;
     }
 
     /**
@@ -69,6 +71,12 @@ class Operation {
      * @return {boolean} to indicate whether the JSON data is valid with respect to <code>Operation</code>.
      */
     static validateJSON(data) {
+        // check to make sure all required properties are present in the JSON string
+        for (const property of Operation.RequiredProperties) {
+            if (!data.hasOwnProperty(property)) {
+                throw new Error("The required field `" + property + "` is not found in the JSON data: " + JSON.stringify(data));
+            }
+        }
         // ensure the json data is a string
         if (data['path'] && !(typeof data['path'] === 'string' || data['path'] instanceof String)) {
             throw new Error("Expected the field `path` to be a primitive type in the JSON string but got " + data['path']);
@@ -88,7 +96,7 @@ class Operation {
 
 }
 
-
+Operation.RequiredProperties = ["value"];
 
 /**
  * @member {Object} value

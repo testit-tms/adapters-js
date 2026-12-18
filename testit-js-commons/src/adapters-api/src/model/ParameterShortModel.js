@@ -24,13 +24,14 @@ class ParameterShortModel {
      * @alias module:model/ParameterShortModel
      * @param id {String} 
      * @param parameterKeyId {String} 
+     * @param isDeleted {Boolean} Indicates that the parameter option is deleted
      * @param value {String} Value of the parameter
      * @param name {String} Key of the parameter
      * @param projectIds {Array.<String>} 
      */
-    constructor(id, parameterKeyId, value, name, projectIds) { 
+    constructor(id, parameterKeyId, isDeleted, value, name, projectIds) { 
         
-        ParameterShortModel.initialize(this, id, parameterKeyId, value, name, projectIds);
+        ParameterShortModel.initialize(this, id, parameterKeyId, isDeleted, value, name, projectIds);
     }
 
     /**
@@ -38,9 +39,10 @@ class ParameterShortModel {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj, id, parameterKeyId, value, name, projectIds) { 
+    static initialize(obj, id, parameterKeyId, isDeleted, value, name, projectIds) { 
         obj['id'] = id;
         obj['parameterKeyId'] = parameterKeyId;
+        obj['isDeleted'] = isDeleted;
         obj['value'] = value;
         obj['name'] = name;
         obj['projectIds'] = projectIds;
@@ -65,6 +67,9 @@ class ParameterShortModel {
             }
             if (data.hasOwnProperty('parameterKeyId')) {
                 obj['parameterKeyId'] = ApiClient.convertToType(data['parameterKeyId'], 'String');
+            }
+            if (data.hasOwnProperty('isDeleted')) {
+                obj['isDeleted'] = ApiClient.convertToType(data['isDeleted'], 'Boolean');
             }
             if (data.hasOwnProperty('value')) {
                 obj['value'] = ApiClient.convertToType(data['value'], 'String');
@@ -122,7 +127,7 @@ class ParameterShortModel {
 
 }
 
-ParameterShortModel.RequiredProperties = ["id", "parameterKeyId", "value", "name", "projectIds"];
+ParameterShortModel.RequiredProperties = ["id", "parameterKeyId", "isDeleted", "value", "name", "projectIds"];
 
 /**
  * @member {String} id
@@ -138,6 +143,12 @@ ParameterShortModel.prototype['sharedStepId'] = undefined;
  * @member {String} parameterKeyId
  */
 ParameterShortModel.prototype['parameterKeyId'] = undefined;
+
+/**
+ * Indicates that the parameter option is deleted
+ * @member {Boolean} isDeleted
+ */
+ParameterShortModel.prototype['isDeleted'] = undefined;
 
 /**
  * Value of the parameter

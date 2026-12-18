@@ -126,7 +126,7 @@ GlobalCustomAttributePostApiModel.prototype['isEnabled'] = undefined;
 GlobalCustomAttributePostApiModel.prototype['isRequired'] = undefined;
 
 /**
- * Collection of attribute options   Available for attributes of type `options` and `multiple options` only
+ * Collection of attribute options      Available for attributes of type `options` and `multiple options` only
  * @member {Array.<module:model/CustomAttributeOptionPostApiModel>} options
  */
 GlobalCustomAttributePostApiModel.prototype['options'] = undefined;

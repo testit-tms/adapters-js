@@ -16,6 +16,7 @@ import AttachmentModel from './AttachmentModel';
 import AutoTestModel from './AutoTestModel';
 import IterationModel from './IterationModel';
 import LinkModel from './LinkModel';
+import RelatedTestCaseApiModel from './RelatedTestCaseApiModel';
 import StepModel from './StepModel';
 import TagModel from './TagModel';
 import WorkItemEntityTypeApiModel from './WorkItemEntityTypeApiModel';
@@ -41,7 +42,7 @@ class WorkItemApiResult {
      * @param duration {Number} Duration of the work item in milliseconds
      * @param state {module:model/WorkItemStateApiModel} State of the work item
      * @param priority {module:model/WorkItemPriorityApiModel} Priority level of the work item
-     * @param isAutomated {Boolean} 
+     * @param isAutomated {Boolean} Indicates whether the work item is automated
      * @param attributes {Object.<String, Object>} Set of custom attributes associated with the work item
      * @param tags {Array.<module:model/TagModel>} Set of tags applied to the work item
      * @param sectionPreconditionSteps {Array.<module:model/StepModel>} Set of section precondition steps that need to be executed before starting the work item steps
@@ -51,14 +52,15 @@ class WorkItemApiResult {
      * @param postconditionSteps {Array.<module:model/StepModel>} Set of postcondition steps that are executed after completing the main steps
      * @param iterations {Array.<module:model/IterationModel>} Associated iterations linked to the work item
      * @param autoTests {Array.<module:model/AutoTestModel>} Automated tests associated with the work item
+     * @param relatedWorkItems {Array.<module:model/RelatedTestCaseApiModel>} Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field contains related manual test cases.
      * @param attachments {Array.<module:model/AttachmentModel>} Files attached to the work item
      * @param links {Array.<module:model/LinkModel>} Set of links related to the work item
      * @param parameters {Array.<module:model/WorkItemParameterKeyApiResult>} Set of parameters related to the work item
      * @param isDeleted {Boolean} Indicates whether the work item is marked as deleted
      */
-    constructor(id, globalId, projectId, sectionId, name, entityTypeName, duration, state, priority, isAutomated, attributes, tags, sectionPreconditionSteps, sectionPostconditionSteps, preconditionSteps, steps, postconditionSteps, iterations, autoTests, attachments, links, parameters, isDeleted) { 
+    constructor(id, globalId, projectId, sectionId, name, entityTypeName, duration, state, priority, isAutomated, attributes, tags, sectionPreconditionSteps, sectionPostconditionSteps, preconditionSteps, steps, postconditionSteps, iterations, autoTests, relatedWorkItems, attachments, links, parameters, isDeleted) { 
         
-        WorkItemApiResult.initialize(this, id, globalId, projectId, sectionId, name, entityTypeName, duration, state, priority, isAutomated, attributes, tags, sectionPreconditionSteps, sectionPostconditionSteps, preconditionSteps, steps, postconditionSteps, iterations, autoTests, attachments, links, parameters, isDeleted);
+        WorkItemApiResult.initialize(this, id, globalId, projectId, sectionId, name, entityTypeName, duration, state, priority, isAutomated, attributes, tags, sectionPreconditionSteps, sectionPostconditionSteps, preconditionSteps, steps, postconditionSteps, iterations, autoTests, relatedWorkItems, attachments, links, parameters, isDeleted);
     }
 
     /**
@@ -66,7 +68,7 @@ class WorkItemApiResult {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj, id, globalId, projectId, sectionId, name, entityTypeName, duration, state, priority, isAutomated, attributes, tags, sectionPreconditionSteps, sectionPostconditionSteps, preconditionSteps, steps, postconditionSteps, iterations, autoTests, attachments, links, parameters, isDeleted) { 
+    static initialize(obj, id, globalId, projectId, sectionId, name, entityTypeName, duration, state, priority, isAutomated, attributes, tags, sectionPreconditionSteps, sectionPostconditionSteps, preconditionSteps, steps, postconditionSteps, iterations, autoTests, relatedWorkItems, attachments, links, parameters, isDeleted) { 
         obj['id'] = id;
         obj['globalId'] = globalId;
         obj['projectId'] = projectId;
@@ -86,6 +88,7 @@ class WorkItemApiResult {
         obj['postconditionSteps'] = postconditionSteps;
         obj['iterations'] = iterations;
         obj['autoTests'] = autoTests;
+        obj['relatedWorkItems'] = relatedWorkItems;
         obj['attachments'] = attachments;
         obj['links'] = links;
         obj['parameters'] = parameters;
@@ -163,6 +166,9 @@ class WorkItemApiResult {
             if (data.hasOwnProperty('autoTests')) {
                 obj['autoTests'] = ApiClient.convertToType(data['autoTests'], [AutoTestModel]);
             }
+            if (data.hasOwnProperty('relatedWorkItems')) {
+                obj['relatedWorkItems'] = ApiClient.convertToType(data['relatedWorkItems'], [RelatedTestCaseApiModel]);
+            }
             if (data.hasOwnProperty('attachments')) {
                 obj['attachments'] = ApiClient.convertToType(data['attachments'], [AttachmentModel]);
             }
@@ -174,6 +180,9 @@ class WorkItemApiResult {
             }
             if (data.hasOwnProperty('isDeleted')) {
                 obj['isDeleted'] = ApiClient.convertToType(data['isDeleted'], 'Boolean');
+            }
+            if (data.hasOwnProperty('namespace')) {
+                obj['namespace'] = ApiClient.convertToType(data['namespace'], 'String');
             }
         }
         return obj;
@@ -291,6 +300,16 @@ class WorkItemApiResult {
                 AutoTestModel.validateJSON(item);
             };
         }
+        if (data['relatedWorkItems']) { // data not null
+            // ensure the json data is an array
+            if (!Array.isArray(data['relatedWorkItems'])) {
+                throw new Error("Expected the field `relatedWorkItems` to be an array in the JSON data but got " + data['relatedWorkItems']);
+            }
+            // validate the optional field `relatedWorkItems` (array)
+            for (const item of data['relatedWorkItems']) {
+                RelatedTestCaseApiModel.validateJSON(item);
+            };
+        }
         if (data['attachments']) { // data not null
             // ensure the json data is an array
             if (!Array.isArray(data['attachments'])) {
@@ -321,6 +340,10 @@ class WorkItemApiResult {
                 WorkItemParameterKeyApiResult.validateJSON(item);
             };
         }
+        // ensure the json data is a string
+        if (data['namespace'] && !(typeof data['namespace'] === 'string' || data['namespace'] instanceof String)) {
+            throw new Error("Expected the field `namespace` to be a primitive type in the JSON string but got " + data['namespace']);
+        }
 
         return true;
     }
@@ -328,7 +351,7 @@ class WorkItemApiResult {
 
 }
 
-WorkItemApiResult.RequiredProperties = ["id", "globalId", "projectId", "sectionId", "name", "entityTypeName", "duration", "state", "priority", "isAutomated", "attributes", "tags", "sectionPreconditionSteps", "sectionPostconditionSteps", "preconditionSteps", "steps", "postconditionSteps", "iterations", "autoTests", "attachments", "links", "parameters", "isDeleted"];
+WorkItemApiResult.RequiredProperties = ["id", "globalId", "projectId", "sectionId", "name", "entityTypeName", "duration", "state", "priority", "isAutomated", "attributes", "tags", "sectionPreconditionSteps", "sectionPostconditionSteps", "preconditionSteps", "steps", "postconditionSteps", "iterations", "autoTests", "relatedWorkItems", "attachments", "links", "parameters", "isDeleted"];
 
 /**
  * Unique identifier of the work item
@@ -391,6 +414,7 @@ WorkItemApiResult.prototype['state'] = undefined;
 WorkItemApiResult.prototype['priority'] = undefined;
 
 /**
+ * Indicates whether the work item is automated
  * @member {Boolean} isAutomated
  */
 WorkItemApiResult.prototype['isAutomated'] = undefined;
@@ -450,6 +474,12 @@ WorkItemApiResult.prototype['iterations'] = undefined;
 WorkItemApiResult.prototype['autoTests'] = undefined;
 
 /**
+ * Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field contains related manual test cases.
+ * @member {Array.<module:model/RelatedTestCaseApiModel>} relatedWorkItems
+ */
+WorkItemApiResult.prototype['relatedWorkItems'] = undefined;
+
+/**
  * Files attached to the work item
  * @member {Array.<module:model/AttachmentModel>} attachments
  */
@@ -472,6 +502,12 @@ WorkItemApiResult.prototype['parameters'] = undefined;
  * @member {Boolean} isDeleted
  */
 WorkItemApiResult.prototype['isDeleted'] = undefined;
+
+/**
+ * Full namespace of the work item
+ * @member {String} namespace
+ */
+WorkItemApiResult.prototype['namespace'] = undefined;
 
 
 

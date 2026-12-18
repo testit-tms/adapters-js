@@ -73,7 +73,7 @@ export default class ProjectWorkItemsApi {
       let formParams = {
       };
 
-      let authNames = ['PrivateToken', 'Identity.Application'];
+      let authNames = ['PrivateToken', 'Cookies'];
       let contentTypes = ['application/json'];
       let accepts = ['application/json'];
       let returnType = [WorkItemShortApiResult];

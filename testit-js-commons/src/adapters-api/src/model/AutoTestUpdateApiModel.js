@@ -29,11 +29,10 @@ class AutoTestUpdateApiModel {
      * @param projectId {String} Unique ID of the autotest project
      * @param externalId {String} External ID of the autotest
      * @param name {String} Name of the autotest
-     * @param resetLayer {Boolean} Indicates if the autotest layer should be reset.
      */
-    constructor(projectId, externalId, name, resetLayer) { 
+    constructor(projectId, externalId, name) { 
         
-        AutoTestUpdateApiModel.initialize(this, projectId, externalId, name, resetLayer);
+        AutoTestUpdateApiModel.initialize(this, projectId, externalId, name);
     }
 
     /**
@@ -41,11 +40,10 @@ class AutoTestUpdateApiModel {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj, projectId, externalId, name, resetLayer) { 
+    static initialize(obj, projectId, externalId, name) { 
         obj['projectId'] = projectId;
         obj['externalId'] = externalId;
         obj['name'] = name;
-        obj['resetLayer'] = resetLayer;
     }
 
     /**
@@ -230,7 +228,7 @@ class AutoTestUpdateApiModel {
 
 }
 
-AutoTestUpdateApiModel.RequiredProperties = ["projectId", "externalId", "name", "resetLayer"];
+AutoTestUpdateApiModel.RequiredProperties = ["projectId", "externalId", "name"];
 
 /**
  * Autotest unique internal identifier

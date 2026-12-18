@@ -66,10 +66,13 @@ declare module 'adapters-api/api/AttachmentsApi' {
       adaptersAttachmentsIdGet(id: string, opts: {
           width: number;
           height: number;
+          "": module;
+          backgroundColor: string;
+          preview: boolean;
       }): Promise<any>;
       /**
        * Upload new attachment file
-       * File size is restricted to 50 MB (52 428 800 bytes)
+       * File size is restricted to 1 GB (1 073 741 824 bytes)
        * @param {Object} opts Optional parameters
        * @param {File} [file]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/AttachmentModel} and HTTP response
@@ -77,7 +80,7 @@ declare module 'adapters-api/api/AttachmentsApi' {
       adaptersAttachmentsPostWithHttpInfo(opts: Object): Promise<any>;
       /**
        * Upload new attachment file
-       * File size is restricted to 50 MB (52 428 800 bytes)
+       * File size is restricted to 1 GB (1 073 741 824 bytes)
        * @param {Object} opts Optional parameters
        * @param {File} opts.file
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/AttachmentModel}
@@ -122,116 +125,35 @@ declare module 'adapters-api/api/AutoTestsApi' {
        * @param {Array.<module:model/AutoTestCreateApiModel>} [autoTestCreateApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Array.<module:model/AutoTestApiResult>} and HTTP response
        */
-      adaptersAutoTestsBulkPostWithHttpInfo(opts: Object): Promise<any>;
+      adaptersAutoTestsBulkPostWithHttpInfo(opts: {
+          "": Array<any>;
+      }): Promise<any>;
       /**
        * Create multiple autotests
        * @param {Object} opts Optional parameters
        * @param {Array.<module:model/AutoTestCreateApiModel>} opts.autoTestCreateApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Array.<module:model/AutoTestApiResult>}
        */
-      adaptersAutoTestsBulkPost(opts: Object): Promise<any>;
+      adaptersAutoTestsBulkPost(opts: {
+          "": Array<any>;
+      }): Promise<any>;
       /**
        * Update multiple autotests
        * @param {Object} opts Optional parameters
        * @param {Array.<module:model/AutoTestUpdateApiModel>} [autoTestUpdateApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing HTTP response
        */
-      adaptersAutoTestsBulkPutWithHttpInfo(opts: Object): Promise<any>;
+      adaptersAutoTestsBulkPutWithHttpInfo(opts: {
+          "": Array<any>;
+      }): Promise<any>;
       /**
        * Update multiple autotests
        * @param {Object} opts Optional parameters
        * @param {Array.<module:model/AutoTestUpdateApiModel>} opts.autoTestUpdateApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}
        */
-      adaptersAutoTestsBulkPut(opts: Object): Promise<any>;
-      /**
-       * @param {Object} opts Optional parameters
-       * @param {String} [projectId] Project internal ID
-       * @param {String} [externalId] Autotest external ID
-       * @param {Number} [globalId] Autotest global ID
-       * @param {String} [namespace] Namespace in which autotest is located
-       * @param {Boolean} [isNamespaceNull] OBSOLETE: Use `includeEmptyNamespaces` instead
-       * @param {Boolean} [includeEmptyNamespaces] If result must contain autotests without namespace
-       * @param {String} [className] Name of class in which autotest is located
-       * @param {Boolean} [isClassnameNull] OBSOLETE: Use `includeEmptyClassNames` instead
-       * @param {Boolean} [includeEmptyClassNames] If result must contain autotests without class
-       * @param {Boolean} [isDeleted] OBSOLETE: Use `deleted` instead
-       * @param {Boolean} [deleted] Is autotest deleted
-       * @param {Array.<String>} [labels] Include only autotests with provided labels
-       * @param {Number} [stabilityMinimal] OBSOLETE: Use `minStability` instead
-       * @param {Number} [minStability] Minimum stability value of autotest
-       * @param {Number} [stabilityMaximal] OBSOLETE: Use `maxStability` instead
-       * @param {Number} [maxStability] Maximum stability value of autotest
-       * @param {Boolean} [isFlaky] OBSOLETE: Use `flaky` instead
-       * @param {Boolean} [flaky] Is autotest marked as \"Flaky\"
-       * @param {Boolean} [includeSteps] If result must also include autotest steps
-       * @param {Boolean} [includeLabels] If result must also include autotest labels
-       * @param {String} [externalKey] External key of autotest
-       * @param {Number} [skip] Amount of items to be skipped (offset)
-       * @param {Number} [take] Amount of items to be taken (limit)
-       * @param {String} [orderBy] SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
-       * @param {String} [searchField] Property name for searching
-       * @param {String} [searchValue] Value for searching
-       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Array.<module:model/AutoTestModel>} and HTTP response
-       */
-      adaptersAutoTestsGetWithHttpInfo(opts: Object): Promise<any>;
-      /**
-       * @param {Object} opts Optional parameters
-       * @param {String} opts.projectId Project internal ID
-       * @param {String} opts.externalId Autotest external ID
-       * @param {Number} opts.globalId Autotest global ID
-       * @param {String} opts.namespace Namespace in which autotest is located
-       * @param {Boolean} opts.isNamespaceNull OBSOLETE: Use `includeEmptyNamespaces` instead
-       * @param {Boolean} opts.includeEmptyNamespaces If result must contain autotests without namespace
-       * @param {String} opts.className Name of class in which autotest is located
-       * @param {Boolean} opts.isClassnameNull OBSOLETE: Use `includeEmptyClassNames` instead
-       * @param {Boolean} opts.includeEmptyClassNames If result must contain autotests without class
-       * @param {Boolean} opts.isDeleted OBSOLETE: Use `deleted` instead
-       * @param {Boolean} opts.deleted Is autotest deleted
-       * @param {Array.<String>} opts.labels Include only autotests with provided labels
-       * @param {Number} opts.stabilityMinimal OBSOLETE: Use `minStability` instead
-       * @param {Number} opts.minStability Minimum stability value of autotest
-       * @param {Number} opts.stabilityMaximal OBSOLETE: Use `maxStability` instead
-       * @param {Number} opts.maxStability Maximum stability value of autotest
-       * @param {Boolean} opts.isFlaky OBSOLETE: Use `flaky` instead
-       * @param {Boolean} opts.flaky Is autotest marked as \"Flaky\"
-       * @param {Boolean} opts.includeSteps If result must also include autotest steps
-       * @param {Boolean} opts.includeLabels If result must also include autotest labels
-       * @param {String} opts.externalKey External key of autotest
-       * @param {Number} opts.skip Amount of items to be skipped (offset)
-       * @param {Number} opts.take Amount of items to be taken (limit)
-       * @param {String} opts.orderBy SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
-       * @param {String} opts.searchField Property name for searching
-       * @param {String} opts.searchValue Value for searching
-       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Array.<module:model/AutoTestModel>}
-       */
-      adaptersAutoTestsGet(opts: {
-          projectId: string;
-          externalId: string;
-          globalId: number;
-          namespace: string;
-          isNamespaceNull: boolean;
-          includeEmptyNamespaces: boolean;
-          className: string;
-          isClassnameNull: boolean;
-          includeEmptyClassNames: boolean;
-          isDeleted: boolean;
-          deleted: boolean;
-          labels: Array<string>;
-          stabilityMinimal: number;
-          minStability: number;
-          stabilityMaximal: number;
-          maxStability: number;
-          isFlaky: boolean;
-          flaky: boolean;
-          includeSteps: boolean;
-          includeLabels: boolean;
-          externalKey: string;
-          skip: number;
-          take: number;
-          orderBy: string;
-          searchField: string;
-          searchValue: string;
+      adaptersAutoTestsBulkPut(opts: {
+          "": Array<any>;
       }): Promise<any>;
       /**
        * Get autotest by internal or global ID
@@ -253,7 +175,9 @@ declare module 'adapters-api/api/AutoTestsApi' {
        * @param {Array.<module:model/Operation>} [operation]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing HTTP response
        */
-      adaptersAutoTestsIdPatchWithHttpInfo(id: string, opts: Object): Promise<any>;
+      adaptersAutoTestsIdPatchWithHttpInfo(id: string, opts: {
+          "": Array<any>;
+      }): Promise<any>;
       /**
        * Patch auto test
        * See <a href=\"https://www.rfc-editor.org/rfc/rfc6902\" target=\"_blank\">RFC 6902: JavaScript Object Notation (JSON) Patch</a> for details
@@ -262,7 +186,9 @@ declare module 'adapters-api/api/AutoTestsApi' {
        * @param {Array.<module:model/Operation>} opts.operation
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}
        */
-      adaptersAutoTestsIdPatch(id: string, opts: Object): Promise<any>;
+      adaptersAutoTestsIdPatch(id: string, opts: {
+          "": Array<any>;
+      }): Promise<any>;
       /**
        * Unlink autotest from work item
        * @param {String} id Internal (UUID) or global (integer) identifier
@@ -309,7 +235,9 @@ declare module 'adapters-api/api/AutoTestsApi' {
        * @param {module:model/WorkItemIdApiModel} [workItemIdApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing HTTP response
        */
-      adaptersAutoTestsIdWorkItemsPostWithHttpInfo(id: string, opts: Object): Promise<any>;
+      adaptersAutoTestsIdWorkItemsPostWithHttpInfo(id: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Link autotest with work items
        * @param {String} id Internal (UUID) or global (integer) identifier
@@ -317,35 +245,45 @@ declare module 'adapters-api/api/AutoTestsApi' {
        * @param {module:model/WorkItemIdApiModel} opts.workItemIdApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}
        */
-      adaptersAutoTestsIdWorkItemsPost(id: string, opts: Object): Promise<any>;
+      adaptersAutoTestsIdWorkItemsPost(id: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Create autotest
        * @param {Object} opts Optional parameters
        * @param {module:model/AutoTestCreateApiModel} [autoTestCreateApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/AutoTestApiResult} and HTTP response
        */
-      adaptersAutoTestsPostWithHttpInfo(opts: Object): Promise<any>;
+      adaptersAutoTestsPostWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Create autotest
        * @param {Object} opts Optional parameters
        * @param {module:model/AutoTestCreateApiModel} opts.autoTestCreateApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/AutoTestApiResult}
        */
-      adaptersAutoTestsPost(opts: Object): Promise<any>;
+      adaptersAutoTestsPost(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Update autotest
        * @param {Object} opts Optional parameters
        * @param {module:model/AutoTestUpdateApiModel} [autoTestUpdateApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing HTTP response
        */
-      adaptersAutoTestsPutWithHttpInfo(opts: Object): Promise<any>;
+      adaptersAutoTestsPutWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Update autotest
        * @param {Object} opts Optional parameters
        * @param {module:model/AutoTestUpdateApiModel} opts.autoTestUpdateApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}
        */
-      adaptersAutoTestsPut(opts: Object): Promise<any>;
+      adaptersAutoTestsPut(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Search for autotests
        * @param {Object} opts Optional parameters
@@ -375,6 +313,7 @@ declare module 'adapters-api/api/AutoTestsApi' {
           orderBy: string;
           searchField: string;
           searchValue: string;
+          "": module;
       }): Promise<any>;
   }
 
@@ -408,6 +347,18 @@ declare module 'adapters-api/api/ConfigurationsApi' {
       */
       constructor(apiClient: module);
       /**
+       * Get configuration by internal or global ID
+       * @param {String} id Internal (UUID) or global (integer) identifier
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ConfigurationApiResult} and HTTP response
+       */
+      adaptersConfigurationsIdGetWithHttpInfo(id: string): Promise<any>;
+      /**
+       * Get configuration by internal or global ID
+       * @param {String} id Internal (UUID) or global (integer) identifier
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ConfigurationApiResult}
+       */
+      adaptersConfigurationsIdGet(id: string): Promise<any>;
+      /**
        * Search for configurations
        * @param {Object} opts Optional parameters
        * @param {Number} [skip] Amount of items to be skipped (offset)
@@ -436,6 +387,7 @@ declare module 'adapters-api/api/ConfigurationsApi' {
           orderBy: string;
           searchField: string;
           searchValue: string;
+          "": module;
       }): Promise<any>;
   }
 
@@ -475,7 +427,9 @@ declare module 'adapters-api/api/CustomAttributesApi' {
        * @param {module:model/GlobalCustomAttributeUpdateApiModel} [globalCustomAttributeUpdateApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/CustomAttributeApiResult} and HTTP response
        */
-      adaptersCustomAttributesGlobalIdPutWithHttpInfo(id: string, opts: Object): Promise<any>;
+      adaptersCustomAttributesGlobalIdPutWithHttpInfo(id: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Update global attribute
        * @param {String} id Unique ID of attribute
@@ -483,21 +437,27 @@ declare module 'adapters-api/api/CustomAttributesApi' {
        * @param {module:model/GlobalCustomAttributeUpdateApiModel} opts.globalCustomAttributeUpdateApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/CustomAttributeApiResult}
        */
-      adaptersCustomAttributesGlobalIdPut(id: string, opts: Object): Promise<any>;
+      adaptersCustomAttributesGlobalIdPut(id: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Create global attribute
        * @param {Object} opts Optional parameters
        * @param {module:model/GlobalCustomAttributePostApiModel} [globalCustomAttributePostApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/CustomAttributeApiResult} and HTTP response
        */
-      adaptersCustomAttributesGlobalPostWithHttpInfo(opts: Object): Promise<any>;
+      adaptersCustomAttributesGlobalPostWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Create global attribute
        * @param {Object} opts Optional parameters
        * @param {module:model/GlobalCustomAttributePostApiModel} opts.globalCustomAttributePostApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/CustomAttributeApiResult}
        */
-      adaptersCustomAttributesGlobalPost(opts: Object): Promise<any>;
+      adaptersCustomAttributesGlobalPost(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Get attribute by ID
        * @param {String} id Unique ID of attribute
@@ -539,6 +499,7 @@ declare module 'adapters-api/api/CustomAttributesApi' {
           orderBy: string;
           searchField: string;
           searchValue: string;
+          "": module;
       }): Promise<any>;
   }
 
@@ -589,14 +550,18 @@ declare module 'adapters-api/api/ParametersApi' {
        * @param {module:model/CreateParameterApiModel} [createParameterApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ParameterApiResult} and HTTP response
        */
-      adaptersParametersPostWithHttpInfo(opts: Object): Promise<any>;
+      adaptersParametersPostWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Create parameter
        * @param {Object} opts Optional parameters
        * @param {module:model/CreateParameterApiModel} opts.createParameterApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ParameterApiResult}
        */
-      adaptersParametersPost(opts: Object): Promise<any>;
+      adaptersParametersPost(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Search for parameters
        * @param {Object} opts Optional parameters
@@ -626,6 +591,7 @@ declare module 'adapters-api/api/ParametersApi' {
           orderBy: string;
           searchField: string;
           searchValue: string;
+          "": module;
       }): Promise<any>;
   }
 
@@ -665,7 +631,9 @@ declare module 'adapters-api/api/ProjectAttributesApi' {
        * @param {module:model/CustomAttributePutModel} [customAttributePutModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing HTTP response
        */
-      adaptersProjectsProjectIdAttributesPutWithHttpInfo(projectId: string, opts: Object): Promise<any>;
+      adaptersProjectsProjectIdAttributesPutWithHttpInfo(projectId: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Edit attribute of the project
        * @param {String} projectId
@@ -673,7 +641,9 @@ declare module 'adapters-api/api/ProjectAttributesApi' {
        * @param {module:model/CustomAttributePutModel} opts.customAttributePutModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}
        */
-      adaptersProjectsProjectIdAttributesPut(projectId: string, opts: Object): Promise<any>;
+      adaptersProjectsProjectIdAttributesPut(projectId: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Search for attributes used in the project
        * @param {String} projectId
@@ -705,6 +675,7 @@ declare module 'adapters-api/api/ProjectAttributesApi' {
           orderBy: string;
           searchField: string;
           searchValue: string;
+          "": module;
       }): Promise<any>;
   }
 
@@ -773,14 +744,18 @@ declare module 'adapters-api/api/ProjectsApi' {
        * @param {module:model/CreateProjectApiModel} [createProjectApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ProjectApiResult} and HTTP response
        */
-      adaptersProjectsPostWithHttpInfo(opts: Object): Promise<any>;
+      adaptersProjectsPostWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Create project
        * @param {Object} opts Optional parameters
        * @param {module:model/CreateProjectApiModel} opts.createProjectApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ProjectApiResult}
        */
-      adaptersProjectsPost(opts: Object): Promise<any>;
+      adaptersProjectsPost(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Search for projects
        * @param {Object} opts Optional parameters
@@ -810,6 +785,7 @@ declare module 'adapters-api/api/ProjectsApi' {
           orderBy: string;
           searchField: string;
           searchValue: string;
+          "": module;
       }): Promise<any>;
   }
 
@@ -875,6 +851,49 @@ declare module 'adapters-api/api/ProjectSectionsApi' {
   }
 
 }
+declare module 'adapters-api/api/ProjectTestPlanAttributesApi' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+  * ProjectTestPlanAttributes service.
+  * @module api/ProjectTestPlanAttributesApi
+  * @version 1.0.0
+  */
+  export default class ProjectTestPlanAttributesApi {
+      apiClient: any;
+      /**
+      * Constructs a new ProjectTestPlanAttributesApi.
+      * @alias module:api/ProjectTestPlanAttributesApi
+      * @class
+      * @param {module:ApiClient} [apiClient] Optional API client implementation to use,
+      * default to {@link module:ApiClient#instance} if unspecified.
+      */
+      constructor(apiClient: module);
+      /**
+       * Get project's test plan attributes
+       * @param {String} projectId Internal (UUID) or global (integer) identifier
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Array.<module:model/CustomAttributeApiResult>} and HTTP response
+       */
+      adaptersProjectsProjectIdTestPlansAttributesGetWithHttpInfo(projectId: string): Promise<any>;
+      /**
+       * Get project's test plan attributes
+       * @param {String} projectId Internal (UUID) or global (integer) identifier
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Array.<module:model/CustomAttributeApiResult>}
+       */
+      adaptersProjectsProjectIdTestPlansAttributesGet(projectId: string): Promise<any>;
+  }
+
+}
 declare module 'adapters-api/api/ProjectWorkItemsApi' {
   /**
    * API
@@ -934,6 +953,7 @@ declare module 'adapters-api/api/ProjectWorkItemsApi' {
           orderBy: string;
           searchField: string;
           searchValue: string;
+          "": module;
       }): Promise<any>;
   }
 
@@ -973,7 +993,9 @@ declare module 'adapters-api/api/SectionsApi' {
        * @param {module:model/DeletionState} [isDeleted]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/SectionWithStepsModel} and HTTP response
        */
-      adaptersSectionsIdGetWithHttpInfo(id: string, opts: Object): Promise<any>;
+      adaptersSectionsIdGetWithHttpInfo(id: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Get section
        * @param {String} id
@@ -981,21 +1003,162 @@ declare module 'adapters-api/api/SectionsApi' {
        * @param {module:model/DeletionState} opts.isDeleted
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/SectionWithStepsModel}
        */
-      adaptersSectionsIdGet(id: string, opts: Object): Promise<any>;
+      adaptersSectionsIdGet(id: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Create section
        * @param {Object} opts Optional parameters
        * @param {module:model/SectionPostModel} [sectionPostModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/SectionWithStepsModel} and HTTP response
        */
-      adaptersSectionsPostWithHttpInfo(opts: Object): Promise<any>;
+      adaptersSectionsPostWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Create section
        * @param {Object} opts Optional parameters
        * @param {module:model/SectionPostModel} opts.sectionPostModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/SectionWithStepsModel}
        */
-      adaptersSectionsPost(opts: Object): Promise<any>;
+      adaptersSectionsPost(opts: {
+          "": module;
+      }): Promise<any>;
+  }
+
+}
+declare module 'adapters-api/api/TestPlansApi' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+  * TestPlans service.
+  * @module api/TestPlansApi
+  * @version 1.0.0
+  */
+  export default class TestPlansApi {
+      apiClient: any;
+      /**
+      * Constructs a new TestPlansApi.
+      * @alias module:api/TestPlansApi
+      * @class
+      * @param {module:ApiClient} [apiClient] Optional API client implementation to use,
+      * default to {@link module:ApiClient#instance} if unspecified.
+      */
+      constructor(apiClient: module);
+      /**
+       * Get analytics by TestPlan
+       * @param {String} id Internal (UUID) or global (integer) identifier
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/TestPlanAnalyticApiResult} and HTTP response
+       */
+      adaptersTestPlansIdAnalyticsGetWithHttpInfo(id: string): Promise<any>;
+      /**
+       * Get analytics by TestPlan
+       * @param {String} id Internal (UUID) or global (integer) identifier
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/TestPlanAnalyticApiResult}
+       */
+      adaptersTestPlansIdAnalyticsGet(id: string): Promise<any>;
+      /**
+       * Get TestPlan by Id or GlobalId
+       * @param {String} id Internal (UUID) or global (integer) identifier
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/TestPlanApiResult} and HTTP response
+       */
+      adaptersTestPlansIdGetWithHttpInfo(id: string): Promise<any>;
+      /**
+       * Get TestPlan by Id or GlobalId
+       * @param {String} id Internal (UUID) or global (integer) identifier
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/TestPlanApiResult}
+       */
+      adaptersTestPlansIdGet(id: string): Promise<any>;
+      /**
+       * Update TestPlan
+       * @param {Object} opts Optional parameters
+       * @param {module:model/UpdateTestPlanApiModel} [updateTestPlanApiModel]
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing HTTP response
+       */
+      adaptersTestPlansPutWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
+      /**
+       * Update TestPlan
+       * @param {Object} opts Optional parameters
+       * @param {module:model/UpdateTestPlanApiModel} opts.updateTestPlanApiModel
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}
+       */
+      adaptersTestPlansPut(opts: {
+          "": module;
+      }): Promise<any>;
+  }
+
+}
+declare module 'adapters-api/api/TestPointsApi' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+  * TestPoints service.
+  * @module api/TestPointsApi
+  * @version 1.0.0
+  */
+  export default class TestPointsApi {
+      apiClient: any;
+      /**
+      * Constructs a new TestPointsApi.
+      * @alias module:api/TestPointsApi
+      * @class
+      * @param {module:ApiClient} [apiClient] Optional API client implementation to use,
+      * default to {@link module:ApiClient#instance} if unspecified.
+      */
+      constructor(apiClient: module);
+      /**
+       * Search for test points
+       * @param {Object} opts Optional parameters
+       * @param {Number} [skip] Amount of items to be skipped (offset)
+       * @param {Number} [take] Amount of items to be taken (limit)
+       * @param {String} [orderBy] SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
+       * @param {String} [searchField] Property name for searching
+       * @param {String} [searchValue] Value for searching
+       * @param {module:model/TestPointFilterApiModel} [testPointFilterApiModel]
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Array.<module:model/TestPointShortApiResult>} and HTTP response
+       */
+      adaptersTestPointsSearchPostWithHttpInfo(opts: Object): Promise<any>;
+      /**
+       * Search for test points
+       * @param {Object} opts Optional parameters
+       * @param {Number} opts.skip Amount of items to be skipped (offset)
+       * @param {Number} opts.take Amount of items to be taken (limit)
+       * @param {String} opts.orderBy SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
+       * @param {String} opts.searchField Property name for searching
+       * @param {String} opts.searchValue Value for searching
+       * @param {module:model/TestPointFilterApiModel} opts.testPointFilterApiModel
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Array.<module:model/TestPointShortApiResult>}
+       */
+      adaptersTestPointsSearchPost(opts: {
+          skip: number;
+          take: number;
+          orderBy: string;
+          searchField: string;
+          searchValue: string;
+          "": module;
+      }): Promise<any>;
   }
 
 }
@@ -1046,7 +1209,9 @@ declare module 'adapters-api/api/TestResultsApi' {
        * @param {module:model/TestResultUpdateRequest} [testResultUpdateRequest]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing HTTP response
        */
-      adaptersTestResultsIdPutWithHttpInfo(id: string, opts: Object): Promise<any>;
+      adaptersTestResultsIdPutWithHttpInfo(id: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Edit test result by ID
        * @param {String} id
@@ -1054,7 +1219,9 @@ declare module 'adapters-api/api/TestResultsApi' {
        * @param {module:model/TestResultUpdateRequest} opts.testResultUpdateRequest
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}
        */
-      adaptersTestResultsIdPut(id: string, opts: Object): Promise<any>;
+      adaptersTestResultsIdPut(id: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Search for test results
        * @param {Object} opts Optional parameters
@@ -1084,6 +1251,7 @@ declare module 'adapters-api/api/TestResultsApi' {
           orderBy: string;
           searchField: string;
           searchValue: string;
+          "": module;
       }): Promise<any>;
   }
 
@@ -1147,7 +1315,9 @@ declare module 'adapters-api/api/TestRunsApi' {
        * @param {module:model/ManualRerunSelectTestResultsApiModel} [manualRerunSelectTestResultsApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ManualRerunApiResult} and HTTP response
        */
-      adaptersTestRunsIdRerunsPostWithHttpInfo(id: string, opts: Object): Promise<any>;
+      adaptersTestRunsIdRerunsPostWithHttpInfo(id: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Manual autotests rerun in test run
        * @param {String} id
@@ -1155,7 +1325,9 @@ declare module 'adapters-api/api/TestRunsApi' {
        * @param {module:model/ManualRerunSelectTestResultsApiModel} opts.manualRerunSelectTestResultsApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ManualRerunApiResult}
        */
-      adaptersTestRunsIdRerunsPost(id: string, opts: Object): Promise<any>;
+      adaptersTestRunsIdRerunsPost(id: string, opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Start TestRun
        * @param {String} id
@@ -1187,7 +1359,9 @@ declare module 'adapters-api/api/TestRunsApi' {
        * @param {Array.<module:model/AutoTestResultsForTestRunModel>} [autoTestResultsForTestRunModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Array.<String>} and HTTP response
        */
-      adaptersTestRunsIdTestResultsPostWithHttpInfo(id: string, opts: Object): Promise<any>;
+      adaptersTestRunsIdTestResultsPostWithHttpInfo(id: string, opts: {
+          "": Array<any>;
+      }): Promise<any>;
       /**
        * Send test results to the test runs in the system
        * @param {String} id
@@ -1195,35 +1369,45 @@ declare module 'adapters-api/api/TestRunsApi' {
        * @param {Array.<module:model/AutoTestResultsForTestRunModel>} opts.autoTestResultsForTestRunModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Array.<String>}
        */
-      adaptersTestRunsIdTestResultsPost(id: string, opts: Object): Promise<any>;
+      adaptersTestRunsIdTestResultsPost(id: string, opts: {
+          "": Array<any>;
+      }): Promise<any>;
       /**
        * Create empty TestRun
        * @param {Object} opts Optional parameters
        * @param {module:model/CreateEmptyTestRunApiModel} [createEmptyTestRunApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/TestRunApiResult} and HTTP response
        */
-      adaptersTestRunsPostWithHttpInfo(opts: Object): Promise<any>;
+      adaptersTestRunsPostWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Create empty TestRun
        * @param {Object} opts Optional parameters
        * @param {module:model/CreateEmptyTestRunApiModel} opts.createEmptyTestRunApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/TestRunApiResult}
        */
-      adaptersTestRunsPost(opts: Object): Promise<any>;
+      adaptersTestRunsPost(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Update empty TestRun
        * @param {Object} opts Optional parameters
        * @param {module:model/UpdateEmptyTestRunApiModel} [updateEmptyTestRunApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing HTTP response
        */
-      adaptersTestRunsPutWithHttpInfo(opts: Object): Promise<any>;
+      adaptersTestRunsPutWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Update empty TestRun
        * @param {Object} opts Optional parameters
        * @param {module:model/UpdateEmptyTestRunApiModel} opts.updateEmptyTestRunApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}
        */
-      adaptersTestRunsPut(opts: Object): Promise<any>;
+      adaptersTestRunsPut(opts: {
+          "": module;
+      }): Promise<any>;
   }
 
 }
@@ -1318,19 +1502,95 @@ declare module 'adapters-api/api/WorkItemsApi' {
           versionNumber: number;
       }): Promise<any>;
       /**
+       * Get test results history of work item
+       * @param {String} id
+       * @param {Object} opts Optional parameters
+       * @param {Date} [from] Take results from this date
+       * @param {Date} [to] Take results until this date
+       * @param {Array.<String>} [configurationIds] Identifiers of test result configurations
+       * @param {String} [testPlanId] Identifier of test plan which contains test results
+       * @param {Array.<String>} [userIds] Identifiers of users who set test results
+       * @param {Array.<String>} [statusCodes] List of status codes of test results
+       * @param {Boolean} [automated] If result must consist of only manual/automated test results
+       * @param {String} [testRunId] Identifier of test run which contains test results
+       * @param {Number} [skip] Amount of items to be skipped (offset)
+       * @param {Number} [take] Amount of items to be taken (limit)
+       * @param {String} [orderBy] SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
+       * @param {String} [searchField] Property name for searching
+       * @param {String} [searchValue] Value for searching
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Array.<module:model/TestResultHistoryReportApiResult>} and HTTP response
+       */
+      adaptersWorkItemsIdTestResultsHistoryGetWithHttpInfo(id: string, opts: Object): Promise<any>;
+      /**
+       * Get test results history of work item
+       * @param {String} id
+       * @param {Object} opts Optional parameters
+       * @param {Date} opts.from Take results from this date
+       * @param {Date} opts.to Take results until this date
+       * @param {Array.<String>} opts.configurationIds Identifiers of test result configurations
+       * @param {String} opts.testPlanId Identifier of test plan which contains test results
+       * @param {Array.<String>} opts.userIds Identifiers of users who set test results
+       * @param {Array.<String>} opts.statusCodes List of status codes of test results
+       * @param {Boolean} opts.automated If result must consist of only manual/automated test results
+       * @param {String} opts.testRunId Identifier of test run which contains test results
+       * @param {Number} opts.skip Amount of items to be skipped (offset)
+       * @param {Number} opts.take Amount of items to be taken (limit)
+       * @param {String} opts.orderBy SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
+       * @param {String} opts.searchField Property name for searching
+       * @param {String} opts.searchValue Value for searching
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Array.<module:model/TestResultHistoryReportApiResult>}
+       */
+      adaptersWorkItemsIdTestResultsHistoryGet(id: string, opts: {
+          from: Date;
+          to: Date;
+          configurationIds: Array<string>;
+          testPlanId: string;
+          userIds: Array<string>;
+          statusCodes: Array<string>;
+          automated: boolean;
+          testRunId: string;
+          skip: number;
+          take: number;
+          orderBy: string;
+          searchField: string;
+          searchValue: string;
+      }): Promise<any>;
+      /**
        * Creates work item
        * @param {Object} opts Optional parameters
        * @param {module:model/CreateWorkItemApiModel} [createWorkItemApiModel]
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/WorkItemApiResult} and HTTP response
        */
-      adaptersWorkItemsPostWithHttpInfo(opts: Object): Promise<any>;
+      adaptersWorkItemsPostWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Creates work item
        * @param {Object} opts Optional parameters
        * @param {module:model/CreateWorkItemApiModel} opts.createWorkItemApiModel
        * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/WorkItemApiResult}
        */
-      adaptersWorkItemsPost(opts: Object): Promise<any>;
+      adaptersWorkItemsPost(opts: {
+          "": module;
+      }): Promise<any>;
+      /**
+       * Updates work item
+       * @param {Object} opts Optional parameters
+       * @param {module:model/UpdateWorkItemApiModel} [updateWorkItemApiModel]
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing HTTP response
+       */
+      adaptersWorkItemsPutWithHttpInfo(opts: {
+          "": module;
+      }): Promise<any>;
+      /**
+       * Updates work item
+       * @param {Object} opts Optional parameters
+       * @param {module:model/UpdateWorkItemApiModel} opts.updateWorkItemApiModel
+       * @return {Promise} a {@link https://www.promisejs.org/|Promise}
+       */
+      adaptersWorkItemsPut(opts: {
+          "": module;
+      }): Promise<any>;
       /**
        * Search for work items
        * @param {Object} opts Optional parameters
@@ -1360,6 +1620,7 @@ declare module 'adapters-api/api/WorkItemsApi' {
           orderBy: string;
           searchField: string;
           searchValue: string;
+          "": module;
       }): Promise<any>;
   }
 
@@ -1627,10 +1888,11 @@ declare module 'adapters-api/index' {
   import AttachmentUpdateRequest from 'adapters-api/model/AttachmentUpdateRequest';
   import AutoTest from 'adapters-api/model/AutoTest';
   import AutoTestApiResult from 'adapters-api/model/AutoTestApiResult';
-  import AutoTestCaseApiModel from 'adapters-api/model/AutoTestCaseApiModel';
+  import AutoTestCaseModel from 'adapters-api/model/AutoTestCaseModel';
   import AutoTestCreateApiModel from 'adapters-api/model/AutoTestCreateApiModel';
   import AutoTestFilterApiModel from 'adapters-api/model/AutoTestFilterApiModel';
   import AutoTestIdModel from 'adapters-api/model/AutoTestIdModel';
+  import AutoTestLayerModel from 'adapters-api/model/AutoTestLayerModel';
   import AutoTestModel from 'adapters-api/model/AutoTestModel';
   import AutoTestResultReasonShort from 'adapters-api/model/AutoTestResultReasonShort';
   import AutoTestResultsForTestRunModel from 'adapters-api/model/AutoTestResultsForTestRunModel';
@@ -1645,6 +1907,7 @@ declare module 'adapters-api/index' {
   import AutoTestUpdateApiModel from 'adapters-api/model/AutoTestUpdateApiModel';
   import AutoTestWorkItemIdentifierApiResult from 'adapters-api/model/AutoTestWorkItemIdentifierApiResult';
   import AvailableTestResultOutcome from 'adapters-api/model/AvailableTestResultOutcome';
+  import ConfigurationApiResult from 'adapters-api/model/ConfigurationApiResult';
   import ConfigurationFilterModel from 'adapters-api/model/ConfigurationFilterModel';
   import ConfigurationModel from 'adapters-api/model/ConfigurationModel';
   import ConfigurationShortModel from 'adapters-api/model/ConfigurationShortModel';
@@ -1675,11 +1938,11 @@ declare module 'adapters-api/index' {
   import ImageResizeType from 'adapters-api/model/ImageResizeType';
   import Int32RangeSelectorModel from 'adapters-api/model/Int32RangeSelectorModel';
   import Int64RangeSelectorModel from 'adapters-api/model/Int64RangeSelectorModel';
-  import IterationApiResult from 'adapters-api/model/IterationApiResult';
   import IterationModel from 'adapters-api/model/IterationModel';
   import LabelApiModel from 'adapters-api/model/LabelApiModel';
   import LabelApiResult from 'adapters-api/model/LabelApiResult';
   import LabelShortModel from 'adapters-api/model/LabelShortModel';
+  import LastTestResultApiResult from 'adapters-api/model/LastTestResultApiResult';
   import LayerApiModel from 'adapters-api/model/LayerApiModel';
   import LayerApiResult from 'adapters-api/model/LayerApiResult';
   import LayerSource from 'adapters-api/model/LayerSource';
@@ -1697,7 +1960,6 @@ declare module 'adapters-api/index' {
   import Operation from 'adapters-api/model/Operation';
   import ParameterApiResult from 'adapters-api/model/ParameterApiResult';
   import ParameterIterationModel from 'adapters-api/model/ParameterIterationModel';
-  import ParameterShortApiResult from 'adapters-api/model/ParameterShortApiResult';
   import ParameterShortModel from 'adapters-api/model/ParameterShortModel';
   import ParametersFilterApiModel from 'adapters-api/model/ParametersFilterApiModel';
   import ProblemDetails from 'adapters-api/model/ProblemDetails';
@@ -1706,6 +1968,7 @@ declare module 'adapters-api/index' {
   import ProjectShortestApiResult from 'adapters-api/model/ProjectShortestApiResult';
   import ProjectTypeModel from 'adapters-api/model/ProjectTypeModel';
   import ProjectsFilterModel from 'adapters-api/model/ProjectsFilterModel';
+  import RelatedTestCaseApiModel from 'adapters-api/model/RelatedTestCaseApiModel';
   import SectionModel from 'adapters-api/model/SectionModel';
   import SectionPostModel from 'adapters-api/model/SectionPostModel';
   import SectionWithStepsModel from 'adapters-api/model/SectionWithStepsModel';
@@ -1716,6 +1979,16 @@ declare module 'adapters-api/index' {
   import StepPostModel from 'adapters-api/model/StepPostModel';
   import StepResultApiModel from 'adapters-api/model/StepResultApiModel';
   import TagModel from 'adapters-api/model/TagModel';
+  import TestPlanAnalyticApiResult from 'adapters-api/model/TestPlanAnalyticApiResult';
+  import TestPlanApiResult from 'adapters-api/model/TestPlanApiResult';
+  import TestPlanGroupByStatus from 'adapters-api/model/TestPlanGroupByStatus';
+  import TestPlanGroupByStatusCode from 'adapters-api/model/TestPlanGroupByStatusCode';
+  import TestPlanGroupByStatusType from 'adapters-api/model/TestPlanGroupByStatusType';
+  import TestPlanStatusModel from 'adapters-api/model/TestPlanStatusModel';
+  import TestPointFilterApiModel from 'adapters-api/model/TestPointFilterApiModel';
+  import TestPointShortApiResult from 'adapters-api/model/TestPointShortApiResult';
+  import TestPointStatus from 'adapters-api/model/TestPointStatus';
+  import TestResultHistoryReportApiResult from 'adapters-api/model/TestResultHistoryReportApiResult';
   import TestResultLinkApiResult from 'adapters-api/model/TestResultLinkApiResult';
   import TestResultOutcome from 'adapters-api/model/TestResultOutcome';
   import TestResultResponse from 'adapters-api/model/TestResultResponse';
@@ -1731,6 +2004,9 @@ declare module 'adapters-api/index' {
   import TestStatusType from 'adapters-api/model/TestStatusType';
   import UpdateEmptyTestRunApiModel from 'adapters-api/model/UpdateEmptyTestRunApiModel';
   import UpdateLinkApiModel from 'adapters-api/model/UpdateLinkApiModel';
+  import UpdateStepApiModel from 'adapters-api/model/UpdateStepApiModel';
+  import UpdateTestPlanApiModel from 'adapters-api/model/UpdateTestPlanApiModel';
+  import UpdateWorkItemApiModel from 'adapters-api/model/UpdateWorkItemApiModel';
   import ValidationProblemDetails from 'adapters-api/model/ValidationProblemDetails';
   import WorkItemApiResult from 'adapters-api/model/WorkItemApiResult';
   import WorkItemEntityTypeApiModel from 'adapters-api/model/WorkItemEntityTypeApiModel';
@@ -1743,6 +2019,7 @@ declare module 'adapters-api/index' {
   import WorkItemSelectApiModel from 'adapters-api/model/WorkItemSelectApiModel';
   import WorkItemShortApiResult from 'adapters-api/model/WorkItemShortApiResult';
   import WorkItemSourceTypeModel from 'adapters-api/model/WorkItemSourceTypeModel';
+  import WorkItemState from 'adapters-api/model/WorkItemState';
   import WorkItemStateApiModel from 'adapters-api/model/WorkItemStateApiModel';
   import WorkItemStates from 'adapters-api/model/WorkItemStates';
   import WorkItemTypeModel from 'adapters-api/model/WorkItemTypeModel';
@@ -1755,9 +2032,12 @@ declare module 'adapters-api/index' {
   import ParametersApi from 'adapters-api/api/ParametersApi';
   import ProjectAttributesApi from 'adapters-api/api/ProjectAttributesApi';
   import ProjectSectionsApi from 'adapters-api/api/ProjectSectionsApi';
+  import ProjectTestPlanAttributesApi from 'adapters-api/api/ProjectTestPlanAttributesApi';
   import ProjectWorkItemsApi from 'adapters-api/api/ProjectWorkItemsApi';
   import ProjectsApi from 'adapters-api/api/ProjectsApi';
   import SectionsApi from 'adapters-api/api/SectionsApi';
+  import TestPlansApi from 'adapters-api/api/TestPlansApi';
+  import TestPointsApi from 'adapters-api/api/TestPointsApi';
   import TestResultsApi from 'adapters-api/api/TestResultsApi';
   import TestRunsApi from 'adapters-api/api/TestRunsApi';
   import WorkItemsApi from 'adapters-api/api/WorkItemsApi';
@@ -1850,10 +2130,10 @@ declare module 'adapters-api/index' {
    */
   AutoTestApiResult, 
   /**
-   * The AutoTestCaseApiModel model constructor.
-   * @property {module:model/AutoTestCaseApiModel}
+   * The AutoTestCaseModel model constructor.
+   * @property {module:model/AutoTestCaseModel}
    */
-  AutoTestCaseApiModel, 
+  AutoTestCaseModel, 
   /**
    * The AutoTestCreateApiModel model constructor.
    * @property {module:model/AutoTestCreateApiModel}
@@ -1869,6 +2149,11 @@ declare module 'adapters-api/index' {
    * @property {module:model/AutoTestIdModel}
    */
   AutoTestIdModel, 
+  /**
+   * The AutoTestLayerModel model constructor.
+   * @property {module:model/AutoTestLayerModel}
+   */
+  AutoTestLayerModel, 
   /**
    * The AutoTestModel model constructor.
    * @property {module:model/AutoTestModel}
@@ -1939,6 +2224,11 @@ declare module 'adapters-api/index' {
    * @property {module:model/AvailableTestResultOutcome}
    */
   AvailableTestResultOutcome, 
+  /**
+   * The ConfigurationApiResult model constructor.
+   * @property {module:model/ConfigurationApiResult}
+   */
+  ConfigurationApiResult, 
   /**
    * The ConfigurationFilterModel model constructor.
    * @property {module:model/ConfigurationFilterModel}
@@ -2090,11 +2380,6 @@ declare module 'adapters-api/index' {
    */
   Int64RangeSelectorModel, 
   /**
-   * The IterationApiResult model constructor.
-   * @property {module:model/IterationApiResult}
-   */
-  IterationApiResult, 
-  /**
    * The IterationModel model constructor.
    * @property {module:model/IterationModel}
    */
@@ -2114,6 +2399,11 @@ declare module 'adapters-api/index' {
    * @property {module:model/LabelShortModel}
    */
   LabelShortModel, 
+  /**
+   * The LastTestResultApiResult model constructor.
+   * @property {module:model/LastTestResultApiResult}
+   */
+  LastTestResultApiResult, 
   /**
    * The LayerApiModel model constructor.
    * @property {module:model/LayerApiModel}
@@ -2200,11 +2490,6 @@ declare module 'adapters-api/index' {
    */
   ParameterIterationModel, 
   /**
-   * The ParameterShortApiResult model constructor.
-   * @property {module:model/ParameterShortApiResult}
-   */
-  ParameterShortApiResult, 
-  /**
    * The ParameterShortModel model constructor.
    * @property {module:model/ParameterShortModel}
    */
@@ -2244,6 +2529,11 @@ declare module 'adapters-api/index' {
    * @property {module:model/ProjectsFilterModel}
    */
   ProjectsFilterModel, 
+  /**
+   * The RelatedTestCaseApiModel model constructor.
+   * @property {module:model/RelatedTestCaseApiModel}
+   */
+  RelatedTestCaseApiModel, 
   /**
    * The SectionModel model constructor.
    * @property {module:model/SectionModel}
@@ -2294,6 +2584,56 @@ declare module 'adapters-api/index' {
    * @property {module:model/TagModel}
    */
   TagModel, 
+  /**
+   * The TestPlanAnalyticApiResult model constructor.
+   * @property {module:model/TestPlanAnalyticApiResult}
+   */
+  TestPlanAnalyticApiResult, 
+  /**
+   * The TestPlanApiResult model constructor.
+   * @property {module:model/TestPlanApiResult}
+   */
+  TestPlanApiResult, 
+  /**
+   * The TestPlanGroupByStatus model constructor.
+   * @property {module:model/TestPlanGroupByStatus}
+   */
+  TestPlanGroupByStatus, 
+  /**
+   * The TestPlanGroupByStatusCode model constructor.
+   * @property {module:model/TestPlanGroupByStatusCode}
+   */
+  TestPlanGroupByStatusCode, 
+  /**
+   * The TestPlanGroupByStatusType model constructor.
+   * @property {module:model/TestPlanGroupByStatusType}
+   */
+  TestPlanGroupByStatusType, 
+  /**
+   * The TestPlanStatusModel model constructor.
+   * @property {module:model/TestPlanStatusModel}
+   */
+  TestPlanStatusModel, 
+  /**
+   * The TestPointFilterApiModel model constructor.
+   * @property {module:model/TestPointFilterApiModel}
+   */
+  TestPointFilterApiModel, 
+  /**
+   * The TestPointShortApiResult model constructor.
+   * @property {module:model/TestPointShortApiResult}
+   */
+  TestPointShortApiResult, 
+  /**
+   * The TestPointStatus model constructor.
+   * @property {module:model/TestPointStatus}
+   */
+  TestPointStatus, 
+  /**
+   * The TestResultHistoryReportApiResult model constructor.
+   * @property {module:model/TestResultHistoryReportApiResult}
+   */
+  TestResultHistoryReportApiResult, 
   /**
    * The TestResultLinkApiResult model constructor.
    * @property {module:model/TestResultLinkApiResult}
@@ -2370,6 +2710,21 @@ declare module 'adapters-api/index' {
    */
   UpdateLinkApiModel, 
   /**
+   * The UpdateStepApiModel model constructor.
+   * @property {module:model/UpdateStepApiModel}
+   */
+  UpdateStepApiModel, 
+  /**
+   * The UpdateTestPlanApiModel model constructor.
+   * @property {module:model/UpdateTestPlanApiModel}
+   */
+  UpdateTestPlanApiModel, 
+  /**
+   * The UpdateWorkItemApiModel model constructor.
+   * @property {module:model/UpdateWorkItemApiModel}
+   */
+  UpdateWorkItemApiModel, 
+  /**
    * The ValidationProblemDetails model constructor.
    * @property {module:model/ValidationProblemDetails}
    */
@@ -2429,6 +2784,11 @@ declare module 'adapters-api/index' {
    * @property {module:model/WorkItemSourceTypeModel}
    */
   WorkItemSourceTypeModel, 
+  /**
+   * The WorkItemState model constructor.
+   * @property {module:model/WorkItemState}
+   */
+  WorkItemState, 
   /**
    * The WorkItemStateApiModel model constructor.
    * @property {module:model/WorkItemStateApiModel}
@@ -2490,6 +2850,11 @@ declare module 'adapters-api/index' {
   */
   ProjectSectionsApi, 
   /**
+  * The ProjectTestPlanAttributesApi service constructor.
+  * @property {module:api/ProjectTestPlanAttributesApi}
+  */
+  ProjectTestPlanAttributesApi, 
+  /**
   * The ProjectWorkItemsApi service constructor.
   * @property {module:api/ProjectWorkItemsApi}
   */
@@ -2504,6 +2869,16 @@ declare module 'adapters-api/index' {
   * @property {module:api/SectionsApi}
   */
   SectionsApi, 
+  /**
+  * The TestPlansApi service constructor.
+  * @property {module:api/TestPlansApi}
+  */
+  TestPlansApi, 
+  /**
+  * The TestPointsApi service constructor.
+  * @property {module:api/TestPointsApi}
+  */
+  TestPointsApi, 
   /**
   * The TestResultsApi service constructor.
   * @property {module:api/TestResultsApi}
@@ -2564,7 +2939,9 @@ declare module 'adapters-api/model/AssignAttachmentApiModel' {
        * @param {module:model/AssignAttachmentApiModel} obj Optional instance to populate.
        * @return {module:model/AssignAttachmentApiModel} The populated <code>AssignAttachmentApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AssignAttachmentApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -2616,7 +2993,9 @@ declare module 'adapters-api/model/AssignAutoTestCaseIdApiModel' {
        * @param {module:model/AssignAutoTestCaseIdApiModel} obj Optional instance to populate.
        * @return {module:model/AssignAutoTestCaseIdApiModel} The populated <code>AssignAutoTestCaseIdApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AssignAutoTestCaseIdApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -2669,7 +3048,9 @@ declare module 'adapters-api/model/AssignIterationApiModel' {
        * @param {module:model/AssignIterationApiModel} obj Optional instance to populate.
        * @return {module:model/AssignIterationApiModel} The populated <code>AssignIterationApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AssignIterationApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -2725,7 +3106,9 @@ declare module 'adapters-api/model/AttachmentApiResult' {
        * @param {module:model/AttachmentApiResult} obj Optional instance to populate.
        * @return {module:model/AttachmentApiResult} The populated <code>AttachmentApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AttachmentApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -2783,7 +3166,9 @@ declare module 'adapters-api/model/AttachmentModel' {
        * @param {module:model/AttachmentModel} obj Optional instance to populate.
        * @return {module:model/AttachmentModel} The populated <code>AttachmentModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AttachmentModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -2835,7 +3220,9 @@ declare module 'adapters-api/model/AttachmentPutModel' {
        * @param {module:model/AttachmentPutModel} obj Optional instance to populate.
        * @return {module:model/AttachmentPutModel} The populated <code>AttachmentPutModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AttachmentPutModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -2886,7 +3273,9 @@ declare module 'adapters-api/model/AttachmentPutModelAutoTestStepResultsModel' {
        * @param {module:model/AttachmentPutModelAutoTestStepResultsModel} obj Optional instance to populate.
        * @return {module:model/AttachmentPutModelAutoTestStepResultsModel} The populated <code>AttachmentPutModelAutoTestStepResultsModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AttachmentPutModelAutoTestStepResultsModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -2935,7 +3324,9 @@ declare module 'adapters-api/model/AttachmentUpdateRequest' {
        * @param {module:model/AttachmentUpdateRequest} obj Optional instance to populate.
        * @return {module:model/AttachmentUpdateRequest} The populated <code>AttachmentUpdateRequest</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AttachmentUpdateRequest</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -2991,7 +3382,9 @@ declare module 'adapters-api/model/AutoTest' {
        * @param {module:model/AutoTest} obj Optional instance to populate.
        * @return {module:model/AutoTest} The populated <code>AutoTest</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTest</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3047,7 +3440,9 @@ declare module 'adapters-api/model/AutoTestApiResult' {
        * @param {module:model/AutoTestApiResult} obj Optional instance to populate.
        * @return {module:model/AutoTestApiResult} The populated <code>AutoTestApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3061,7 +3456,7 @@ declare module 'adapters-api/model/AutoTestApiResult' {
   export default AutoTestApiResult;
 
 }
-declare module 'adapters-api/model/AutoTestCaseApiModel' {
+declare module 'adapters-api/model/AutoTestCaseModel' {
   /**
    * API
    * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
@@ -3075,42 +3470,44 @@ declare module 'adapters-api/model/AutoTestCaseApiModel' {
    *
    */
   /**
-   * The AutoTestCaseApiModel model module.
-   * @module model/AutoTestCaseApiModel
+   * The AutoTestCaseModel model module.
+   * @module model/AutoTestCaseModel
    * @version 1.0.0
    */
-  class AutoTestCaseApiModel {
+  class AutoTestCaseModel {
       /**
-       * Constructs a new <code>AutoTestCaseApiModel</code>.
-       * @alias module:model/AutoTestCaseApiModel
-       * @param id {String} Unique identifier of the automated test case
+       * Constructs a new <code>AutoTestCaseModel</code>.
+       * @alias module:model/AutoTestCaseModel
+       * @param globalId {Number} Global ID of the auto test case
        */
-      constructor(id: string);
+      constructor(globalId: number);
       /**
        * Initializes the fields of this object.
        * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
        * Only for internal use.
        */
-      static initialize(obj: any, id: any): void;
+      static initialize(obj: any, globalId: any): void;
       /**
-       * Constructs a <code>AutoTestCaseApiModel</code> from a plain JavaScript object, optionally creating a new instance.
+       * Constructs a <code>AutoTestCaseModel</code> from a plain JavaScript object, optionally creating a new instance.
        * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
-       * @param {module:model/AutoTestCaseApiModel} obj Optional instance to populate.
-       * @return {module:model/AutoTestCaseApiModel} The populated <code>AutoTestCaseApiModel</code> instance.
+       * @param {module:model/AutoTestCaseModel} obj Optional instance to populate.
+       * @return {module:model/AutoTestCaseModel} The populated <code>AutoTestCaseModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
-       * Validates the JSON data with respect to <code>AutoTestCaseApiModel</code>.
+       * Validates the JSON data with respect to <code>AutoTestCaseModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
-       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>AutoTestCaseApiModel</code>.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>AutoTestCaseModel</code>.
        */
       static validateJSON(data: Object): boolean;
   }
-  namespace AutoTestCaseApiModel {
+  namespace AutoTestCaseModel {
       var RequiredProperties: string[];
   }
-  export default AutoTestCaseApiModel;
+  export default AutoTestCaseModel;
 
 }
 declare module 'adapters-api/model/AutoTestCreateApiModel' {
@@ -3153,7 +3550,9 @@ declare module 'adapters-api/model/AutoTestCreateApiModel' {
        * @param {module:model/AutoTestCreateApiModel} obj Optional instance to populate.
        * @return {module:model/AutoTestCreateApiModel} The populated <code>AutoTestCreateApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestCreateApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3204,7 +3603,9 @@ declare module 'adapters-api/model/AutoTestFilterApiModel' {
        * @param {module:model/AutoTestFilterApiModel} obj Optional instance to populate.
        * @return {module:model/AutoTestFilterApiModel} The populated <code>AutoTestFilterApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestFilterApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3253,7 +3654,9 @@ declare module 'adapters-api/model/AutoTestIdModel' {
        * @param {module:model/AutoTestIdModel} obj Optional instance to populate.
        * @return {module:model/AutoTestIdModel} The populated <code>AutoTestIdModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestIdModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3265,6 +3668,62 @@ declare module 'adapters-api/model/AutoTestIdModel' {
       var RequiredProperties: string[];
   }
   export default AutoTestIdModel;
+
+}
+declare module 'adapters-api/model/AutoTestLayerModel' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The AutoTestLayerModel model module.
+   * @module model/AutoTestLayerModel
+   * @version 1.0.0
+   */
+  class AutoTestLayerModel {
+      /**
+       * Constructs a new <code>AutoTestLayerModel</code>.
+       * Model of auto test layer for use in responses.
+       * @alias module:model/AutoTestLayerModel
+       * @param name {String} Name of the test pyramid layer.
+       * @param source {module:model/LayerSource} Source of the test pyramid layer.
+       */
+      constructor(name: string, source: module);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, name: any, source: any): void;
+      /**
+       * Constructs a <code>AutoTestLayerModel</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/AutoTestLayerModel} obj Optional instance to populate.
+       * @return {module:model/AutoTestLayerModel} The populated <code>AutoTestLayerModel</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>AutoTestLayerModel</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>AutoTestLayerModel</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace AutoTestLayerModel {
+      var RequiredProperties: string[];
+  }
+  export default AutoTestLayerModel;
 
 }
 declare module 'adapters-api/model/AutoTestModel' {
@@ -3313,7 +3772,9 @@ declare module 'adapters-api/model/AutoTestModel' {
        * @param {module:model/AutoTestModel} obj Optional instance to populate.
        * @return {module:model/AutoTestModel} The populated <code>AutoTestModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3366,7 +3827,9 @@ declare module 'adapters-api/model/AutoTestResultReasonShort' {
        * @param {module:model/AutoTestResultReasonShort} obj Optional instance to populate.
        * @return {module:model/AutoTestResultReasonShort} The populated <code>AutoTestResultReasonShort</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestResultReasonShort</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3419,7 +3882,9 @@ declare module 'adapters-api/model/AutoTestResultsForTestRunModel' {
        * @param {module:model/AutoTestResultsForTestRunModel} obj Optional instance to populate.
        * @return {module:model/AutoTestResultsForTestRunModel} The populated <code>AutoTestResultsForTestRunModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestResultsForTestRunModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3470,7 +3935,9 @@ declare module 'adapters-api/model/AutoTestSearchApiModel' {
        * @param {module:model/AutoTestSearchApiModel} obj Optional instance to populate.
        * @return {module:model/AutoTestSearchApiModel} The populated <code>AutoTestSearchApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestSearchApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3518,7 +3985,9 @@ declare module 'adapters-api/model/AutoTestSearchIncludeApiModel' {
        * @param {module:model/AutoTestSearchIncludeApiModel} obj Optional instance to populate.
        * @return {module:model/AutoTestSearchIncludeApiModel} The populated <code>AutoTestSearchIncludeApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestSearchIncludeApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3567,7 +4036,9 @@ declare module 'adapters-api/model/AutoTestStep' {
        * @param {module:model/AutoTestStep} obj Optional instance to populate.
        * @return {module:model/AutoTestStep} The populated <code>AutoTestStep</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestStep</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3619,7 +4090,9 @@ declare module 'adapters-api/model/AutoTestStepApiModel' {
        * @param {module:model/AutoTestStepApiModel} obj Optional instance to populate.
        * @return {module:model/AutoTestStepApiModel} The populated <code>AutoTestStepApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestStepApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3671,7 +4144,9 @@ declare module 'adapters-api/model/AutoTestStepApiResult' {
        * @param {module:model/AutoTestStepApiResult} obj Optional instance to populate.
        * @return {module:model/AutoTestStepApiResult} The populated <code>AutoTestStepApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestStepApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3723,7 +4198,9 @@ declare module 'adapters-api/model/AutoTestStepModel' {
        * @param {module:model/AutoTestStepModel} obj Optional instance to populate.
        * @return {module:model/AutoTestStepModel} The populated <code>AutoTestStepModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestStepModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3774,7 +4251,9 @@ declare module 'adapters-api/model/AutoTestStepResult' {
        * @param {module:model/AutoTestStepResult} obj Optional instance to populate.
        * @return {module:model/AutoTestStepResult} The populated <code>AutoTestStepResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestStepResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3822,7 +4301,9 @@ declare module 'adapters-api/model/AutoTestStepResultUpdateRequest' {
        * @param {module:model/AutoTestStepResultUpdateRequest} obj Optional instance to populate.
        * @return {module:model/AutoTestStepResultUpdateRequest} The populated <code>AutoTestStepResultUpdateRequest</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestStepResultUpdateRequest</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3858,15 +4339,14 @@ declare module 'adapters-api/model/AutoTestUpdateApiModel' {
        * @param projectId {String} Unique ID of the autotest project
        * @param externalId {String} External ID of the autotest
        * @param name {String} Name of the autotest
-       * @param resetLayer {Boolean} Indicates if the autotest layer should be reset.
        */
-      constructor(projectId: string, externalId: string, name: string, resetLayer: boolean);
+      constructor(projectId: string, externalId: string, name: string);
       /**
        * Initializes the fields of this object.
        * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
        * Only for internal use.
        */
-      static initialize(obj: any, projectId: any, externalId: any, name: any, resetLayer: any): void;
+      static initialize(obj: any, projectId: any, externalId: any, name: any): void;
       /**
        * Constructs a <code>AutoTestUpdateApiModel</code> from a plain JavaScript object, optionally creating a new instance.
        * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
@@ -3874,7 +4354,9 @@ declare module 'adapters-api/model/AutoTestUpdateApiModel' {
        * @param {module:model/AutoTestUpdateApiModel} obj Optional instance to populate.
        * @return {module:model/AutoTestUpdateApiModel} The populated <code>AutoTestUpdateApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestUpdateApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3927,7 +4409,9 @@ declare module 'adapters-api/model/AutoTestWorkItemIdentifierApiResult' {
        * @param {module:model/AutoTestWorkItemIdentifierApiResult} obj Optional instance to populate.
        * @return {module:model/AutoTestWorkItemIdentifierApiResult} The populated <code>AutoTestWorkItemIdentifierApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>AutoTestWorkItemIdentifierApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -3994,6 +4478,66 @@ declare module 'adapters-api/model/AvailableTestResultOutcome' {
   }
 
 }
+declare module 'adapters-api/model/ConfigurationApiResult' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The ConfigurationApiResult model module.
+   * @module model/ConfigurationApiResult
+   * @version 1.0.0
+   */
+  class ConfigurationApiResult {
+      /**
+       * Constructs a new <code>ConfigurationApiResult</code>.
+       * @alias module:model/ConfigurationApiResult
+       * @param id {String} Unique ID of the configuration
+       * @param isDeleted {Boolean} Indicates if the configuration is deleted
+       * @param projectId {String} Project unique identifier; used to link configuration with project
+       * @param isDefault {Boolean} Boolean flag defines if the configuration must be used as default
+       * @param createdDate {Date} Date and time of configuration creation
+       * @param createdById {String} Unique identifier of user who created configuration
+       * @param globalId {Number} Configuration Global unique identifier
+       */
+      constructor(id: string, isDeleted: boolean, projectId: string, isDefault: boolean, createdDate: Date, createdById: string, globalId: number);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, id: any, isDeleted: any, projectId: any, isDefault: any, createdDate: any, createdById: any, globalId: any): void;
+      /**
+       * Constructs a <code>ConfigurationApiResult</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/ConfigurationApiResult} obj Optional instance to populate.
+       * @return {module:model/ConfigurationApiResult} The populated <code>ConfigurationApiResult</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>ConfigurationApiResult</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>ConfigurationApiResult</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace ConfigurationApiResult {
+      var RequiredProperties: string[];
+  }
+  export default ConfigurationApiResult;
+
+}
 declare module 'adapters-api/model/ConfigurationFilterModel' {
   /**
    * API
@@ -4031,7 +4575,9 @@ declare module 'adapters-api/model/ConfigurationFilterModel' {
        * @param {module:model/ConfigurationFilterModel} obj Optional instance to populate.
        * @return {module:model/ConfigurationFilterModel} The populated <code>ConfigurationFilterModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ConfigurationFilterModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4086,7 +4632,9 @@ declare module 'adapters-api/model/ConfigurationModel' {
        * @param {module:model/ConfigurationModel} obj Optional instance to populate.
        * @return {module:model/ConfigurationModel} The populated <code>ConfigurationModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ConfigurationModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4139,7 +4687,9 @@ declare module 'adapters-api/model/ConfigurationShortModel' {
        * @param {module:model/ConfigurationShortModel} obj Optional instance to populate.
        * @return {module:model/ConfigurationShortModel} The populated <code>ConfigurationShortModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ConfigurationShortModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4175,7 +4725,7 @@ declare module 'adapters-api/model/CreateEmptyTestRunApiModel' {
       /**
        * Constructs a new <code>CreateEmptyTestRunApiModel</code>.
        * @alias module:model/CreateEmptyTestRunApiModel
-       * @param projectId {String} Project unique identifier              This property is to link test run with a project
+       * @param projectId {String} Project unique identifier                This property is to link test run with a project
        */
       constructor(projectId: string);
       /**
@@ -4191,7 +4741,9 @@ declare module 'adapters-api/model/CreateEmptyTestRunApiModel' {
        * @param {module:model/CreateEmptyTestRunApiModel} obj Optional instance to populate.
        * @return {module:model/CreateEmptyTestRunApiModel} The populated <code>CreateEmptyTestRunApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CreateEmptyTestRunApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4244,7 +4796,9 @@ declare module 'adapters-api/model/CreateLinkApiModel' {
        * @param {module:model/CreateLinkApiModel} obj Optional instance to populate.
        * @return {module:model/CreateLinkApiModel} The populated <code>CreateLinkApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CreateLinkApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4297,7 +4851,9 @@ declare module 'adapters-api/model/CreateParameterApiModel' {
        * @param {module:model/CreateParameterApiModel} obj Optional instance to populate.
        * @return {module:model/CreateParameterApiModel} The populated <code>CreateParameterApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CreateParameterApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4349,7 +4905,9 @@ declare module 'adapters-api/model/CreateProjectApiModel' {
        * @param {module:model/CreateProjectApiModel} obj Optional instance to populate.
        * @return {module:model/CreateProjectApiModel} The populated <code>CreateProjectApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CreateProjectApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4400,7 +4958,9 @@ declare module 'adapters-api/model/CreateStepApiModel' {
        * @param {module:model/CreateStepApiModel} obj Optional instance to populate.
        * @return {module:model/CreateStepApiModel} The populated <code>CreateStepApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CreateStepApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4454,7 +5014,9 @@ declare module 'adapters-api/model/CreateWorkItemApiModel' {
        * @param {module:model/CreateWorkItemApiModel} obj Optional instance to populate.
        * @return {module:model/CreateWorkItemApiModel} The populated <code>CreateWorkItemApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CreateWorkItemApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4491,7 +5053,7 @@ declare module 'adapters-api/model/CustomAttributeApiResult' {
        * Constructs a new <code>CustomAttributeApiResult</code>.
        * @alias module:model/CustomAttributeApiResult
        * @param id {String} Unique ID of the attribute
-       * @param options {Array.<module:model/CustomAttributeOptionApiResult>} Collection of the attribute options   Available for attributes of type `options` and `multiple options` only
+       * @param options {Array.<module:model/CustomAttributeOptionApiResult>} Collection of the attribute options      Available for attributes of type `options` and `multiple options` only
        * @param type {module:model/CustomAttributeType} Type of the attribute
        * @param isDeleted {Boolean} Indicates if the attribute is deleted
        * @param name {String} Name of the attribute
@@ -4500,7 +5062,7 @@ declare module 'adapters-api/model/CustomAttributeApiResult' {
        * @param isGlobal {Boolean} Indicates if the attribute is available across all projects
        * @param isReadOnly {Boolean} Indicates if the attribute is read-only
        * @param isSystem {Boolean} Indicates if the attribute is system
-       * @param targets {Array.<String>} Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
+       * @param targets {Array.<String>} Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
        */
       constructor(id: string, options: Array<any>, type: module, isDeleted: boolean, name: string, isEnabled: boolean, isRequired: boolean, isGlobal: boolean, isReadOnly: boolean, isSystem: boolean, targets: Array<string>);
       /**
@@ -4516,7 +5078,9 @@ declare module 'adapters-api/model/CustomAttributeApiResult' {
        * @param {module:model/CustomAttributeApiResult} obj Optional instance to populate.
        * @return {module:model/CustomAttributeApiResult} The populated <code>CustomAttributeApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CustomAttributeApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4555,7 +5119,7 @@ declare module 'adapters-api/model/CustomAttributeModel' {
        * @param id {String} Unique ID of the attribute.
        * @param type {module:model/CustomAttributeTypesEnum} Type of the attribute.
        * @param options {Array.<module:model/CustomAttributeOptionModel>} Collection of the attribute options.
-       * @param targets {Array.<String>} Collection of the attribute targets.   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
+       * @param targets {Array.<String>} Collection of the attribute targets.      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
        * @param isReadOnly {Boolean} Indicates if the attribute is read-only.
        * @param isDeleted {Boolean} Indicates if the attribute is deleted.
        * @param isSystem {Boolean} Indicates if the attribute is system.
@@ -4578,7 +5142,9 @@ declare module 'adapters-api/model/CustomAttributeModel' {
        * @param {module:model/CustomAttributeModel} obj Optional instance to populate.
        * @return {module:model/CustomAttributeModel} The populated <code>CustomAttributeModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CustomAttributeModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4632,7 +5198,9 @@ declare module 'adapters-api/model/CustomAttributeOptionApiResult' {
        * @param {module:model/CustomAttributeOptionApiResult} obj Optional instance to populate.
        * @return {module:model/CustomAttributeOptionApiResult} The populated <code>CustomAttributeOptionApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CustomAttributeOptionApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4686,7 +5254,9 @@ declare module 'adapters-api/model/CustomAttributeOptionModel' {
        * @param {module:model/CustomAttributeOptionModel} obj Optional instance to populate.
        * @return {module:model/CustomAttributeOptionModel} The populated <code>CustomAttributeOptionModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CustomAttributeOptionModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4738,7 +5308,9 @@ declare module 'adapters-api/model/CustomAttributeOptionPostApiModel' {
        * @param {module:model/CustomAttributeOptionPostApiModel} obj Optional instance to populate.
        * @return {module:model/CustomAttributeOptionPostApiModel} The populated <code>CustomAttributeOptionPostApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CustomAttributeOptionPostApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4792,7 +5364,9 @@ declare module 'adapters-api/model/CustomAttributeOptionUpdateApiModel' {
        * @param {module:model/CustomAttributeOptionUpdateApiModel} obj Optional instance to populate.
        * @return {module:model/CustomAttributeOptionUpdateApiModel} The populated <code>CustomAttributeOptionUpdateApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CustomAttributeOptionUpdateApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4850,7 +5424,9 @@ declare module 'adapters-api/model/CustomAttributePutModel' {
        * @param {module:model/CustomAttributePutModel} obj Optional instance to populate.
        * @return {module:model/CustomAttributePutModel} The populated <code>CustomAttributePutModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CustomAttributePutModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4901,7 +5477,9 @@ declare module 'adapters-api/model/CustomAttributeSearchApiModel' {
        * @param {module:model/CustomAttributeSearchApiModel} obj Optional instance to populate.
        * @return {module:model/CustomAttributeSearchApiModel} The populated <code>CustomAttributeSearchApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CustomAttributeSearchApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -4937,7 +5515,7 @@ declare module 'adapters-api/model/CustomAttributeSearchApiResult' {
        * @param workItemUsage {Array.<module:model/ProjectShortestApiResult>} Projects where attribute is used in work items
        * @param testPlanUsage {Array.<module:model/ProjectShortestApiResult>} Projects where attribute is used in test plans
        * @param id {String} Unique ID of the attribute
-       * @param options {Array.<module:model/CustomAttributeOptionApiResult>} Collection of the attribute options   Available for attributes of type `options` and `multiple options` only
+       * @param options {Array.<module:model/CustomAttributeOptionApiResult>} Collection of the attribute options      Available for attributes of type `options` and `multiple options` only
        * @param type {module:model/CustomAttributeType} Type of the attribute
        * @param isDeleted {Boolean} Indicates if the attribute is deleted
        * @param name {String} Name of the attribute
@@ -4946,7 +5524,7 @@ declare module 'adapters-api/model/CustomAttributeSearchApiResult' {
        * @param isGlobal {Boolean} Indicates if the attribute is available across all projects
        * @param isReadOnly {Boolean} Indicates if the attribute is read-only
        * @param isSystem {Boolean} Indicates if the attribute is system
-       * @param targets {Array.<String>} Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
+       * @param targets {Array.<String>} Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
        */
       constructor(workItemUsage: Array<any>, testPlanUsage: Array<any>, id: string, options: Array<any>, type: module, isDeleted: boolean, name: string, isEnabled: boolean, isRequired: boolean, isGlobal: boolean, isReadOnly: boolean, isSystem: boolean, targets: Array<string>);
       /**
@@ -4962,7 +5540,9 @@ declare module 'adapters-api/model/CustomAttributeSearchApiResult' {
        * @param {module:model/CustomAttributeSearchApiResult} obj Optional instance to populate.
        * @return {module:model/CustomAttributeSearchApiResult} The populated <code>CustomAttributeSearchApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>CustomAttributeSearchApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5026,6 +5606,11 @@ declare module 'adapters-api/model/CustomAttributeType' {
        */
       "checkbox": string;
       /**
+       * value: "numeric"
+       * @const
+       */
+      "numeric": string;
+      /**
       * Returns a <code>CustomAttributeType</code> enum value from a Javascript object name.
       * @param {Object} data The plain JavaScript object containing the name of the enum value.
       * @return {module:model/CustomAttributeType} The enum <code>CustomAttributeType</code> value.
@@ -5084,6 +5669,11 @@ declare module 'adapters-api/model/CustomAttributeTypesEnum' {
        */
       "checkbox": string;
       /**
+       * value: "numeric"
+       * @const
+       */
+      "numeric": string;
+      /**
       * Returns a <code>CustomAttributeTypesEnum</code> enum value from a Javascript object name.
       * @param {Object} data The plain JavaScript object containing the name of the enum value.
       * @return {module:model/CustomAttributeTypesEnum} The enum <code>CustomAttributeTypesEnum</code> value.
@@ -5129,7 +5719,9 @@ declare module 'adapters-api/model/DateTimeRangeSelectorModel' {
        * @param {module:model/DateTimeRangeSelectorModel} obj Optional instance to populate.
        * @return {module:model/DateTimeRangeSelectorModel} The populated <code>DateTimeRangeSelectorModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>DateTimeRangeSelectorModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5227,7 +5819,9 @@ declare module 'adapters-api/model/DetailedProjectApiResult' {
        * @param {module:model/DetailedProjectApiResult} obj Optional instance to populate.
        * @return {module:model/DetailedProjectApiResult} The populated <code>DetailedProjectApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>DetailedProjectApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5333,7 +5927,9 @@ declare module 'adapters-api/model/GlobalCustomAttributePostApiModel' {
        * @param {module:model/GlobalCustomAttributePostApiModel} obj Optional instance to populate.
        * @return {module:model/GlobalCustomAttributePostApiModel} The populated <code>GlobalCustomAttributePostApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>GlobalCustomAttributePostApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5385,7 +5981,9 @@ declare module 'adapters-api/model/GlobalCustomAttributeUpdateApiModel' {
        * @param {module:model/GlobalCustomAttributeUpdateApiModel} obj Optional instance to populate.
        * @return {module:model/GlobalCustomAttributeUpdateApiModel} The populated <code>GlobalCustomAttributeUpdateApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>GlobalCustomAttributeUpdateApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5436,7 +6034,9 @@ declare module 'adapters-api/model/GuidExtractionModel' {
        * @param {module:model/GuidExtractionModel} obj Optional instance to populate.
        * @return {module:model/GuidExtractionModel} The populated <code>GuidExtractionModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>GuidExtractionModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5522,7 +6122,9 @@ declare module 'adapters-api/model/Int32RangeSelectorModel' {
        * @param {module:model/Int32RangeSelectorModel} obj Optional instance to populate.
        * @return {module:model/Int32RangeSelectorModel} The populated <code>Int32RangeSelectorModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>Int32RangeSelectorModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5570,7 +6172,9 @@ declare module 'adapters-api/model/Int64RangeSelectorModel' {
        * @param {module:model/Int64RangeSelectorModel} obj Optional instance to populate.
        * @return {module:model/Int64RangeSelectorModel} The populated <code>Int64RangeSelectorModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>Int64RangeSelectorModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5579,58 +6183,6 @@ declare module 'adapters-api/model/Int64RangeSelectorModel' {
       static validateJSON(data: Object): boolean;
   }
   export default Int64RangeSelectorModel;
-
-}
-declare module 'adapters-api/model/IterationApiResult' {
-  /**
-   * API
-   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
-   *
-   * The version of the OpenAPI document: adapters
-   *
-   *
-   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
-   * https://openapi-generator.tech
-   * Do not edit the class manually.
-   *
-   */
-  /**
-   * The IterationApiResult model module.
-   * @module model/IterationApiResult
-   * @version 1.0.0
-   */
-  class IterationApiResult {
-      /**
-       * Constructs a new <code>IterationApiResult</code>.
-       * @alias module:model/IterationApiResult
-       * @param id {String}
-       */
-      constructor(id: string);
-      /**
-       * Initializes the fields of this object.
-       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
-       * Only for internal use.
-       */
-      static initialize(obj: any, id: any): void;
-      /**
-       * Constructs a <code>IterationApiResult</code> from a plain JavaScript object, optionally creating a new instance.
-       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
-       * @param {Object} data The plain JavaScript object bearing properties of interest.
-       * @param {module:model/IterationApiResult} obj Optional instance to populate.
-       * @return {module:model/IterationApiResult} The populated <code>IterationApiResult</code> instance.
-       */
-      static constructFromObject(data: Object, obj: module): module;
-      /**
-       * Validates the JSON data with respect to <code>IterationApiResult</code>.
-       * @param {Object} data The plain JavaScript object bearing properties of interest.
-       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>IterationApiResult</code>.
-       */
-      static validateJSON(data: Object): boolean;
-  }
-  namespace IterationApiResult {
-      var RequiredProperties: string[];
-  }
-  export default IterationApiResult;
 
 }
 declare module 'adapters-api/model/IterationModel' {
@@ -5671,7 +6223,9 @@ declare module 'adapters-api/model/IterationModel' {
        * @param {module:model/IterationModel} obj Optional instance to populate.
        * @return {module:model/IterationModel} The populated <code>IterationModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>IterationModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5723,7 +6277,9 @@ declare module 'adapters-api/model/LabelApiModel' {
        * @param {module:model/LabelApiModel} obj Optional instance to populate.
        * @return {module:model/LabelApiModel} The populated <code>LabelApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LabelApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5776,7 +6332,9 @@ declare module 'adapters-api/model/LabelApiResult' {
        * @param {module:model/LabelApiResult} obj Optional instance to populate.
        * @return {module:model/LabelApiResult} The populated <code>LabelApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LabelApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5829,7 +6387,9 @@ declare module 'adapters-api/model/LabelShortModel' {
        * @param {module:model/LabelShortModel} obj Optional instance to populate.
        * @return {module:model/LabelShortModel} The populated <code>LabelShortModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LabelShortModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5841,6 +6401,62 @@ declare module 'adapters-api/model/LabelShortModel' {
       var RequiredProperties: string[];
   }
   export default LabelShortModel;
+
+}
+declare module 'adapters-api/model/LastTestResultApiResult' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The LastTestResultApiResult model module.
+   * @module model/LastTestResultApiResult
+   * @version 1.0.0
+   */
+  class LastTestResultApiResult {
+      /**
+       * Constructs a new <code>LastTestResultApiResult</code>.
+       * @alias module:model/LastTestResultApiResult
+       * @param id {String} Unique ID of the last test result
+       * @param testRunId {String} Unique ID of test run where the last test result is located
+       * @param workItemVersionId {String} Unique ID of work item version related to the last test result
+       */
+      constructor(id: string, testRunId: string, workItemVersionId: string);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, id: any, testRunId: any, workItemVersionId: any): void;
+      /**
+       * Constructs a <code>LastTestResultApiResult</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/LastTestResultApiResult} obj Optional instance to populate.
+       * @return {module:model/LastTestResultApiResult} The populated <code>LastTestResultApiResult</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>LastTestResultApiResult</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>LastTestResultApiResult</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace LastTestResultApiResult {
+      var RequiredProperties: string[];
+  }
+  export default LastTestResultApiResult;
 
 }
 declare module 'adapters-api/model/LayerApiModel' {
@@ -5866,7 +6482,7 @@ declare module 'adapters-api/model/LayerApiModel' {
        * Constructs a new <code>LayerApiModel</code>.
        * Model of auto test layer for use in requests.
        * @alias module:model/LayerApiModel
-       * @param name {String} Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract
+       * @param name {String} Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract
        * @param source {module:model/LayerSource} Source of the test pyramid layer.
        */
       constructor(name: string, source: module);
@@ -5883,7 +6499,9 @@ declare module 'adapters-api/model/LayerApiModel' {
        * @param {module:model/LayerApiModel} obj Optional instance to populate.
        * @return {module:model/LayerApiModel} The populated <code>LayerApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LayerApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -5937,7 +6555,9 @@ declare module 'adapters-api/model/LayerApiResult' {
        * @param {module:model/LayerApiResult} obj Optional instance to populate.
        * @return {module:model/LayerApiResult} The populated <code>LayerApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LayerApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6038,7 +6658,9 @@ declare module 'adapters-api/model/LinkApiResult' {
        * @param {module:model/LinkApiResult} obj Optional instance to populate.
        * @return {module:model/LinkApiResult} The populated <code>LinkApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LinkApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6091,7 +6713,9 @@ declare module 'adapters-api/model/LinkCreateApiModel' {
        * @param {module:model/LinkCreateApiModel} obj Optional instance to populate.
        * @return {module:model/LinkCreateApiModel} The populated <code>LinkCreateApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LinkCreateApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6145,7 +6769,9 @@ declare module 'adapters-api/model/LinkModel' {
        * @param {module:model/LinkModel} obj Optional instance to populate.
        * @return {module:model/LinkModel} The populated <code>LinkModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LinkModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6199,7 +6825,9 @@ declare module 'adapters-api/model/LinkPostModel' {
        * @param {module:model/LinkPostModel} obj Optional instance to populate.
        * @return {module:model/LinkPostModel} The populated <code>LinkPostModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LinkPostModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6253,7 +6881,9 @@ declare module 'adapters-api/model/LinkPutModel' {
        * @param {module:model/LinkPutModel} obj Optional instance to populate.
        * @return {module:model/LinkPutModel} The populated <code>LinkPutModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LinkPutModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6306,7 +6936,9 @@ declare module 'adapters-api/model/LinkShortApiResult' {
        * @param {module:model/LinkShortApiResult} obj Optional instance to populate.
        * @return {module:model/LinkShortApiResult} The populated <code>LinkShortApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LinkShortApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6417,7 +7049,9 @@ declare module 'adapters-api/model/LinkUpdateApiModel' {
        * @param {module:model/LinkUpdateApiModel} obj Optional instance to populate.
        * @return {module:model/LinkUpdateApiModel} The populated <code>LinkUpdateApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>LinkUpdateApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6469,7 +7103,9 @@ declare module 'adapters-api/model/ManualRerunApiResult' {
        * @param {module:model/ManualRerunApiResult} obj Optional instance to populate.
        * @return {module:model/ManualRerunApiResult} The populated <code>ManualRerunApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ManualRerunApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6520,7 +7156,9 @@ declare module 'adapters-api/model/ManualRerunSelectTestResultsApiModel' {
        * @param {module:model/ManualRerunSelectTestResultsApiModel} obj Optional instance to populate.
        * @return {module:model/ManualRerunSelectTestResultsApiModel} The populated <code>ManualRerunSelectTestResultsApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ManualRerunSelectTestResultsApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6568,7 +7206,9 @@ declare module 'adapters-api/model/ManualRerunTestResultApiModel' {
        * @param {module:model/ManualRerunTestResultApiModel} obj Optional instance to populate.
        * @return {module:model/ManualRerunTestResultApiModel} The populated <code>ManualRerunTestResultApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ManualRerunTestResultApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6601,14 +7241,15 @@ declare module 'adapters-api/model/Operation' {
       /**
        * Constructs a new <code>Operation</code>.
        * @alias module:model/Operation
+       * @param value {Object}
        */
-      constructor();
+      constructor(value: Object);
       /**
        * Initializes the fields of this object.
        * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
        * Only for internal use.
        */
-      static initialize(obj: any): void;
+      static initialize(obj: any, value: any): void;
       /**
        * Constructs a <code>Operation</code> from a plain JavaScript object, optionally creating a new instance.
        * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
@@ -6616,13 +7257,18 @@ declare module 'adapters-api/model/Operation' {
        * @param {module:model/Operation} obj Optional instance to populate.
        * @return {module:model/Operation} The populated <code>Operation</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>Operation</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
        * @return {boolean} to indicate whether the JSON data is valid with respect to <code>Operation</code>.
        */
       static validateJSON(data: Object): boolean;
+  }
+  namespace Operation {
+      var RequiredProperties: string[];
   }
   export default Operation;
 
@@ -6670,7 +7316,9 @@ declare module 'adapters-api/model/ParameterApiResult' {
        * @param {module:model/ParameterApiResult} obj Optional instance to populate.
        * @return {module:model/ParameterApiResult} The populated <code>ParameterApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ParameterApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6722,7 +7370,9 @@ declare module 'adapters-api/model/ParameterIterationModel' {
        * @param {module:model/ParameterIterationModel} obj Optional instance to populate.
        * @return {module:model/ParameterIterationModel} The populated <code>ParameterIterationModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ParameterIterationModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6773,7 +7423,9 @@ declare module 'adapters-api/model/ParametersFilterApiModel' {
        * @param {module:model/ParametersFilterApiModel} obj Optional instance to populate.
        * @return {module:model/ParametersFilterApiModel} The populated <code>ParametersFilterApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ParametersFilterApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6782,61 +7434,6 @@ declare module 'adapters-api/model/ParametersFilterApiModel' {
       static validateJSON(data: Object): boolean;
   }
   export default ParametersFilterApiModel;
-
-}
-declare module 'adapters-api/model/ParameterShortApiResult' {
-  /**
-   * API
-   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
-   *
-   * The version of the OpenAPI document: adapters
-   *
-   *
-   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
-   * https://openapi-generator.tech
-   * Do not edit the class manually.
-   *
-   */
-  /**
-   * The ParameterShortApiResult model module.
-   * @module model/ParameterShortApiResult
-   * @version 1.0.0
-   */
-  class ParameterShortApiResult {
-      /**
-       * Constructs a new <code>ParameterShortApiResult</code>.
-       * @alias module:model/ParameterShortApiResult
-       * @param id {String}
-       * @param parameterKeyId {String}
-       * @param value {String} Value of the parameter
-       * @param name {String} Key of the parameter
-       */
-      constructor(id: string, parameterKeyId: string, value: string, name: string);
-      /**
-       * Initializes the fields of this object.
-       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
-       * Only for internal use.
-       */
-      static initialize(obj: any, id: any, parameterKeyId: any, value: any, name: any): void;
-      /**
-       * Constructs a <code>ParameterShortApiResult</code> from a plain JavaScript object, optionally creating a new instance.
-       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
-       * @param {Object} data The plain JavaScript object bearing properties of interest.
-       * @param {module:model/ParameterShortApiResult} obj Optional instance to populate.
-       * @return {module:model/ParameterShortApiResult} The populated <code>ParameterShortApiResult</code> instance.
-       */
-      static constructFromObject(data: Object, obj: module): module;
-      /**
-       * Validates the JSON data with respect to <code>ParameterShortApiResult</code>.
-       * @param {Object} data The plain JavaScript object bearing properties of interest.
-       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>ParameterShortApiResult</code>.
-       */
-      static validateJSON(data: Object): boolean;
-  }
-  namespace ParameterShortApiResult {
-      var RequiredProperties: string[];
-  }
-  export default ParameterShortApiResult;
 
 }
 declare module 'adapters-api/model/ParameterShortModel' {
@@ -6863,17 +7460,18 @@ declare module 'adapters-api/model/ParameterShortModel' {
        * @alias module:model/ParameterShortModel
        * @param id {String}
        * @param parameterKeyId {String}
+       * @param isDeleted {Boolean} Indicates that the parameter option is deleted
        * @param value {String} Value of the parameter
        * @param name {String} Key of the parameter
        * @param projectIds {Array.<String>}
        */
-      constructor(id: string, parameterKeyId: string, value: string, name: string, projectIds: Array<string>);
+      constructor(id: string, parameterKeyId: string, isDeleted: boolean, value: string, name: string, projectIds: Array<string>);
       /**
        * Initializes the fields of this object.
        * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
        * Only for internal use.
        */
-      static initialize(obj: any, id: any, parameterKeyId: any, value: any, name: any, projectIds: any): void;
+      static initialize(obj: any, id: any, parameterKeyId: any, isDeleted: any, value: any, name: any, projectIds: any): void;
       /**
        * Constructs a <code>ParameterShortModel</code> from a plain JavaScript object, optionally creating a new instance.
        * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
@@ -6881,7 +7479,9 @@ declare module 'adapters-api/model/ParameterShortModel' {
        * @param {module:model/ParameterShortModel} obj Optional instance to populate.
        * @return {module:model/ParameterShortModel} The populated <code>ParameterShortModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ParameterShortModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6933,7 +7533,9 @@ declare module 'adapters-api/model/ProblemDetails' {
        * @param {module:model/ProblemDetails} obj Optional instance to populate.
        * @return {module:model/ProblemDetails} The populated <code>ProblemDetails</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ProblemDetails</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -6987,7 +7589,9 @@ declare module 'adapters-api/model/ProjectApiResult' {
        * @param {module:model/ProjectApiResult} obj Optional instance to populate.
        * @return {module:model/ProjectApiResult} The populated <code>ProjectApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ProjectApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7040,7 +7644,9 @@ declare module 'adapters-api/model/ProjectAttributesFilterModel' {
        * @param {module:model/ProjectAttributesFilterModel} obj Optional instance to populate.
        * @return {module:model/ProjectAttributesFilterModel} The populated <code>ProjectAttributesFilterModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ProjectAttributesFilterModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7091,7 +7697,9 @@ declare module 'adapters-api/model/ProjectsFilterModel' {
        * @param {module:model/ProjectsFilterModel} obj Optional instance to populate.
        * @return {module:model/ProjectsFilterModel} The populated <code>ProjectsFilterModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ProjectsFilterModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7144,7 +7752,9 @@ declare module 'adapters-api/model/ProjectShortestApiResult' {
        * @param {module:model/ProjectShortestApiResult} obj Optional instance to populate.
        * @return {module:model/ProjectShortestApiResult} The populated <code>ProjectShortestApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ProjectShortestApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7196,6 +7806,60 @@ declare module 'adapters-api/model/ProjectTypeModel' {
   }
 
 }
+declare module 'adapters-api/model/RelatedTestCaseApiModel' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The RelatedTestCaseApiModel model module.
+   * @module model/RelatedTestCaseApiModel
+   * @version 1.0.0
+   */
+  class RelatedTestCaseApiModel {
+      /**
+       * Constructs a new <code>RelatedTestCaseApiModel</code>.
+       * @alias module:model/RelatedTestCaseApiModel
+       * @param id {String} Unique identifier of the related test case
+       */
+      constructor(id: string);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, id: any): void;
+      /**
+       * Constructs a <code>RelatedTestCaseApiModel</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/RelatedTestCaseApiModel} obj Optional instance to populate.
+       * @return {module:model/RelatedTestCaseApiModel} The populated <code>RelatedTestCaseApiModel</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>RelatedTestCaseApiModel</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>RelatedTestCaseApiModel</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace RelatedTestCaseApiModel {
+      var RequiredProperties: string[];
+  }
+  export default RelatedTestCaseApiModel;
+
+}
 declare module 'adapters-api/model/SectionModel' {
   /**
    * API
@@ -7238,7 +7902,9 @@ declare module 'adapters-api/model/SectionModel' {
        * @param {module:model/SectionModel} obj Optional instance to populate.
        * @return {module:model/SectionModel} The populated <code>SectionModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>SectionModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7292,7 +7958,9 @@ declare module 'adapters-api/model/SectionPostModel' {
        * @param {module:model/SectionPostModel} obj Optional instance to populate.
        * @return {module:model/SectionPostModel} The populated <code>SectionPostModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>SectionPostModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7348,7 +8016,9 @@ declare module 'adapters-api/model/SectionWithStepsModel' {
        * @param {module:model/SectionWithStepsModel} obj Optional instance to populate.
        * @return {module:model/SectionWithStepsModel} The populated <code>SectionWithStepsModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>SectionWithStepsModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7404,7 +8074,9 @@ declare module 'adapters-api/model/SharedStepModel' {
        * @param {module:model/SharedStepModel} obj Optional instance to populate.
        * @return {module:model/SharedStepModel} The populated <code>SharedStepModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>SharedStepModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7457,7 +8129,9 @@ declare module 'adapters-api/model/SharedStepResultApiModel' {
        * @param {module:model/SharedStepResultApiModel} obj Optional instance to populate.
        * @return {module:model/SharedStepResultApiModel} The populated <code>SharedStepResultApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>SharedStepResultApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7514,7 +8188,9 @@ declare module 'adapters-api/model/StepCommentApiModel' {
        * @param {module:model/StepCommentApiModel} obj Optional instance to populate.
        * @return {module:model/StepCommentApiModel} The populated <code>StepCommentApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>StepCommentApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7566,7 +8242,9 @@ declare module 'adapters-api/model/StepModel' {
        * @param {module:model/StepModel} obj Optional instance to populate.
        * @return {module:model/StepModel} The populated <code>StepModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>StepModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7617,7 +8295,9 @@ declare module 'adapters-api/model/StepPostModel' {
        * @param {module:model/StepPostModel} obj Optional instance to populate.
        * @return {module:model/StepPostModel} The populated <code>StepPostModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>StepPostModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7667,7 +8347,9 @@ declare module 'adapters-api/model/StepResultApiModel' {
        * @param {module:model/StepResultApiModel} obj Optional instance to populate.
        * @return {module:model/StepResultApiModel} The populated <code>StepResultApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>StepResultApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7719,7 +8401,9 @@ declare module 'adapters-api/model/TagModel' {
        * @param {module:model/TagModel} obj Optional instance to populate.
        * @return {module:model/TagModel} The populated <code>TagModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>TagModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7731,6 +8415,582 @@ declare module 'adapters-api/model/TagModel' {
       var RequiredProperties: string[];
   }
   export default TagModel;
+
+}
+declare module 'adapters-api/model/TestPlanAnalyticApiResult' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The TestPlanAnalyticApiResult model module.
+   * @module model/TestPlanAnalyticApiResult
+   * @version 1.0.0
+   */
+  class TestPlanAnalyticApiResult {
+      /**
+       * Constructs a new <code>TestPlanAnalyticApiResult</code>.
+       * @alias module:model/TestPlanAnalyticApiResult
+       * @param countGroupByStatus {Array.<module:model/TestPlanGroupByStatus>} Number of test points grouped by test point status
+       * @param countGroupByStatusCode {Array.<module:model/TestPlanGroupByStatusCode>} Number of test points grouped by status code
+       * @param countGroupByStatusType {Array.<module:model/TestPlanGroupByStatusType>} Number of test points grouped by status type
+       */
+      constructor(countGroupByStatus: Array<any>, countGroupByStatusCode: Array<any>, countGroupByStatusType: Array<any>);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, countGroupByStatus: any, countGroupByStatusCode: any, countGroupByStatusType: any): void;
+      /**
+       * Constructs a <code>TestPlanAnalyticApiResult</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/TestPlanAnalyticApiResult} obj Optional instance to populate.
+       * @return {module:model/TestPlanAnalyticApiResult} The populated <code>TestPlanAnalyticApiResult</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>TestPlanAnalyticApiResult</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>TestPlanAnalyticApiResult</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace TestPlanAnalyticApiResult {
+      var RequiredProperties: string[];
+  }
+  export default TestPlanAnalyticApiResult;
+
+}
+declare module 'adapters-api/model/TestPlanApiResult' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The TestPlanApiResult model module.
+   * @module model/TestPlanApiResult
+   * @version 1.0.0
+   */
+  class TestPlanApiResult {
+      /**
+       * Constructs a new <code>TestPlanApiResult</code>.
+       * @alias module:model/TestPlanApiResult
+       * @param id {String} Test plan unique internal identifier
+       * @param name {String} Test plan name
+       * @param attributes {Object.<String, Object>} Key value pair of test plan custom attributes
+       * @param status {module:model/TestPlanStatusModel} Test plan status
+       * @param createdById {String} Unique identifier of user who created test plan
+       * @param globalId {Number} Test plan unique global identifier; used for search
+       * @param isDeleted {Boolean} Boolean flag defines if test plan is archived
+       */
+      constructor(id: string, name: string, attributes: Record<string, Object>, status: module, createdById: string, globalId: number, isDeleted: boolean);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, id: any, name: any, attributes: any, status: any, createdById: any, globalId: any, isDeleted: any): void;
+      /**
+       * Constructs a <code>TestPlanApiResult</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/TestPlanApiResult} obj Optional instance to populate.
+       * @return {module:model/TestPlanApiResult} The populated <code>TestPlanApiResult</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>TestPlanApiResult</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>TestPlanApiResult</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace TestPlanApiResult {
+      var RequiredProperties: string[];
+  }
+  export default TestPlanApiResult;
+
+}
+declare module 'adapters-api/model/TestPlanGroupByStatus' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The TestPlanGroupByStatus model module.
+   * @module model/TestPlanGroupByStatus
+   * @version 1.0.0
+   */
+  class TestPlanGroupByStatus {
+      /**
+       * Constructs a new <code>TestPlanGroupByStatus</code>.
+       * @alias module:model/TestPlanGroupByStatus
+       * @param status {String} Name of the test point status
+       * @param value {Number} Number of test points with the status
+       */
+      constructor(status: string, value: number);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, status: any, value: any): void;
+      /**
+       * Constructs a <code>TestPlanGroupByStatus</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/TestPlanGroupByStatus} obj Optional instance to populate.
+       * @return {module:model/TestPlanGroupByStatus} The populated <code>TestPlanGroupByStatus</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>TestPlanGroupByStatus</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>TestPlanGroupByStatus</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace TestPlanGroupByStatus {
+      var RequiredProperties: string[];
+  }
+  export default TestPlanGroupByStatus;
+
+}
+declare module 'adapters-api/model/TestPlanGroupByStatusCode' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The TestPlanGroupByStatusCode model module.
+   * @module model/TestPlanGroupByStatusCode
+   * @version 1.0.0
+   */
+  class TestPlanGroupByStatusCode {
+      /**
+       * Constructs a new <code>TestPlanGroupByStatusCode</code>.
+       * @alias module:model/TestPlanGroupByStatusCode
+       * @param statusCode {String} Code of the test point status
+       * @param value {Number} Number of test points with the status code
+       */
+      constructor(statusCode: string, value: number);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, statusCode: any, value: any): void;
+      /**
+       * Constructs a <code>TestPlanGroupByStatusCode</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/TestPlanGroupByStatusCode} obj Optional instance to populate.
+       * @return {module:model/TestPlanGroupByStatusCode} The populated <code>TestPlanGroupByStatusCode</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>TestPlanGroupByStatusCode</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>TestPlanGroupByStatusCode</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace TestPlanGroupByStatusCode {
+      var RequiredProperties: string[];
+  }
+  export default TestPlanGroupByStatusCode;
+
+}
+declare module 'adapters-api/model/TestPlanGroupByStatusType' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The TestPlanGroupByStatusType model module.
+   * @module model/TestPlanGroupByStatusType
+   * @version 1.0.0
+   */
+  class TestPlanGroupByStatusType {
+      /**
+       * Constructs a new <code>TestPlanGroupByStatusType</code>.
+       * @alias module:model/TestPlanGroupByStatusType
+       * @param statusType {module:model/TestStatusType} Type of the test point status
+       * @param value {Number} Number of test points with the status type
+       */
+      constructor(statusType: module, value: number);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, statusType: any, value: any): void;
+      /**
+       * Constructs a <code>TestPlanGroupByStatusType</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/TestPlanGroupByStatusType} obj Optional instance to populate.
+       * @return {module:model/TestPlanGroupByStatusType} The populated <code>TestPlanGroupByStatusType</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>TestPlanGroupByStatusType</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>TestPlanGroupByStatusType</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace TestPlanGroupByStatusType {
+      var RequiredProperties: string[];
+  }
+  export default TestPlanGroupByStatusType;
+
+}
+declare module 'adapters-api/model/TestPlanStatusModel' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+  * Enum class TestPlanStatusModel.
+  * @enum {}
+  * @readonly
+  */
+  export default class TestPlanStatusModel {
+      /**
+       * value: "New"
+       * @const
+       */
+      "New": string;
+      /**
+       * value: "InProgress"
+       * @const
+       */
+      "InProgress": string;
+      /**
+       * value: "Paused"
+       * @const
+       */
+      "Paused": string;
+      /**
+       * value: "Completed"
+       * @const
+       */
+      "Completed": string;
+      /**
+      * Returns a <code>TestPlanStatusModel</code> enum value from a Javascript object name.
+      * @param {Object} data The plain JavaScript object containing the name of the enum value.
+      * @return {module:model/TestPlanStatusModel} The enum <code>TestPlanStatusModel</code> value.
+      */
+      static constructFromObject(object: any): module;
+  }
+
+}
+declare module 'adapters-api/model/TestPointFilterApiModel' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The TestPointFilterApiModel model module.
+   * @module model/TestPointFilterApiModel
+   * @version 1.0.0
+   */
+  class TestPointFilterApiModel {
+      /**
+       * Constructs a new <code>TestPointFilterApiModel</code>.
+       * @alias module:model/TestPointFilterApiModel
+       */
+      constructor();
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any): void;
+      /**
+       * Constructs a <code>TestPointFilterApiModel</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/TestPointFilterApiModel} obj Optional instance to populate.
+       * @return {module:model/TestPointFilterApiModel} The populated <code>TestPointFilterApiModel</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>TestPointFilterApiModel</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>TestPointFilterApiModel</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  export default TestPointFilterApiModel;
+
+}
+declare module 'adapters-api/model/TestPointShortApiResult' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The TestPointShortApiResult model module.
+   * @module model/TestPointShortApiResult
+   * @version 1.0.0
+   */
+  class TestPointShortApiResult {
+      /**
+       * Constructs a new <code>TestPointShortApiResult</code>.
+       * @alias module:model/TestPointShortApiResult
+       * @param id {String} Unique ID of the test point
+       * @param createdDate {Date} Creation date of the test point
+       * @param createdById {String} Unique ID of the test point creator
+       * @param attributes {Object.<String, Object>} Collection of attributes of work item the test point represents
+       * @param tags {Array.<String>} Collection of the test point tags
+       * @param links {Array.<String>} Collection of the test point links
+       * @param testSuiteId {String} Unique ID of test suite the test point assigned to
+       * @param testSuiteName {String} Name of the test suite
+       * @param workItemId {String} Unique ID of work item the test point represents
+       * @param workItemGlobalId {Number} Global ID of work item the test point represents
+       * @param workItemVersionId {String} Unique ID of work item version the test point represents
+       * @param workItemVersionNumber {Number} Number of work item version the test point represents
+       * @param status {module:model/TestPointStatus} Status of the test point
+       * @param statusModel {module:model/TestStatusApiResult} Status of the test point
+       * @param priority {module:model/WorkItemPriorityModel} Priority of the test point
+       * @param sourceType {module:model/WorkItemSourceTypeModel} Source type of the test point
+       * @param isAutomated {Boolean} Indicates if the test point represents an autotest
+       * @param name {String} Name of the test point
+       * @param configurationId {String} Unique ID of the test point configuration
+       * @param duration {Number} Duration of the test point
+       * @param sectionId {String} Unique ID of section where work item the test point represents is located
+       * @param projectId {String} Unique ID of the test point project
+       * @param iterationId {String} Unique ID of work item iteration the test point represents
+       * @param workItemState {module:model/WorkItemState} Work item state
+       * @param workItemCreatedById {String} Unique ID of the work item creator
+       * @param workItemCreatedDate {Date} Creation date of work item
+       */
+      constructor(id: string, createdDate: Date, createdById: string, attributes: Record<string, Object>, tags: Array<string>, links: Array<string>, testSuiteId: string, testSuiteName: string, workItemId: string, workItemGlobalId: number, workItemVersionId: string, workItemVersionNumber: number, status: module, statusModel: module, priority: module, sourceType: module, isAutomated: boolean, name: string, configurationId: string, duration: number, sectionId: string, projectId: string, iterationId: string, workItemState: module, workItemCreatedById: string, workItemCreatedDate: Date);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, id: any, createdDate: any, createdById: any, attributes: any, tags: any, links: any, testSuiteId: any, testSuiteName: any, workItemId: any, workItemGlobalId: any, workItemVersionId: any, workItemVersionNumber: any, status: any, statusModel: any, priority: any, sourceType: any, isAutomated: any, name: any, configurationId: any, duration: any, sectionId: any, projectId: any, iterationId: any, workItemState: any, workItemCreatedById: any, workItemCreatedDate: any): void;
+      /**
+       * Constructs a <code>TestPointShortApiResult</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/TestPointShortApiResult} obj Optional instance to populate.
+       * @return {module:model/TestPointShortApiResult} The populated <code>TestPointShortApiResult</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>TestPointShortApiResult</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>TestPointShortApiResult</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace TestPointShortApiResult {
+      var RequiredProperties: string[];
+  }
+  export default TestPointShortApiResult;
+
+}
+declare module 'adapters-api/model/TestPointStatus' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+  * Enum class TestPointStatus.
+  * @enum {}
+  * @readonly
+  */
+  export default class TestPointStatus {
+      /**
+       * value: "InProgress"
+       * @const
+       */
+      "InProgress": string;
+      /**
+       * value: "Passed"
+       * @const
+       */
+      "Passed": string;
+      /**
+       * value: "Failed"
+       * @const
+       */
+      "Failed": string;
+      /**
+       * value: "Skipped"
+       * @const
+       */
+      "Skipped": string;
+      /**
+       * value: "Blocked"
+       * @const
+       */
+      "Blocked": string;
+      /**
+       * value: "NoResults"
+       * @const
+       */
+      "NoResults": string;
+      /**
+      * Returns a <code>TestPointStatus</code> enum value from a Javascript object name.
+      * @param {Object} data The plain JavaScript object containing the name of the enum value.
+      * @return {module:model/TestPointStatus} The enum <code>TestPointStatus</code> value.
+      */
+      static constructFromObject(object: any): module;
+  }
+
+}
+declare module 'adapters-api/model/TestResultHistoryReportApiResult' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The TestResultHistoryReportApiResult model module.
+   * @module model/TestResultHistoryReportApiResult
+   * @version 1.0.0
+   */
+  class TestResultHistoryReportApiResult {
+      /**
+       * Constructs a new <code>TestResultHistoryReportApiResult</code>.
+       * @alias module:model/TestResultHistoryReportApiResult
+       * @param id {String} Internal test result identifier
+       * @param createdDate {Date} Test result creation date
+       * @param userId {String} Internal identifier of user who stopped test run related to the test result or user who created the test result                If test run was stopped, this property equals identifier of user who stopped it.  Otherwise, the property equals identifier of user who created the test result
+       * @param isAutomated {Boolean} Boolean flag defines if test point related to the test result is automated or not
+       * @param status {module:model/TestStatusApiResult} Status from test result with max modified date or from first created test result
+       * @param createdById {String} Unique identifier of user who created first test result in the test run
+       * @param failureClassIds {Array.<String>} Unique identifier of failure classes related to the first test result in the test run
+       */
+      constructor(id: string, createdDate: Date, userId: string, isAutomated: boolean, status: module, createdById: string, failureClassIds: Array<string>);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, id: any, createdDate: any, userId: any, isAutomated: any, status: any, createdById: any, failureClassIds: any): void;
+      /**
+       * Constructs a <code>TestResultHistoryReportApiResult</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/TestResultHistoryReportApiResult} obj Optional instance to populate.
+       * @return {module:model/TestResultHistoryReportApiResult} The populated <code>TestResultHistoryReportApiResult</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>TestResultHistoryReportApiResult</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>TestResultHistoryReportApiResult</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace TestResultHistoryReportApiResult {
+      var RequiredProperties: string[];
+  }
+  export default TestResultHistoryReportApiResult;
 
 }
 declare module 'adapters-api/model/TestResultLinkApiResult' {
@@ -7772,7 +9032,9 @@ declare module 'adapters-api/model/TestResultLinkApiResult' {
        * @param {module:model/TestResultLinkApiResult} obj Optional instance to populate.
        * @return {module:model/TestResultLinkApiResult} The populated <code>TestResultLinkApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>TestResultLinkApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7881,7 +9143,9 @@ declare module 'adapters-api/model/TestResultResponse' {
        * @param {module:model/TestResultResponse} obj Optional instance to populate.
        * @return {module:model/TestResultResponse} The populated <code>TestResultResponse</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>TestResultResponse</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7932,7 +9196,9 @@ declare module 'adapters-api/model/TestResultsFilterApiModel' {
        * @param {module:model/TestResultsFilterApiModel} obj Optional instance to populate.
        * @return {module:model/TestResultsFilterApiModel} The populated <code>TestResultsFilterApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>TestResultsFilterApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -7992,7 +9258,9 @@ declare module 'adapters-api/model/TestResultShortResponse' {
        * @param {module:model/TestResultShortResponse} obj Optional instance to populate.
        * @return {module:model/TestResultShortResponse} The populated <code>TestResultShortResponse</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>TestResultShortResponse</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8047,7 +9315,9 @@ declare module 'adapters-api/model/TestResultStepCommentUpdateRequest' {
        * @param {module:model/TestResultStepCommentUpdateRequest} obj Optional instance to populate.
        * @return {module:model/TestResultStepCommentUpdateRequest} The populated <code>TestResultStepCommentUpdateRequest</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>TestResultStepCommentUpdateRequest</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8098,7 +9368,9 @@ declare module 'adapters-api/model/TestResultUpdateRequest' {
        * @param {module:model/TestResultUpdateRequest} obj Optional instance to populate.
        * @return {module:model/TestResultUpdateRequest} The populated <code>TestResultUpdateRequest</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>TestResultUpdateRequest</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8133,7 +9405,7 @@ declare module 'adapters-api/model/TestRunApiResult' {
        * @alias module:model/TestRunApiResult
        * @param id {String} Test run unique identifier
        * @param name {String} Test run name
-       * @param projectId {String} Project unique identifier              This property is used to link test run with project.
+       * @param projectId {String} Project unique identifier                This property is used to link test run with project.
        * @param stateName {module:model/TestRunState} Test run state
        * @param status {module:model/TestStatusApiResult} Test run status
        * @param attachments {Array.<module:model/AttachmentApiResult>} Collection of attachments related to the test run
@@ -8154,7 +9426,9 @@ declare module 'adapters-api/model/TestRunApiResult' {
        * @param {module:model/TestRunApiResult} obj Optional instance to populate.
        * @return {module:model/TestRunApiResult} The populated <code>TestRunApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>TestRunApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8256,7 +9530,9 @@ declare module 'adapters-api/model/TestStatusApiResult' {
        * @param {module:model/TestStatusApiResult} obj Optional instance to populate.
        * @return {module:model/TestStatusApiResult} The populated <code>TestStatusApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>TestStatusApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8365,7 +9641,9 @@ declare module 'adapters-api/model/TestStatusModel' {
        * @param {module:model/TestStatusModel} obj Optional instance to populate.
        * @return {module:model/TestStatusModel} The populated <code>TestStatusModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>TestStatusModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8471,7 +9749,9 @@ declare module 'adapters-api/model/UpdateEmptyTestRunApiModel' {
        * @param {module:model/UpdateEmptyTestRunApiModel} obj Optional instance to populate.
        * @return {module:model/UpdateEmptyTestRunApiModel} The populated <code>UpdateEmptyTestRunApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>UpdateEmptyTestRunApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8524,7 +9804,9 @@ declare module 'adapters-api/model/UpdateLinkApiModel' {
        * @param {module:model/UpdateLinkApiModel} obj Optional instance to populate.
        * @return {module:model/UpdateLinkApiModel} The populated <code>UpdateLinkApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>UpdateLinkApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8536,6 +9818,175 @@ declare module 'adapters-api/model/UpdateLinkApiModel' {
       var RequiredProperties: string[];
   }
   export default UpdateLinkApiModel;
+
+}
+declare module 'adapters-api/model/UpdateStepApiModel' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The UpdateStepApiModel model module.
+   * @module model/UpdateStepApiModel
+   * @version 1.0.0
+   */
+  class UpdateStepApiModel {
+      /**
+       * Constructs a new <code>UpdateStepApiModel</code>.
+       * @alias module:model/UpdateStepApiModel
+       * @param id {String} Step unique internal identifier
+       */
+      constructor(id: string);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, id: any): void;
+      /**
+       * Constructs a <code>UpdateStepApiModel</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/UpdateStepApiModel} obj Optional instance to populate.
+       * @return {module:model/UpdateStepApiModel} The populated <code>UpdateStepApiModel</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>UpdateStepApiModel</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>UpdateStepApiModel</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace UpdateStepApiModel {
+      var RequiredProperties: string[];
+  }
+  export default UpdateStepApiModel;
+
+}
+declare module 'adapters-api/model/UpdateTestPlanApiModel' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The UpdateTestPlanApiModel model module.
+   * @module model/UpdateTestPlanApiModel
+   * @version 1.0.0
+   */
+  class UpdateTestPlanApiModel {
+      /**
+       * Constructs a new <code>UpdateTestPlanApiModel</code>.
+       * @alias module:model/UpdateTestPlanApiModel
+       * @param id {String} Test plan unique internal identifier
+       * @param name {String} Test plan name
+       * @param projectId {String} Project unique identifier
+       */
+      constructor(id: string, name: string, projectId: string);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, id: any, name: any, projectId: any): void;
+      /**
+       * Constructs a <code>UpdateTestPlanApiModel</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/UpdateTestPlanApiModel} obj Optional instance to populate.
+       * @return {module:model/UpdateTestPlanApiModel} The populated <code>UpdateTestPlanApiModel</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>UpdateTestPlanApiModel</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>UpdateTestPlanApiModel</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace UpdateTestPlanApiModel {
+      var RequiredProperties: string[];
+  }
+  export default UpdateTestPlanApiModel;
+
+}
+declare module 'adapters-api/model/UpdateWorkItemApiModel' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+   * The UpdateWorkItemApiModel model module.
+   * @module model/UpdateWorkItemApiModel
+   * @version 1.0.0
+   */
+  class UpdateWorkItemApiModel {
+      /**
+       * Constructs a new <code>UpdateWorkItemApiModel</code>.
+       * @alias module:model/UpdateWorkItemApiModel
+       * @param id {String} Unique identifier of the work item
+       * @param sectionId {String} Unique identifier of the section within a project
+       * @param name {String} Name of the work item
+       * @param duration {Number} Duration of the work item in milliseconds
+       * @param state {module:model/WorkItemStateApiModel} Current state of the work item
+       * @param priority {module:model/WorkItemPriorityApiModel} Priority level assigned to the work item
+       */
+      constructor(id: string, sectionId: string, name: string, duration: number, state: module, priority: module);
+      /**
+       * Initializes the fields of this object.
+       * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
+       * Only for internal use.
+       */
+      static initialize(obj: any, id: any, sectionId: any, name: any, duration: any, state: any, priority: any): void;
+      /**
+       * Constructs a <code>UpdateWorkItemApiModel</code> from a plain JavaScript object, optionally creating a new instance.
+       * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @param {module:model/UpdateWorkItemApiModel} obj Optional instance to populate.
+       * @return {module:model/UpdateWorkItemApiModel} The populated <code>UpdateWorkItemApiModel</code> instance.
+       */
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
+      /**
+       * Validates the JSON data with respect to <code>UpdateWorkItemApiModel</code>.
+       * @param {Object} data The plain JavaScript object bearing properties of interest.
+       * @return {boolean} to indicate whether the JSON data is valid with respect to <code>UpdateWorkItemApiModel</code>.
+       */
+      static validateJSON(data: Object): boolean;
+  }
+  namespace UpdateWorkItemApiModel {
+      var RequiredProperties: string[];
+  }
+  export default UpdateWorkItemApiModel;
 
 }
 declare module 'adapters-api/model/ValidationProblemDetails' {
@@ -8577,7 +10028,9 @@ declare module 'adapters-api/model/ValidationProblemDetails' {
        * @param {module:model/ValidationProblemDetails} obj Optional instance to populate.
        * @return {module:model/ValidationProblemDetails} The populated <code>ValidationProblemDetails</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>ValidationProblemDetails</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8630,7 +10083,9 @@ declare module 'adapters-api/model/WorkflowApiResult' {
        * @param {module:model/WorkflowApiResult} obj Optional instance to populate.
        * @return {module:model/WorkflowApiResult} The populated <code>WorkflowApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>WorkflowApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8684,7 +10139,9 @@ declare module 'adapters-api/model/WorkflowStatusApiResult' {
        * @param {module:model/WorkflowStatusApiResult} obj Optional instance to populate.
        * @return {module:model/WorkflowStatusApiResult} The populated <code>WorkflowStatusApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>WorkflowStatusApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8729,7 +10186,7 @@ declare module 'adapters-api/model/WorkItemApiResult' {
        * @param duration {Number} Duration of the work item in milliseconds
        * @param state {module:model/WorkItemStateApiModel} State of the work item
        * @param priority {module:model/WorkItemPriorityApiModel} Priority level of the work item
-       * @param isAutomated {Boolean}
+       * @param isAutomated {Boolean} Indicates whether the work item is automated
        * @param attributes {Object.<String, Object>} Set of custom attributes associated with the work item
        * @param tags {Array.<module:model/TagModel>} Set of tags applied to the work item
        * @param sectionPreconditionSteps {Array.<module:model/StepModel>} Set of section precondition steps that need to be executed before starting the work item steps
@@ -8739,18 +10196,19 @@ declare module 'adapters-api/model/WorkItemApiResult' {
        * @param postconditionSteps {Array.<module:model/StepModel>} Set of postcondition steps that are executed after completing the main steps
        * @param iterations {Array.<module:model/IterationModel>} Associated iterations linked to the work item
        * @param autoTests {Array.<module:model/AutoTestModel>} Automated tests associated with the work item
+       * @param relatedWorkItems {Array.<module:model/RelatedTestCaseApiModel>} Set of related test cases linked to the work item.  If the current work item is manual test case, the field contains related auto test cases.  If the current work item is auto test case, the field contains related manual test cases.
        * @param attachments {Array.<module:model/AttachmentModel>} Files attached to the work item
        * @param links {Array.<module:model/LinkModel>} Set of links related to the work item
        * @param parameters {Array.<module:model/WorkItemParameterKeyApiResult>} Set of parameters related to the work item
        * @param isDeleted {Boolean} Indicates whether the work item is marked as deleted
        */
-      constructor(id: string, globalId: number, projectId: string, sectionId: string, name: string, entityTypeName: module, duration: number, state: module, priority: module, isAutomated: boolean, attributes: Record<string, Object>, tags: Array<any>, sectionPreconditionSteps: Array<any>, sectionPostconditionSteps: Array<any>, preconditionSteps: Array<any>, steps: Array<any>, postconditionSteps: Array<any>, iterations: Array<any>, autoTests: Array<any>, attachments: Array<any>, links: Array<any>, parameters: Array<any>, isDeleted: boolean);
+      constructor(id: string, globalId: number, projectId: string, sectionId: string, name: string, entityTypeName: module, duration: number, state: module, priority: module, isAutomated: boolean, attributes: Record<string, Object>, tags: Array<any>, sectionPreconditionSteps: Array<any>, sectionPostconditionSteps: Array<any>, preconditionSteps: Array<any>, steps: Array<any>, postconditionSteps: Array<any>, iterations: Array<any>, autoTests: Array<any>, relatedWorkItems: Array<any>, attachments: Array<any>, links: Array<any>, parameters: Array<any>, isDeleted: boolean);
       /**
        * Initializes the fields of this object.
        * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
        * Only for internal use.
        */
-      static initialize(obj: any, id: any, globalId: any, projectId: any, sectionId: any, name: any, entityTypeName: any, duration: any, state: any, priority: any, isAutomated: any, attributes: any, tags: any, sectionPreconditionSteps: any, sectionPostconditionSteps: any, preconditionSteps: any, steps: any, postconditionSteps: any, iterations: any, autoTests: any, attachments: any, links: any, parameters: any, isDeleted: any): void;
+      static initialize(obj: any, id: any, globalId: any, projectId: any, sectionId: any, name: any, entityTypeName: any, duration: any, state: any, priority: any, isAutomated: any, attributes: any, tags: any, sectionPreconditionSteps: any, sectionPostconditionSteps: any, preconditionSteps: any, steps: any, postconditionSteps: any, iterations: any, autoTests: any, relatedWorkItems: any, attachments: any, links: any, parameters: any, isDeleted: any): void;
       /**
        * Constructs a <code>WorkItemApiResult</code> from a plain JavaScript object, optionally creating a new instance.
        * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
@@ -8758,7 +10216,9 @@ declare module 'adapters-api/model/WorkItemApiResult' {
        * @param {module:model/WorkItemApiResult} obj Optional instance to populate.
        * @return {module:model/WorkItemApiResult} The populated <code>WorkItemApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>WorkItemApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8807,6 +10267,11 @@ declare module 'adapters-api/model/WorkItemEntityTypeApiModel' {
        */
       "SharedSteps": string;
       /**
+       * value: "AutoTestCases"
+       * @const
+       */
+      "AutoTestCases": string;
+      /**
       * Returns a <code>WorkItemEntityTypeApiModel</code> enum value from a Javascript object name.
       * @param {Object} data The plain JavaScript object containing the name of the enum value.
       * @return {module:model/WorkItemEntityTypeApiModel} The enum <code>WorkItemEntityTypeApiModel</code> value.
@@ -8852,7 +10317,9 @@ declare module 'adapters-api/model/WorkItemFilterApiModel' {
        * @param {module:model/WorkItemFilterApiModel} obj Optional instance to populate.
        * @return {module:model/WorkItemFilterApiModel} The populated <code>WorkItemFilterApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>WorkItemFilterApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8901,7 +10368,9 @@ declare module 'adapters-api/model/WorkItemIdApiModel' {
        * @param {module:model/WorkItemIdApiModel} obj Optional instance to populate.
        * @return {module:model/WorkItemIdApiModel} The populated <code>WorkItemIdApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>WorkItemIdApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -8953,7 +10422,9 @@ declare module 'adapters-api/model/WorkItemParameterKeyApiModel' {
        * @param {module:model/WorkItemParameterKeyApiModel} obj Optional instance to populate.
        * @return {module:model/WorkItemParameterKeyApiModel} The populated <code>WorkItemParameterKeyApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>WorkItemParameterKeyApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -9005,7 +10476,9 @@ declare module 'adapters-api/model/WorkItemParameterKeyApiResult' {
        * @param {module:model/WorkItemParameterKeyApiResult} obj Optional instance to populate.
        * @return {module:model/WorkItemParameterKeyApiResult} The populated <code>WorkItemParameterKeyApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>WorkItemParameterKeyApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -9163,7 +10636,9 @@ declare module 'adapters-api/model/WorkItemSelectApiModel' {
        * @param {module:model/WorkItemSelectApiModel} obj Optional instance to populate.
        * @return {module:model/WorkItemSelectApiModel} The populated <code>WorkItemSelectApiModel</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>WorkItemSelectApiModel</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -9212,16 +10687,15 @@ declare module 'adapters-api/model/WorkItemShortApiResult' {
        * @param priority {module:model/WorkItemPriorityModel} Work Item priority level
        * @param sourceType {module:model/WorkItemSourceTypeModel} Work Item priority level
        * @param isDeleted {Boolean} Flag determining whether Work Item is deleted
-       * @param iterations {Array.<module:model/IterationApiResult>} Set of iterations related to Work Item
        * @param links {Array.<module:model/LinkShortApiResult>} Set of links related to Work Item
        */
-      constructor(id: string, name: string, entityTypeName: string, projectId: string, sectionId: string, sectionName: string, isAutomated: boolean, globalId: number, duration: number, state: module, priority: module, sourceType: module, isDeleted: boolean, iterations: Array<any>, links: Array<any>);
+      constructor(id: string, name: string, entityTypeName: string, projectId: string, sectionId: string, sectionName: string, isAutomated: boolean, globalId: number, duration: number, state: module, priority: module, sourceType: module, isDeleted: boolean, links: Array<any>);
       /**
        * Initializes the fields of this object.
        * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
        * Only for internal use.
        */
-      static initialize(obj: any, id: any, name: any, entityTypeName: any, projectId: any, sectionId: any, sectionName: any, isAutomated: any, globalId: any, duration: any, state: any, priority: any, sourceType: any, isDeleted: any, iterations: any, links: any): void;
+      static initialize(obj: any, id: any, name: any, entityTypeName: any, projectId: any, sectionId: any, sectionName: any, isAutomated: any, globalId: any, duration: any, state: any, priority: any, sourceType: any, isDeleted: any, links: any): void;
       /**
        * Constructs a <code>WorkItemShortApiResult</code> from a plain JavaScript object, optionally creating a new instance.
        * Copies all relevant properties from <code>data</code> to <code>obj</code> if supplied or a new instance if not.
@@ -9229,7 +10703,9 @@ declare module 'adapters-api/model/WorkItemShortApiResult' {
        * @param {module:model/WorkItemShortApiResult} obj Optional instance to populate.
        * @return {module:model/WorkItemShortApiResult} The populated <code>WorkItemShortApiResult</code> instance.
        */
-      static constructFromObject(data: Object, obj: module): module;
+      static constructFromObject(data: {
+          "": module;
+      }, obj: any): module;
       /**
        * Validates the JSON data with respect to <code>WorkItemShortApiResult</code>.
        * @param {Object} data The plain JavaScript object bearing properties of interest.
@@ -9276,6 +10752,49 @@ declare module 'adapters-api/model/WorkItemSourceTypeModel' {
       * Returns a <code>WorkItemSourceTypeModel</code> enum value from a Javascript object name.
       * @param {Object} data The plain JavaScript object containing the name of the enum value.
       * @return {module:model/WorkItemSourceTypeModel} The enum <code>WorkItemSourceTypeModel</code> value.
+      */
+      static constructFromObject(object: any): module;
+  }
+
+}
+declare module 'adapters-api/model/WorkItemState' {
+  /**
+   * API
+   * No description provided (generated by Openapi Generator https://github.com/openapitools/openapi-generator)
+   *
+   * The version of the OpenAPI document: adapters
+   *
+   *
+   * NOTE: This class is auto generated by OpenAPI Generator (https://openapi-generator.tech).
+   * https://openapi-generator.tech
+   * Do not edit the class manually.
+   *
+   */
+  /**
+  * Enum class WorkItemState.
+  * @enum {}
+  * @readonly
+  */
+  export default class WorkItemState {
+      /**
+       * value: "NeedsWork"
+       * @const
+       */
+      "NeedsWork": string;
+      /**
+       * value: "NotReady"
+       * @const
+       */
+      "NotReady": string;
+      /**
+       * value: "Ready"
+       * @const
+       */
+      "Ready": string;
+      /**
+      * Returns a <code>WorkItemState</code> enum value from a Javascript object name.
+      * @param {Object} data The plain JavaScript object containing the name of the enum value.
+      * @return {module:model/WorkItemState} The enum <code>WorkItemState</code> value.
       */
       static constructFromObject(object: any): module;
   }
@@ -9401,6 +10920,11 @@ declare module 'adapters-api/model/WorkItemTypeModel' {
        * @const
        */
       "SharedSteps": string;
+      /**
+       * value: "AutoTestCases"
+       * @const
+       */
+      "AutoTestCases": string;
       /**
       * Returns a <code>WorkItemTypeModel</code> enum value from a Javascript object name.
       * @param {Object} data The plain JavaScript object containing the name of the enum value.

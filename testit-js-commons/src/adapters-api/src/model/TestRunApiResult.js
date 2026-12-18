@@ -28,7 +28,7 @@ class TestRunApiResult {
      * @alias module:model/TestRunApiResult
      * @param id {String} Test run unique identifier
      * @param name {String} Test run name
-     * @param projectId {String} Project unique identifier              This property is used to link test run with project.
+     * @param projectId {String} Project unique identifier                This property is used to link test run with project.
      * @param stateName {module:model/TestRunState} Test run state
      * @param status {module:model/TestStatusApiResult} Test run status
      * @param attachments {Array.<module:model/AttachmentApiResult>} Collection of attachments related to the test run
@@ -189,13 +189,13 @@ TestRunApiResult.prototype['name'] = undefined;
 TestRunApiResult.prototype['description'] = undefined;
 
 /**
- * Test run launch source              Once launch source is specified it cannot be updated.
+ * Test run launch source                Once launch source is specified it cannot be updated.
  * @member {String} launchSource
  */
 TestRunApiResult.prototype['launchSource'] = undefined;
 
 /**
- * Project unique identifier              This property is used to link test run with project.
+ * Project unique identifier                This property is used to link test run with project.
  * @member {String} projectId
  */
 TestRunApiResult.prototype['projectId'] = undefined;

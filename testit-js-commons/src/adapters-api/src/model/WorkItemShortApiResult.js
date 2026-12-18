@@ -12,7 +12,6 @@
  */
 
 import ApiClient from '../ApiClient';
-import IterationApiResult from './IterationApiResult';
 import LinkShortApiResult from './LinkShortApiResult';
 import WorkItemPriorityModel from './WorkItemPriorityModel';
 import WorkItemSourceTypeModel from './WorkItemSourceTypeModel';
@@ -40,12 +39,11 @@ class WorkItemShortApiResult {
      * @param priority {module:model/WorkItemPriorityModel} Work Item priority level
      * @param sourceType {module:model/WorkItemSourceTypeModel} Work Item priority level
      * @param isDeleted {Boolean} Flag determining whether Work Item is deleted
-     * @param iterations {Array.<module:model/IterationApiResult>} Set of iterations related to Work Item
      * @param links {Array.<module:model/LinkShortApiResult>} Set of links related to Work Item
      */
-    constructor(id, name, entityTypeName, projectId, sectionId, sectionName, isAutomated, globalId, duration, state, priority, sourceType, isDeleted, iterations, links) { 
+    constructor(id, name, entityTypeName, projectId, sectionId, sectionName, isAutomated, globalId, duration, state, priority, sourceType, isDeleted, links) { 
         
-        WorkItemShortApiResult.initialize(this, id, name, entityTypeName, projectId, sectionId, sectionName, isAutomated, globalId, duration, state, priority, sourceType, isDeleted, iterations, links);
+        WorkItemShortApiResult.initialize(this, id, name, entityTypeName, projectId, sectionId, sectionName, isAutomated, globalId, duration, state, priority, sourceType, isDeleted, links);
     }
 
     /**
@@ -53,7 +51,7 @@ class WorkItemShortApiResult {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj, id, name, entityTypeName, projectId, sectionId, sectionName, isAutomated, globalId, duration, state, priority, sourceType, isDeleted, iterations, links) { 
+    static initialize(obj, id, name, entityTypeName, projectId, sectionId, sectionName, isAutomated, globalId, duration, state, priority, sourceType, isDeleted, links) { 
         obj['id'] = id;
         obj['name'] = name;
         obj['entityTypeName'] = entityTypeName;
@@ -67,7 +65,6 @@ class WorkItemShortApiResult {
         obj['priority'] = priority;
         obj['sourceType'] = sourceType;
         obj['isDeleted'] = isDeleted;
-        obj['iterations'] = iterations;
         obj['links'] = links;
     }
 
@@ -127,9 +124,6 @@ class WorkItemShortApiResult {
             if (data.hasOwnProperty('tagNames')) {
                 obj['tagNames'] = ApiClient.convertToType(data['tagNames'], ['String']);
             }
-            if (data.hasOwnProperty('iterations')) {
-                obj['iterations'] = ApiClient.convertToType(data['iterations'], [IterationApiResult]);
-            }
             if (data.hasOwnProperty('links')) {
                 obj['links'] = ApiClient.convertToType(data['links'], [LinkShortApiResult]);
             }
@@ -177,16 +171,6 @@ class WorkItemShortApiResult {
         if (!Array.isArray(data['tagNames'])) {
             throw new Error("Expected the field `tagNames` to be an array in the JSON data but got " + data['tagNames']);
         }
-        if (data['iterations']) { // data not null
-            // ensure the json data is an array
-            if (!Array.isArray(data['iterations'])) {
-                throw new Error("Expected the field `iterations` to be an array in the JSON data but got " + data['iterations']);
-            }
-            // validate the optional field `iterations` (array)
-            for (const item of data['iterations']) {
-                IterationApiResult.validateJSON(item);
-            };
-        }
         if (data['links']) { // data not null
             // ensure the json data is an array
             if (!Array.isArray(data['links'])) {
@@ -204,7 +188,7 @@ class WorkItemShortApiResult {
 
 }
 
-WorkItemShortApiResult.RequiredProperties = ["id", "name", "entityTypeName", "projectId", "sectionId", "sectionName", "isAutomated", "globalId", "duration", "state", "priority", "sourceType", "isDeleted", "iterations", "links"];
+WorkItemShortApiResult.RequiredProperties = ["id", "name", "entityTypeName", "projectId", "sectionId", "sectionName", "isAutomated", "globalId", "duration", "state", "priority", "sourceType", "isDeleted", "links"];
 
 /**
  * Work Item internal unique identifier
@@ -295,12 +279,6 @@ WorkItemShortApiResult.prototype['isDeleted'] = undefined;
  * @member {Array.<String>} tagNames
  */
 WorkItemShortApiResult.prototype['tagNames'] = undefined;
-
-/**
- * Set of iterations related to Work Item
- * @member {Array.<module:model/IterationApiResult>} iterations
- */
-WorkItemShortApiResult.prototype['iterations'] = undefined;
 
 /**
  * Set of links related to Work Item

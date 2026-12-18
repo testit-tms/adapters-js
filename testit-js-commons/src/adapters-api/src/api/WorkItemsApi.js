@@ -15,6 +15,8 @@
 import ApiClient from "../ApiClient";
 import CreateWorkItemApiModel from '../model/CreateWorkItemApiModel';
 import ProblemDetails from '../model/ProblemDetails';
+import TestResultHistoryReportApiResult from '../model/TestResultHistoryReportApiResult';
+import UpdateWorkItemApiModel from '../model/UpdateWorkItemApiModel';
 import ValidationProblemDetails from '../model/ValidationProblemDetails';
 import WorkItemApiResult from '../model/WorkItemApiResult';
 import WorkItemSelectApiModel from '../model/WorkItemSelectApiModel';
@@ -68,7 +70,7 @@ export default class WorkItemsApi {
       let formParams = {
       };
 
-      let authNames = ['PrivateToken', 'Identity.Application'];
+      let authNames = ['PrivateToken', 'Cookies'];
       let contentTypes = [];
       let accepts = ['application/json'];
       let returnType = WorkItemApiResult;
@@ -96,6 +98,94 @@ export default class WorkItemsApi {
 
 
     /**
+     * Get test results history of work item
+     * @param {String} id 
+     * @param {Object} opts Optional parameters
+     * @param {Date} [from] Take results from this date
+     * @param {Date} [to] Take results until this date
+     * @param {Array.<String>} [configurationIds] Identifiers of test result configurations
+     * @param {String} [testPlanId] Identifier of test plan which contains test results
+     * @param {Array.<String>} [userIds] Identifiers of users who set test results
+     * @param {Array.<String>} [statusCodes] List of status codes of test results
+     * @param {Boolean} [automated] If result must consist of only manual/automated test results
+     * @param {String} [testRunId] Identifier of test run which contains test results
+     * @param {Number} [skip] Amount of items to be skipped (offset)
+     * @param {Number} [take] Amount of items to be taken (limit)
+     * @param {String} [orderBy] SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
+     * @param {String} [searchField] Property name for searching
+     * @param {String} [searchValue] Value for searching
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link Array.<module:model/TestResultHistoryReportApiResult>} and HTTP response
+     */
+    adaptersWorkItemsIdTestResultsHistoryGetWithHttpInfo(id, opts) {
+      opts = opts || {};
+      let postBody = null;
+      // verify the required parameter 'id' is set
+      if (id === undefined || id === null) {
+        throw new Error("Missing the required parameter 'id' when calling adaptersWorkItemsIdTestResultsHistoryGet");
+      }
+
+      let pathParams = {
+        'id': id
+      };
+      let queryParams = {
+        'from': opts['from'],
+        'to': opts['to'],
+        'configurationIds': this.apiClient.buildCollectionParam(opts['configurationIds'], 'multi'),
+        'testPlanId': opts['testPlanId'],
+        'userIds': this.apiClient.buildCollectionParam(opts['userIds'], 'multi'),
+        'statusCodes': this.apiClient.buildCollectionParam(opts['statusCodes'], 'multi'),
+        'automated': opts['automated'],
+        'testRunId': opts['testRunId'],
+        'Skip': opts['skip'],
+        'Take': opts['take'],
+        'OrderBy': opts['orderBy'],
+        'SearchField': opts['searchField'],
+        'SearchValue': opts['searchValue']
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['PrivateToken', 'Cookies'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = [TestResultHistoryReportApiResult];
+      return this.apiClient.callApi(
+        '/adapters/workItems/{id}/testResults/history', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Get test results history of work item
+     * @param {String} id 
+     * @param {Object} opts Optional parameters
+     * @param {Date} opts.from Take results from this date
+     * @param {Date} opts.to Take results until this date
+     * @param {Array.<String>} opts.configurationIds Identifiers of test result configurations
+     * @param {String} opts.testPlanId Identifier of test plan which contains test results
+     * @param {Array.<String>} opts.userIds Identifiers of users who set test results
+     * @param {Array.<String>} opts.statusCodes List of status codes of test results
+     * @param {Boolean} opts.automated If result must consist of only manual/automated test results
+     * @param {String} opts.testRunId Identifier of test run which contains test results
+     * @param {Number} opts.skip Amount of items to be skipped (offset)
+     * @param {Number} opts.take Amount of items to be taken (limit)
+     * @param {String} opts.orderBy SQL-like  ORDER BY statement (column1 ASC|DESC , column2 ASC|DESC)
+     * @param {String} opts.searchField Property name for searching
+     * @param {String} opts.searchValue Value for searching
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link Array.<module:model/TestResultHistoryReportApiResult>}
+     */
+    adaptersWorkItemsIdTestResultsHistoryGet(id, opts) {
+      return this.adaptersWorkItemsIdTestResultsHistoryGetWithHttpInfo(id, opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
      * Creates work item
      * @param {Object} opts Optional parameters
      * @param {module:model/CreateWorkItemApiModel} [createWorkItemApiModel] 
@@ -114,7 +204,7 @@ export default class WorkItemsApi {
       let formParams = {
       };
 
-      let authNames = ['PrivateToken', 'Identity.Application'];
+      let authNames = ['PrivateToken', 'Cookies'];
       let contentTypes = ['application/json'];
       let accepts = ['application/json'];
       let returnType = WorkItemApiResult;
@@ -133,6 +223,50 @@ export default class WorkItemsApi {
      */
     adaptersWorkItemsPost(opts) {
       return this.adaptersWorkItemsPostWithHttpInfo(opts)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
+
+
+    /**
+     * Updates work item
+     * @param {Object} opts Optional parameters
+     * @param {module:model/UpdateWorkItemApiModel} [updateWorkItemApiModel] 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing HTTP response
+     */
+    adaptersWorkItemsPutWithHttpInfo(opts) {
+      opts = opts || {};
+      let postBody = opts['updateWorkItemApiModel'];
+
+      let pathParams = {
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['PrivateToken', 'Cookies'];
+      let contentTypes = ['application/json'];
+      let accepts = ['application/json'];
+      let returnType = null;
+      return this.apiClient.callApi(
+        '/adapters/workItems', 'PUT',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Updates work item
+     * @param {Object} opts Optional parameters
+     * @param {module:model/UpdateWorkItemApiModel} opts.updateWorkItemApiModel 
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}
+     */
+    adaptersWorkItemsPut(opts) {
+      return this.adaptersWorkItemsPutWithHttpInfo(opts)
         .then(function(response_and_data) {
           return response_and_data.data;
         });
@@ -168,7 +302,7 @@ export default class WorkItemsApi {
       let formParams = {
       };
 
-      let authNames = ['PrivateToken', 'Identity.Application'];
+      let authNames = ['PrivateToken', 'Cookies'];
       let contentTypes = ['application/json'];
       let accepts = ['application/json'];
       let returnType = [WorkItemShortApiResult];

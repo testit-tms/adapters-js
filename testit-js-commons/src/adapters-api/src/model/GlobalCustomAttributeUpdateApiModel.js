@@ -108,7 +108,7 @@ GlobalCustomAttributeUpdateApiModel.RequiredProperties = ["name"];
 GlobalCustomAttributeUpdateApiModel.prototype['name'] = undefined;
 
 /**
- * Collection of attribute options   Available for attributes of type `options` and `multiple options` only
+ * Collection of attribute options      Available for attributes of type `options` and `multiple options` only
  * @member {Array.<module:model/CustomAttributeOptionUpdateApiModel>} options
  */
 GlobalCustomAttributeUpdateApiModel.prototype['options'] = undefined;

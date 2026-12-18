@@ -24,7 +24,7 @@ class LayerApiModel {
      * Constructs a new <code>LayerApiModel</code>.
      * Model of auto test layer for use in requests.
      * @alias module:model/LayerApiModel
-     * @param name {String} Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract
+     * @param name {String} Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract
      * @param source {module:model/LayerSource} Source of the test pyramid layer.
      */
     constructor(name, source) { 
@@ -89,7 +89,7 @@ class LayerApiModel {
 LayerApiModel.RequiredProperties = ["name", "source"];
 
 /**
- * Name of the test pyramid layer.              Available layers:              * Unit * Component * API * UI * E2E * Contract
+ * Name of the test pyramid layer.                Available layers:                * Unit  * Component  * API  * UI  * E2E  * Contract
  * @member {String} name
  */
 LayerApiModel.prototype['name'] = undefined;
