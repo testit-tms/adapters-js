@@ -45,7 +45,9 @@ class ApiClient {
          * @type {Array.<String>}
          */
         this.authentications = {
-            'Bearer or PrivateToken': {type: 'apiKey', 'in': 'header', name: 'Authorization'},
+            // ALWAYS KEEP 'PrivateToken' without changes!
+            'PrivateToken': {type: 'apiKey', 'in': 'header', name: 'Authorization'},
+            // reject any changes here
         }
 
 	/**
@@ -307,6 +309,10 @@ class ApiClient {
     applyAuthToRequest(request, authNames) {
         authNames.forEach((authName) => {
             var auth = this.authentications[authName];
+            // KEEP without changes
+            if (!auth) {
+                return;
+            }
             switch (auth.type) {
                 case 'basic':
                     if (auth.username || auth.password) {
