@@ -28,7 +28,7 @@ class CustomAttributeSearchApiResult {
      * @param workItemUsage {Array.<module:model/ProjectShortestApiResult>} Projects where attribute is used in work items
      * @param testPlanUsage {Array.<module:model/ProjectShortestApiResult>} Projects where attribute is used in test plans
      * @param id {String} Unique ID of the attribute
-     * @param options {Array.<module:model/CustomAttributeOptionApiResult>} Collection of the attribute options   Available for attributes of type `options` and `multiple options` only
+     * @param options {Array.<module:model/CustomAttributeOptionApiResult>} Collection of the attribute options      Available for attributes of type `options` and `multiple options` only
      * @param type {module:model/CustomAttributeType} Type of the attribute
      * @param isDeleted {Boolean} Indicates if the attribute is deleted
      * @param name {String} Name of the attribute
@@ -37,7 +37,7 @@ class CustomAttributeSearchApiResult {
      * @param isGlobal {Boolean} Indicates if the attribute is available across all projects
      * @param isReadOnly {Boolean} Indicates if the attribute is read-only
      * @param isSystem {Boolean} Indicates if the attribute is system
-     * @param targets {Array.<String>} Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
+     * @param targets {Array.<String>} Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
      */
     constructor(workItemUsage, testPlanUsage, id, options, type, isDeleted, name, isEnabled, isRequired, isGlobal, isReadOnly, isSystem, targets) { 
         
@@ -214,7 +214,7 @@ CustomAttributeSearchApiResult.prototype['id'] = undefined;
 CustomAttributeSearchApiResult.prototype['code'] = undefined;
 
 /**
- * Collection of the attribute options   Available for attributes of type `options` and `multiple options` only
+ * Collection of the attribute options      Available for attributes of type `options` and `multiple options` only
  * @member {Array.<module:model/CustomAttributeOptionApiResult>} options
  */
 CustomAttributeSearchApiResult.prototype['options'] = undefined;
@@ -268,7 +268,7 @@ CustomAttributeSearchApiResult.prototype['isReadOnly'] = undefined;
 CustomAttributeSearchApiResult.prototype['isSystem'] = undefined;
 
 /**
- * Collection of the attribute targets   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
+ * Collection of the attribute targets      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans)
  * @member {Array.<String>} targets
  */
 CustomAttributeSearchApiResult.prototype['targets'] = undefined;

@@ -71,7 +71,7 @@ export default class ProjectSectionsApi {
       let formParams = {
       };
 
-      let authNames = ['PrivateToken', 'Identity.Application'];
+      let authNames = ['PrivateToken', 'Cookies'];
       let contentTypes = [];
       let accepts = ['application/json'];
       let returnType = [SectionModel];

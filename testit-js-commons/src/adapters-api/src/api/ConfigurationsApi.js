@@ -13,6 +13,7 @@
 
 
 import ApiClient from "../ApiClient";
+import ConfigurationApiResult from '../model/ConfigurationApiResult';
 import ConfigurationFilterModel from '../model/ConfigurationFilterModel';
 import ConfigurationModel from '../model/ConfigurationModel';
 import ProblemDetails from '../model/ProblemDetails';
@@ -36,6 +37,52 @@ export default class ConfigurationsApi {
         this.apiClient = apiClient || ApiClient.instance;
     }
 
+
+
+    /**
+     * Get configuration by internal or global ID
+     * @param {String} id Internal (UUID) or global (integer) identifier
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/ConfigurationApiResult} and HTTP response
+     */
+    adaptersConfigurationsIdGetWithHttpInfo(id) {
+      let postBody = null;
+      // verify the required parameter 'id' is set
+      if (id === undefined || id === null) {
+        throw new Error("Missing the required parameter 'id' when calling adaptersConfigurationsIdGet");
+      }
+
+      let pathParams = {
+        'id': id
+      };
+      let queryParams = {
+      };
+      let headerParams = {
+      };
+      let formParams = {
+      };
+
+      let authNames = ['PrivateToken', 'Cookies'];
+      let contentTypes = [];
+      let accepts = ['application/json'];
+      let returnType = ConfigurationApiResult;
+      return this.apiClient.callApi(
+        '/adapters/configurations/{id}', 'GET',
+        pathParams, queryParams, headerParams, formParams, postBody,
+        authNames, contentTypes, accepts, returnType, null
+      );
+    }
+
+    /**
+     * Get configuration by internal or global ID
+     * @param {String} id Internal (UUID) or global (integer) identifier
+     * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/ConfigurationApiResult}
+     */
+    adaptersConfigurationsIdGet(id) {
+      return this.adaptersConfigurationsIdGetWithHttpInfo(id)
+        .then(function(response_and_data) {
+          return response_and_data.data;
+        });
+    }
 
 
     /**
@@ -67,7 +114,7 @@ export default class ConfigurationsApi {
       let formParams = {
       };
 
-      let authNames = ['PrivateToken', 'Identity.Application'];
+      let authNames = ['PrivateToken', 'Cookies'];
       let contentTypes = ['application/json'];
       let accepts = ['application/json'];
       let returnType = [ConfigurationModel];

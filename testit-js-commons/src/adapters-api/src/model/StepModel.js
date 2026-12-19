@@ -53,6 +53,9 @@ class StepModel {
             if (data.hasOwnProperty('workItem')) {
                 obj['workItem'] = ApiClient.convertToType(data['workItem'], SharedStepModel);
             }
+            if (data.hasOwnProperty('steps')) {
+                obj['steps'] = ApiClient.convertToType(data['steps'], [StepModel]);
+            }
             if (data.hasOwnProperty('id')) {
                 obj['id'] = ApiClient.convertToType(data['id'], 'String');
             }
@@ -90,6 +93,16 @@ class StepModel {
         // validate the optional field `workItem`
         if (data['workItem']) { // data not null
           SharedStepModel.validateJSON(data['workItem']);
+        }
+        if (data['steps']) { // data not null
+            // ensure the json data is an array
+            if (!Array.isArray(data['steps'])) {
+                throw new Error("Expected the field `steps` to be an array in the JSON data but got " + data['steps']);
+            }
+            // validate the optional field `steps` (array)
+            for (const item of data['steps']) {
+                StepModel.validateJSON(item);
+            };
         }
         // ensure the json data is a string
         if (data['id'] && !(typeof data['id'] === 'string' || data['id'] instanceof String)) {
@@ -129,6 +142,12 @@ StepModel.RequiredProperties = ["id"];
  * @member {module:model/SharedStepModel} workItem
  */
 StepModel.prototype['workItem'] = undefined;
+
+/**
+ * Filled for auto test cases from the linked autotest
+ * @member {Array.<module:model/StepModel>} steps
+ */
+StepModel.prototype['steps'] = undefined;
 
 /**
  * @member {String} id

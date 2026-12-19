@@ -23,10 +23,11 @@ import AttachmentPutModelAutoTestStepResultsModel from './model/AttachmentPutMod
 import AttachmentUpdateRequest from './model/AttachmentUpdateRequest';
 import AutoTest from './model/AutoTest';
 import AutoTestApiResult from './model/AutoTestApiResult';
-import AutoTestCaseApiModel from './model/AutoTestCaseApiModel';
+import AutoTestCaseModel from './model/AutoTestCaseModel';
 import AutoTestCreateApiModel from './model/AutoTestCreateApiModel';
 import AutoTestFilterApiModel from './model/AutoTestFilterApiModel';
 import AutoTestIdModel from './model/AutoTestIdModel';
+import AutoTestLayerModel from './model/AutoTestLayerModel';
 import AutoTestModel from './model/AutoTestModel';
 import AutoTestResultReasonShort from './model/AutoTestResultReasonShort';
 import AutoTestResultsForTestRunModel from './model/AutoTestResultsForTestRunModel';
@@ -41,6 +42,7 @@ import AutoTestStepResultUpdateRequest from './model/AutoTestStepResultUpdateReq
 import AutoTestUpdateApiModel from './model/AutoTestUpdateApiModel';
 import AutoTestWorkItemIdentifierApiResult from './model/AutoTestWorkItemIdentifierApiResult';
 import AvailableTestResultOutcome from './model/AvailableTestResultOutcome';
+import ConfigurationApiResult from './model/ConfigurationApiResult';
 import ConfigurationFilterModel from './model/ConfigurationFilterModel';
 import ConfigurationModel from './model/ConfigurationModel';
 import ConfigurationShortModel from './model/ConfigurationShortModel';
@@ -71,11 +73,11 @@ import GuidExtractionModel from './model/GuidExtractionModel';
 import ImageResizeType from './model/ImageResizeType';
 import Int32RangeSelectorModel from './model/Int32RangeSelectorModel';
 import Int64RangeSelectorModel from './model/Int64RangeSelectorModel';
-import IterationApiResult from './model/IterationApiResult';
 import IterationModel from './model/IterationModel';
 import LabelApiModel from './model/LabelApiModel';
 import LabelApiResult from './model/LabelApiResult';
 import LabelShortModel from './model/LabelShortModel';
+import LastTestResultApiResult from './model/LastTestResultApiResult';
 import LayerApiModel from './model/LayerApiModel';
 import LayerApiResult from './model/LayerApiResult';
 import LayerSource from './model/LayerSource';
@@ -93,7 +95,6 @@ import ManualRerunTestResultApiModel from './model/ManualRerunTestResultApiModel
 import Operation from './model/Operation';
 import ParameterApiResult from './model/ParameterApiResult';
 import ParameterIterationModel from './model/ParameterIterationModel';
-import ParameterShortApiResult from './model/ParameterShortApiResult';
 import ParameterShortModel from './model/ParameterShortModel';
 import ParametersFilterApiModel from './model/ParametersFilterApiModel';
 import ProblemDetails from './model/ProblemDetails';
@@ -102,6 +103,7 @@ import ProjectAttributesFilterModel from './model/ProjectAttributesFilterModel';
 import ProjectShortestApiResult from './model/ProjectShortestApiResult';
 import ProjectTypeModel from './model/ProjectTypeModel';
 import ProjectsFilterModel from './model/ProjectsFilterModel';
+import RelatedTestCaseApiModel from './model/RelatedTestCaseApiModel';
 import SectionModel from './model/SectionModel';
 import SectionPostModel from './model/SectionPostModel';
 import SectionWithStepsModel from './model/SectionWithStepsModel';
@@ -112,6 +114,16 @@ import StepModel from './model/StepModel';
 import StepPostModel from './model/StepPostModel';
 import StepResultApiModel from './model/StepResultApiModel';
 import TagModel from './model/TagModel';
+import TestPlanAnalyticApiResult from './model/TestPlanAnalyticApiResult';
+import TestPlanApiResult from './model/TestPlanApiResult';
+import TestPlanGroupByStatus from './model/TestPlanGroupByStatus';
+import TestPlanGroupByStatusCode from './model/TestPlanGroupByStatusCode';
+import TestPlanGroupByStatusType from './model/TestPlanGroupByStatusType';
+import TestPlanStatusModel from './model/TestPlanStatusModel';
+import TestPointFilterApiModel from './model/TestPointFilterApiModel';
+import TestPointShortApiResult from './model/TestPointShortApiResult';
+import TestPointStatus from './model/TestPointStatus';
+import TestResultHistoryReportApiResult from './model/TestResultHistoryReportApiResult';
 import TestResultLinkApiResult from './model/TestResultLinkApiResult';
 import TestResultOutcome from './model/TestResultOutcome';
 import TestResultResponse from './model/TestResultResponse';
@@ -127,6 +139,9 @@ import TestStatusModel from './model/TestStatusModel';
 import TestStatusType from './model/TestStatusType';
 import UpdateEmptyTestRunApiModel from './model/UpdateEmptyTestRunApiModel';
 import UpdateLinkApiModel from './model/UpdateLinkApiModel';
+import UpdateStepApiModel from './model/UpdateStepApiModel';
+import UpdateTestPlanApiModel from './model/UpdateTestPlanApiModel';
+import UpdateWorkItemApiModel from './model/UpdateWorkItemApiModel';
 import ValidationProblemDetails from './model/ValidationProblemDetails';
 import WorkItemApiResult from './model/WorkItemApiResult';
 import WorkItemEntityTypeApiModel from './model/WorkItemEntityTypeApiModel';
@@ -139,6 +154,7 @@ import WorkItemPriorityModel from './model/WorkItemPriorityModel';
 import WorkItemSelectApiModel from './model/WorkItemSelectApiModel';
 import WorkItemShortApiResult from './model/WorkItemShortApiResult';
 import WorkItemSourceTypeModel from './model/WorkItemSourceTypeModel';
+import WorkItemState from './model/WorkItemState';
 import WorkItemStateApiModel from './model/WorkItemStateApiModel';
 import WorkItemStates from './model/WorkItemStates';
 import WorkItemTypeModel from './model/WorkItemTypeModel';
@@ -151,9 +167,12 @@ import CustomAttributesApi from './api/CustomAttributesApi';
 import ParametersApi from './api/ParametersApi';
 import ProjectAttributesApi from './api/ProjectAttributesApi';
 import ProjectSectionsApi from './api/ProjectSectionsApi';
+import ProjectTestPlanAttributesApi from './api/ProjectTestPlanAttributesApi';
 import ProjectWorkItemsApi from './api/ProjectWorkItemsApi';
 import ProjectsApi from './api/ProjectsApi';
 import SectionsApi from './api/SectionsApi';
+import TestPlansApi from './api/TestPlansApi';
+import TestPointsApi from './api/TestPointsApi';
 import TestResultsApi from './api/TestResultsApi';
 import TestRunsApi from './api/TestRunsApi';
 import WorkItemsApi from './api/WorkItemsApi';
@@ -259,10 +278,10 @@ export {
     AutoTestApiResult,
 
     /**
-     * The AutoTestCaseApiModel model constructor.
-     * @property {module:model/AutoTestCaseApiModel}
+     * The AutoTestCaseModel model constructor.
+     * @property {module:model/AutoTestCaseModel}
      */
-    AutoTestCaseApiModel,
+    AutoTestCaseModel,
 
     /**
      * The AutoTestCreateApiModel model constructor.
@@ -281,6 +300,12 @@ export {
      * @property {module:model/AutoTestIdModel}
      */
     AutoTestIdModel,
+
+    /**
+     * The AutoTestLayerModel model constructor.
+     * @property {module:model/AutoTestLayerModel}
+     */
+    AutoTestLayerModel,
 
     /**
      * The AutoTestModel model constructor.
@@ -365,6 +390,12 @@ export {
      * @property {module:model/AvailableTestResultOutcome}
      */
     AvailableTestResultOutcome,
+
+    /**
+     * The ConfigurationApiResult model constructor.
+     * @property {module:model/ConfigurationApiResult}
+     */
+    ConfigurationApiResult,
 
     /**
      * The ConfigurationFilterModel model constructor.
@@ -547,12 +578,6 @@ export {
     Int64RangeSelectorModel,
 
     /**
-     * The IterationApiResult model constructor.
-     * @property {module:model/IterationApiResult}
-     */
-    IterationApiResult,
-
-    /**
      * The IterationModel model constructor.
      * @property {module:model/IterationModel}
      */
@@ -575,6 +600,12 @@ export {
      * @property {module:model/LabelShortModel}
      */
     LabelShortModel,
+
+    /**
+     * The LastTestResultApiResult model constructor.
+     * @property {module:model/LastTestResultApiResult}
+     */
+    LastTestResultApiResult,
 
     /**
      * The LayerApiModel model constructor.
@@ -679,12 +710,6 @@ export {
     ParameterIterationModel,
 
     /**
-     * The ParameterShortApiResult model constructor.
-     * @property {module:model/ParameterShortApiResult}
-     */
-    ParameterShortApiResult,
-
-    /**
      * The ParameterShortModel model constructor.
      * @property {module:model/ParameterShortModel}
      */
@@ -731,6 +756,12 @@ export {
      * @property {module:model/ProjectsFilterModel}
      */
     ProjectsFilterModel,
+
+    /**
+     * The RelatedTestCaseApiModel model constructor.
+     * @property {module:model/RelatedTestCaseApiModel}
+     */
+    RelatedTestCaseApiModel,
 
     /**
      * The SectionModel model constructor.
@@ -791,6 +822,66 @@ export {
      * @property {module:model/TagModel}
      */
     TagModel,
+
+    /**
+     * The TestPlanAnalyticApiResult model constructor.
+     * @property {module:model/TestPlanAnalyticApiResult}
+     */
+    TestPlanAnalyticApiResult,
+
+    /**
+     * The TestPlanApiResult model constructor.
+     * @property {module:model/TestPlanApiResult}
+     */
+    TestPlanApiResult,
+
+    /**
+     * The TestPlanGroupByStatus model constructor.
+     * @property {module:model/TestPlanGroupByStatus}
+     */
+    TestPlanGroupByStatus,
+
+    /**
+     * The TestPlanGroupByStatusCode model constructor.
+     * @property {module:model/TestPlanGroupByStatusCode}
+     */
+    TestPlanGroupByStatusCode,
+
+    /**
+     * The TestPlanGroupByStatusType model constructor.
+     * @property {module:model/TestPlanGroupByStatusType}
+     */
+    TestPlanGroupByStatusType,
+
+    /**
+     * The TestPlanStatusModel model constructor.
+     * @property {module:model/TestPlanStatusModel}
+     */
+    TestPlanStatusModel,
+
+    /**
+     * The TestPointFilterApiModel model constructor.
+     * @property {module:model/TestPointFilterApiModel}
+     */
+    TestPointFilterApiModel,
+
+    /**
+     * The TestPointShortApiResult model constructor.
+     * @property {module:model/TestPointShortApiResult}
+     */
+    TestPointShortApiResult,
+
+    /**
+     * The TestPointStatus model constructor.
+     * @property {module:model/TestPointStatus}
+     */
+    TestPointStatus,
+
+    /**
+     * The TestResultHistoryReportApiResult model constructor.
+     * @property {module:model/TestResultHistoryReportApiResult}
+     */
+    TestResultHistoryReportApiResult,
 
     /**
      * The TestResultLinkApiResult model constructor.
@@ -883,6 +974,24 @@ export {
     UpdateLinkApiModel,
 
     /**
+     * The UpdateStepApiModel model constructor.
+     * @property {module:model/UpdateStepApiModel}
+     */
+    UpdateStepApiModel,
+
+    /**
+     * The UpdateTestPlanApiModel model constructor.
+     * @property {module:model/UpdateTestPlanApiModel}
+     */
+    UpdateTestPlanApiModel,
+
+    /**
+     * The UpdateWorkItemApiModel model constructor.
+     * @property {module:model/UpdateWorkItemApiModel}
+     */
+    UpdateWorkItemApiModel,
+
+    /**
      * The ValidationProblemDetails model constructor.
      * @property {module:model/ValidationProblemDetails}
      */
@@ -953,6 +1062,12 @@ export {
      * @property {module:model/WorkItemSourceTypeModel}
      */
     WorkItemSourceTypeModel,
+
+    /**
+     * The WorkItemState model constructor.
+     * @property {module:model/WorkItemState}
+     */
+    WorkItemState,
 
     /**
      * The WorkItemStateApiModel model constructor.
@@ -1027,6 +1142,12 @@ export {
     ProjectSectionsApi,
 
     /**
+    * The ProjectTestPlanAttributesApi service constructor.
+    * @property {module:api/ProjectTestPlanAttributesApi}
+    */
+    ProjectTestPlanAttributesApi,
+
+    /**
     * The ProjectWorkItemsApi service constructor.
     * @property {module:api/ProjectWorkItemsApi}
     */
@@ -1043,6 +1164,18 @@ export {
     * @property {module:api/SectionsApi}
     */
     SectionsApi,
+
+    /**
+    * The TestPlansApi service constructor.
+    * @property {module:api/TestPlansApi}
+    */
+    TestPlansApi,
+
+    /**
+    * The TestPointsApi service constructor.
+    * @property {module:api/TestPointsApi}
+    */
+    TestPointsApi,
 
     /**
     * The TestResultsApi service constructor.

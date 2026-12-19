@@ -27,7 +27,7 @@ class CustomAttributeModel {
      * @param id {String} Unique ID of the attribute.
      * @param type {module:model/CustomAttributeTypesEnum} Type of the attribute.
      * @param options {Array.<module:model/CustomAttributeOptionModel>} Collection of the attribute options.
-     * @param targets {Array.<String>} Collection of the attribute targets.   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
+     * @param targets {Array.<String>} Collection of the attribute targets.      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
      * @param isReadOnly {Boolean} Indicates if the attribute is read-only.
      * @param isDeleted {Boolean} Indicates if the attribute is deleted.
      * @param isSystem {Boolean} Indicates if the attribute is system.
@@ -183,7 +183,7 @@ CustomAttributeModel.prototype['type'] = undefined;
 CustomAttributeModel.prototype['options'] = undefined;
 
 /**
- * Collection of the attribute targets.   Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
+ * Collection of the attribute targets.      Defines where the attribute can be used (e.g., TestCases, AutoTestCases, TestPlans).
  * @member {Array.<String>} targets
  */
 CustomAttributeModel.prototype['targets'] = undefined;
