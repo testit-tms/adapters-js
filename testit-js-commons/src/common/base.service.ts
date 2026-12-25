@@ -30,10 +30,21 @@ export class BaseService {
 
 let tmsRetryEnabled = false;
 
-function enableTmsNetworkRetry(client: { callApi: (...args: unknown[]) => Promise<unknown> }): void {
-  if (tmsRetryEnabled) return;
+function enableTmsNetworkRetry(client: { callApi?: (...args: unknown[]) => Promise<unknown> }): void {
+  if (tmsRetryEnabled || typeof client.callApi !== "function") return;
   tmsRetryEnabled = true;
   const original = client.callApi.bind(client);
-  client.callApi = (...args: unknown[]) =>
-    withHttpRetry(() => original(...args), { maxAttempts: 15, label: String(args[0] ?? "tms") });
+  client.callApi = (...args: unknown[]) => {
+    // Multipart bodies are streams; retrying the same callApi args reuses a consumed ReadStream.
+    // Attachment uploads already retry at AttachmentsService with a fresh stream.
+    if (isMultipartCall(args)) {
+      return original(...args);
+    }
+    return withHttpRetry(() => original(...args), { maxAttempts: 15, label: String(args[0] ?? "tms") });
+  };
+}
+
+function isMultipartCall(args: unknown[]): boolean {
+  const contentTypes = args[8];
+  return Array.isArray(contentTypes) && contentTypes.some((type) => String(type).includes("multipart"));
 }
