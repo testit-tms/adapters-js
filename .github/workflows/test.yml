@@ -130,7 +130,7 @@ jobs:
           repository: testit-tms/api-validator-dotnet
           token: ${{ env.GITHUB_PAT }}
           path: api-validator-dotnet
-          ref: feat/TMS-42677
+          ref: main
       - name: Checkout js-examples
         uses: actions/checkout@v6
         with:

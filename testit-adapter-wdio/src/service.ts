@@ -13,6 +13,7 @@ import {
   type Metadata,
 } from "testit-js-commons";
 import { captureArtifacts } from "./artifacts";
+import { startDriverKeepAlive } from "./sessionKeepAlive";
 import {
   resetFrameworkSteps,
   snapshotFrameworkSteps,
@@ -111,93 +112,100 @@ export default class TestitWdioService {
       return;
     }
 
-    const passed = Boolean(result?.passed);
-    if (!passed) {
-      await this.captureAndAttach(context);
-    }
-
-    const framework = snapshotFrameworkSteps();
-    resetFrameworkSteps();
-    const appium = this.options.includeAppiumSteps
-      ? this.listener.snapshotSteps()
-      : { steps: [], stepResults: [] };
-    this.listener.resetSteps();
-
-    const steps = framework.steps.map((fw, i) => {
-      const child = appium.steps[i];
-      return {
-        ...fw,
-        steps: child
-          ? [{ ...child, steps: [...(child.steps || [])] }]
-          : [...(fw.steps || [])],
-      };
-    });
-    const stepResults = framework.stepResults.map((fw, i) => {
-      const child = appium.stepResults[i];
-      return {
-        ...fw,
-        steps: child
-          ? [{ ...child, steps: [...(child.steps || [])] }]
-          : [...(fw.steps || [])],
-      };
-    });
-
-    const title = test.title ?? "unknown";
-    const externalId = context?.externalId ?? title;
-    const outcome = passed ? "Passed" : "Failed";
-    const duration = result?.duration ?? 0;
-
-    const autotestPost: AutotestPost = {
-      externalId,
-      name: context?.displayName ?? title,
-      description: context?.description,
-      title: context?.title,
-      links: context?.links,
-      labels: context?.labels?.map((label) => ({ name: label })),
-      layer: context?.layer,
-      namespace: context?.namespace ?? resolveNamespace(test.file),
-      classname: context?.classname ?? resolveClassName(test.file),
-      steps,
-      setup: [],
-      teardown: [],
-      workItemIds: this.resolveWorkItemIds(context),
-      externalKey: title,
-    };
-
-    const testRunResult: AutotestResult = {
-      autoTestExternalId: externalId,
-      outcome,
-      startedOn: new Date(Date.now() - duration),
-      completedOn: new Date(),
-      duration,
-      stepResults,
-      setupResults: [],
-      teardownResults: [],
-      attachments: [...this.currentTestAttachments],
-      links: [...(this.additions.links ?? [])],
-      message: result?.error?.message
-        ? [...(this.additions.messages ?? []), result.error.message].join("\n")
-        : (this.additions.messages ?? []).join("\n"),
-      traces: result?.error?.stack,
-      parameters: context?.parameters,
-      properties: context?.properties,
-    };
-
+    const stopKeepAlive = startDriverKeepAlive(
+      (global as { browser?: DriverLike }).browser
+    );
     try {
-      await this.strategy.loadAutotest(autotestPost, outcome);
-      if (this.importRealtime) {
-        await this.strategy.loadTestRun([testRunResult]);
-      } else {
-        this.pendingResults.push(testRunResult);
+      const passed = Boolean(result?.passed);
+      if (!passed) {
+        await this.captureAndAttach(context);
       }
-    } catch (err: unknown) {
-      const body = (err as { body?: unknown })?.body ?? err;
-      logger.log("Error loading autotest/result. \n", body);
-    }
 
-    this.additions.clear();
-    this.clearContext(context);
-    this.currentTestAttachments = [];
+      const framework = snapshotFrameworkSteps();
+      resetFrameworkSteps();
+      const appium = this.options.includeAppiumSteps
+        ? this.listener.snapshotSteps()
+        : { steps: [], stepResults: [] };
+      this.listener.resetSteps();
+
+      const steps = framework.steps.map((fw, i) => {
+        const child = appium.steps[i];
+        return {
+          ...fw,
+          steps: child
+            ? [{ ...child, steps: [...(child.steps || [])] }]
+            : [...(fw.steps || [])],
+        };
+      });
+      const stepResults = framework.stepResults.map((fw, i) => {
+        const child = appium.stepResults[i];
+        return {
+          ...fw,
+          steps: child
+            ? [{ ...child, steps: [...(child.steps || [])] }]
+            : [...(fw.steps || [])],
+        };
+      });
+
+      const title = test.title ?? "unknown";
+      const externalId = context?.externalId ?? title;
+      const outcome = passed ? "Passed" : "Failed";
+      const duration = result?.duration ?? 0;
+
+      const autotestPost: AutotestPost = {
+        externalId,
+        name: context?.displayName ?? title,
+        description: context?.description,
+        title: context?.title,
+        links: context?.links,
+        labels: context?.labels?.map((label) => ({ name: label })),
+        layer: context?.layer,
+        namespace: context?.namespace ?? resolveNamespace(test.file),
+        classname: context?.classname ?? resolveClassName(test.file),
+        steps,
+        setup: [],
+        teardown: [],
+        workItemIds: this.resolveWorkItemIds(context),
+        externalKey: title,
+      };
+
+      const testRunResult: AutotestResult = {
+        autoTestExternalId: externalId,
+        outcome,
+        startedOn: new Date(Date.now() - duration),
+        completedOn: new Date(),
+        duration,
+        stepResults,
+        setupResults: [],
+        teardownResults: [],
+        attachments: [...this.currentTestAttachments],
+        links: [...(this.additions.links ?? [])],
+        message: result?.error?.message
+          ? [...(this.additions.messages ?? []), result.error.message].join("\n")
+          : (this.additions.messages ?? []).join("\n"),
+        traces: result?.error?.stack,
+        parameters: context?.parameters,
+        properties: context?.properties,
+      };
+
+      try {
+        await this.strategy.loadAutotest(autotestPost, outcome);
+        if (this.importRealtime) {
+          await this.strategy.loadTestRun([testRunResult]);
+        } else {
+          this.pendingResults.push(testRunResult);
+        }
+      } catch (err: unknown) {
+        const body = (err as { body?: unknown })?.body ?? err;
+        logger.log("Error loading autotest/result. \n", body);
+      }
+
+      this.additions.clear();
+      this.clearContext(context);
+      this.currentTestAttachments = [];
+    } finally {
+      stopKeepAlive();
+    }
   }
 
   async after(): Promise<void> {
