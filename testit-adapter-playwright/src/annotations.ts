@@ -116,7 +116,7 @@ function parseJson<T>(raw: string): T | undefined {
  * Unknown / non-testit types are ignored.
  */
 export function metadataFromAnnotations(
-  anns: readonly TestAnnotation[] | undefined | null,
+  anns: readonly { type: string; description?: string }[] | undefined | null,
 ): MetadataMessage {
   if (!anns?.length) {
     return {};
