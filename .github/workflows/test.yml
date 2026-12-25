@@ -2,6 +2,7 @@ name: Test
 run-name: "#${{ github.run_number }} test by ${{ github.triggering_actor }}"
 on:
   pull_request:
+    types: [opened, labeled, unlabeled, synchronize, reopened]
     paths:
       - "testit-js-commons/**"
       - "testit-adapter-codecept/**"
