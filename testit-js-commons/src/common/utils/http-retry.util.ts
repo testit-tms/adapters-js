@@ -93,13 +93,14 @@ export function isRetryableHttpError(err: unknown): boolean {
     return true;
   }
 
-  return false;
+  const message = err instanceof Error ? err.message : "";
+  return /ECONNRESET|ETIMEDOUT|socket hang up|network|ECONNREFUSED/i.test(message);
 }
 
 export async function withHttpRetry<T>(fn: () => Promise<T>, options: HttpRetryOptions = {}): Promise<T> {
-  const maxAttempts = options.maxAttempts ?? 3;
+  const maxAttempts = options.maxAttempts ?? 1;
   const delayMs = options.delayMs ?? 1000;
-  const backoff = options.backoff ?? false;
+  const backoff = options.backoff ?? true;
   const label = options.label ?? "http";
 
   let last: unknown;
@@ -120,8 +121,8 @@ export async function withHttpRetry<T>(fn: () => Promise<T>, options: HttpRetryO
         }
         throw e;
       }
-      const waitMs = backoff ? delayMs * attempt : delayMs;
-      logger.debug(`[http-retry] ${label} attempt ${attempt}/${maxAttempts} failed, retry in ${waitMs}ms`, {
+      const waitMs = backoff ? Math.min(delayMs * (attempt === 1 ? 1 : attempt === 2 ? 2 : 4), 4000) : delayMs;
+      logger.warn(`[http-retry] ${label} attempt ${attempt}/${maxAttempts} failed, retry in ${waitMs}ms`, {
         status: getHttpStatus(unwrapHttpError(e) ?? {}),
         code: getNetworkErrorCode(unwrapHttpError(e) ?? {}),
       });

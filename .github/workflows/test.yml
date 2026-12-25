@@ -2,6 +2,7 @@ name: Test
 run-name: "#${{ github.run_number }} test by ${{ github.triggering_actor }}"
 on:
   pull_request:
+    types: [opened, labeled, unlabeled, synchronize, reopened]
     paths:
       - "testit-js-commons/**"
       - "testit-adapter-codecept/**"
@@ -29,6 +30,7 @@ env:
   TMS_TOKEN: ${{ secrets.TESTIT_PRIVATE_TOKEN }}
   TMS_URL: ${{ secrets.TESTIT_URL }}
   LOG_LEVEL: debug
+  GITHUB_TOKEN: ${{ github.token }}
 
 concurrency:
   group: e2e-${{ github.repository }}-pr-${{ github.event.pull_request.number || github.run_id }}
@@ -128,7 +130,7 @@ jobs:
           repository: testit-tms/api-validator-dotnet
           token: ${{ env.GITHUB_PAT }}
           path: api-validator-dotnet
-          ref: feat/TMS-42677
+          ref: main
       - name: Checkout js-examples
         uses: actions/checkout@v6
         with:
@@ -266,7 +268,9 @@ jobs:
           chmod +x ./scripts/get_sync_storage.sh
           chmod +x ./scripts/wait_sync_storage_health.sh
 
-          export SYNC_STORAGE_VERSION=$(grep -o 'VERSION = "[^"]*"' testit-js-commons/src/services/syncstorage/syncstorage.runner.ts | cut -d'"' -f2)
+          FLOOR=$(grep -o 'VERSION = "[^"]*"' testit-js-commons/src/services/syncstorage/syncstorage.runner.ts | cut -d'"' -f2)
+          export SYNC_STORAGE_VERSION=$(bash .github/scripts/resolve-sync-storage-version.sh "$FLOOR" | tr -d '\r' | tail -n1)
+          echo "Sync Storage floor=$FLOOR resolved=$SYNC_STORAGE_VERSION"
          
 
           cd js-examples/${{ matrix.project_name }}
@@ -316,7 +320,9 @@ jobs:
           chmod +x ./scripts/get_sync_storage.sh
           chmod +x ./scripts/wait_sync_storage_health.sh
 
-          export SYNC_STORAGE_VERSION=$(grep -o 'VERSION = "[^"]*"' testit-js-commons/src/services/syncstorage/syncstorage.runner.ts | cut -d'"' -f2)
+          FLOOR=$(grep -o 'VERSION = "[^"]*"' testit-js-commons/src/services/syncstorage/syncstorage.runner.ts | cut -d'"' -f2)
+          export SYNC_STORAGE_VERSION=$(bash .github/scripts/resolve-sync-storage-version.sh "$FLOOR" | tr -d '\r' | tail -n1)
+          echo "Sync Storage floor=$FLOOR resolved=$SYNC_STORAGE_VERSION"
          
 
           cd js-examples/${{ matrix.project_name }}
@@ -390,7 +396,9 @@ jobs:
 
           chmod +x ./scripts/get_sync_storage.sh
           chmod +x ./scripts/wait_sync_storage_health.sh
-          export SYNC_STORAGE_VERSION=$(grep -o 'VERSION = "[^"]*"' testit-js-commons/src/services/syncstorage/syncstorage.runner.ts | cut -d'"' -f2)
+          FLOOR=$(grep -o 'VERSION = "[^"]*"' testit-js-commons/src/services/syncstorage/syncstorage.runner.ts | cut -d'"' -f2)
+          export SYNC_STORAGE_VERSION=$(bash .github/scripts/resolve-sync-storage-version.sh "$FLOOR" | tr -d '\r' | tail -n1)
+          echo "Sync Storage floor=$FLOOR resolved=$SYNC_STORAGE_VERSION"
 
           cd js-examples/${{ matrix.project_name }}
 
@@ -445,7 +453,9 @@ jobs:
 
           chmod +x ./scripts/get_sync_storage.sh
           chmod +x ./scripts/wait_sync_storage_health.sh
-          export SYNC_STORAGE_VERSION=$(grep -o 'VERSION = "[^"]*"' testit-js-commons/src/services/syncstorage/syncstorage.runner.ts | cut -d'"' -f2)
+          FLOOR=$(grep -o 'VERSION = "[^"]*"' testit-js-commons/src/services/syncstorage/syncstorage.runner.ts | cut -d'"' -f2)
+          export SYNC_STORAGE_VERSION=$(bash .github/scripts/resolve-sync-storage-version.sh "$FLOOR" | tr -d '\r' | tail -n1)
+          echo "Sync Storage floor=$FLOOR resolved=$SYNC_STORAGE_VERSION"
 
           cd js-examples/${{ matrix.project_name }}
 

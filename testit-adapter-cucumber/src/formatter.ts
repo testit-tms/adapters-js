@@ -13,7 +13,7 @@ import {
 } from "@cucumber/messages";
 import { IStorage, IFormatter } from "./types";
 import { Storage } from "./storage";
-import { parseTags } from "./utils";
+import { isAutotestSelectedForRun } from "./utils";
 import { logger } from "testit-js-commons";
 
 
@@ -70,22 +70,14 @@ export default class TestItFormatter extends Formatter implements IFormatter {
       return;
     }
     if (envelope.pickle) {
-      const resolvedAutotests = await this.strategy.testsInRun;
-
-      if (resolvedAutotests !== undefined) {
-        this.onPickle(envelope.pickle);
-        const pickleExternalId = this.storage.resolvePickleExternalId(envelope.pickle);
-
-        for (const resolvedExternalId of resolvedAutotests) {
-          if (resolvedExternalId === pickleExternalId) {
-            return;
-          }
-        }
-        return;
-      } else {
-        this.onPickle(envelope.pickle);
+      const testsInRun = await this.strategy.testsInRun;
+      const externalId = this.storage.resolvePickleExternalId(envelope.pickle);
+      if (!isAutotestSelectedForRun(externalId, testsInRun)) {
+        logger.debug("[cucumber] mode0 skip pickle", { externalId });
         return;
       }
+      this.onPickle(envelope.pickle);
+      return;
     }
     if (envelope.testCase) {
       this.onTestCase(envelope.testCase);
@@ -160,9 +152,17 @@ export default class TestItFormatter extends Formatter implements IFormatter {
         const results = this.storage.getTestRunResults();
         const autotests = this.storage.getAutotests();
 
+        const testsInRun = await this.strategy.testsInRun;
+        const selectedAutotests = autotests.filter((autotest) =>
+          isAutotestSelectedForRun(autotest.externalId, testsInRun),
+        );
+        const selectedResults = results.filter((result) =>
+          isAutotestSelectedForRun(result.autoTestExternalId, testsInRun),
+        );
+
         await Promise.allSettled(
-          autotests.map((autotestPost) => {
-            const result = results.find((r) => r.autoTestExternalId === autotestPost.externalId);
+          selectedAutotests.map((autotestPost) => {
+            const result = selectedResults.find((r) => r.autoTestExternalId === autotestPost.externalId);
 
             if (result !== undefined) {
               return this.strategy.loadAutotest(autotestPost, result.outcome).catch((err) => {
@@ -173,7 +173,7 @@ export default class TestItFormatter extends Formatter implements IFormatter {
           }),
         );
 
-        await this.strategy.loadTestRun(results).catch((err) => {
+        await this.strategy.loadTestRun(selectedResults).catch((err) => {
           logger.error("Cucumber loadTestRun failed:", (err as any)?.body ?? (err as any)?.error ?? err);
         });
       }
@@ -255,6 +255,11 @@ export default class TestItFormatter extends Formatter implements IFormatter {
 
     this.sentTestCaseStartedIds.add(testCaseStartedId);
     const { autotest, result } = payload;
+    const testsInRun = await this.strategy.testsInRun;
+    if (!isAutotestSelectedForRun(autotest.externalId, testsInRun)) {
+      logger.debug("[cucumber] mode0 skip publish", { externalId: autotest.externalId });
+      return;
+    }
     logger.debug("[cucumber] realtime send", {
       testCaseStartedId,
       externalId: autotest.externalId,

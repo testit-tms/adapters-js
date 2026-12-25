@@ -2,6 +2,14 @@ import { Link, Outcome, logger } from "testit-js-commons";
 import { Tag } from "@cucumber/messages";
 import { ParsedTags, tags, TagType } from "./types";
 
+/** Mode 0: undefined testsInRun means no filter; otherwise keep only listed ids. */
+export function isAutotestSelectedForRun(
+  externalId: string,
+  testsInRun: string[] | undefined,
+): boolean {
+  return testsInRun === undefined || testsInRun.includes(externalId);
+}
+
 export function getTagType(tag: string): TagType {
   if (new RegExp(`^@${tags.externalId}=.+$`).test(tag)) {
     return TagType.ExternalId;

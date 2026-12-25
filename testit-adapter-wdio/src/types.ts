@@ -14,4 +14,5 @@ export interface DriverLike {
   takeScreenshot?: () => Promise<string>;
   getPageSource?: () => Promise<string>;
   getLogs?: (logType: string) => Promise<unknown[]>;
+  getUrl?: () => Promise<string>;
 }
