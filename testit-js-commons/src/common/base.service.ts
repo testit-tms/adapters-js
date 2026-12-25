@@ -1,4 +1,5 @@
 import { AdapterConfig } from "./types";
+import { withHttpRetry } from "./utils/http-retry.util";
 
 // Generated adapters-api client is bundled into lib/adapters-api/dist during build.
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -13,6 +14,7 @@ export class BaseService {
     if (!config.projectId) throw new Error("Project id is not defined");
 
     const defaultClient = AdaptersApi.ApiClient.instance;
+    enableTmsNetworkRetry(defaultClient);
     defaultClient.basePath = config.url;
     // @ts-ignore
     const auth = defaultClient.authentications["PrivateToken"];
@@ -24,4 +26,14 @@ export class BaseService {
       defaultClient.rejectUnauthorized = config.certValidation;
     }
   }
+}
+
+let tmsRetryEnabled = false;
+
+function enableTmsNetworkRetry(client: { callApi: (...args: unknown[]) => Promise<unknown> }): void {
+  if (tmsRetryEnabled) return;
+  tmsRetryEnabled = true;
+  const original = client.callApi.bind(client);
+  client.callApi = (...args: unknown[]) =>
+    withHttpRetry(() => original(...args), { maxAttempts: 15, label: String(args[0] ?? "tms") });
 }
