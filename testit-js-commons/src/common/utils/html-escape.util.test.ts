@@ -15,13 +15,13 @@ describe('HtmlEscapeUtils', () => {
 
     it('should not escape already escaped characters', () => {
       const input = 'Already \\<escaped\\> tags';
-      const expected = 'Already \\&lt;escaped\\&gt; tags';
+      const expected = 'Already \\<escaped\\> tags';
       expect(escapeHtmlTags(input)).toBe(expected);
     });
 
     it('should handle mixed escaped and unescaped characters', () => {
       const input = 'Mixed \\<escaped\\> and <unescaped> tags';
-      const expected = 'Mixed \\&lt;escaped\\&gt; and &lt;unescaped&gt; tags';
+      const expected = 'Mixed \\<escaped\\> and &lt;unescaped&gt; tags';
       expect(escapeHtmlTags(input)).toBe(expected);
     });
 
@@ -54,7 +54,7 @@ describe('HtmlEscapeUtils', () => {
 
     it('should escape only when HTML tags are present', () => {
       const input = 'Price < $100 and <script>alert("test")</script>';
-      const expected = 'Price &lt; $100 and &lt;script&gt;alert("test")&lt;/script&gt;';
+      const expected = 'Price < $100 and &lt;script&gt;alert("test")&lt;/script&gt;';
       expect(escapeHtmlTags(input)).toBe(expected);
     });
 
@@ -79,6 +79,12 @@ describe('HtmlEscapeUtils', () => {
     it('should leave numeric comparisons unchanged', () => {
       const input = 'Expected <5> values';
       expect(escapeHtmlTags(input)).toBe(input);
+    });
+
+    it('should preserve surrounding text and Python traceback tokens', () => {
+      const input = 'in <module>: value < 10 and <b>bold</b> and value > 1';
+      const expected = 'in <module>: value < 10 and &lt;b&gt;bold&lt;/b&gt; and value > 1';
+      expect(escapeHtmlTags(input)).toBe(expected);
     });
 
     it('should not process malformed tags without proper structure', () => {
