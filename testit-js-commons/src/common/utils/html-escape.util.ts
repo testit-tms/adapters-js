@@ -1,13 +1,13 @@
 const NO_ESCAPE_HTML_ENV_VAR = 'NO_ESCAPE_HTML';
 
 // Regex pattern to detect HTML tags
-const HTML_TAG_PATTERN = /<\S.*?(?:>|\/>)/;
+const HTML_TAG_PATTERN = /<[a-zA-Z!\/][^<>"']*(?:"[^"]*"[^<>"']*|'[^']*'[^<>"']*)*>/;
 
 const NO_ESCAPE_KEYS = new Set(['externalId', 'autoTestExternalId']);
 
 // Regex patterns to escape only non-escaped characters
-const LESS_THAN_PATTERN = /</;
-const GREATER_THAN_PATTERN = />/;
+const LESS_THAN_PATTERN = /</g;
+const GREATER_THAN_PATTERN = />/g;
 
 /**
  * Escapes HTML tags to prevent XSS attacks.
