@@ -1,36 +1,20 @@
 const NO_ESCAPE_HTML_ENV_VAR = 'NO_ESCAPE_HTML';
 
-// Regex pattern to detect HTML tags
-const HTML_TAG_PATTERN = /<[a-zA-Z!\/][^<>"']*(?:"[^"]*"[^<>"']*|'[^']*'[^<>"']*)*>/;
+// Match HTML tags without treating common Python traceback tokens as markup.
+const HTML_TAG_PATTERN = /<\/?(?!(?:module|lambda|listcomp|genexpr|setcomp|dictcomp|stdin|string)\b)[a-zA-Z][a-zA-Z0-9:_-]*(?:\s+[a-zA-Z_:][-a-zA-Z0-9_:.]*(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*\s*\/?>/gi;
 
 const NO_ESCAPE_KEYS = new Set(['externalId', 'autoTestExternalId']);
 
-// Regex patterns to escape only non-escaped characters
-const LESS_THAN_PATTERN = /</g;
-const GREATER_THAN_PATTERN = />/g;
-
 /**
  * Escapes HTML tags to prevent XSS attacks.
- * First checks if the string contains HTML tags using regex pattern.
- * Only performs escaping if HTML tags are detected.
- * Escapes all < as \< and > as \> only if they are not already escaped.
- * Uses regex with negative lookbehind to avoid double escaping.
+ * Escapes matched tags while preserving surrounding text.
  */
 export function escapeHtmlTags(text: string | null | undefined): string | null | undefined {
   if (text == null) {
     return text;
   }
 
-  // First check if the string contains HTML tags
-  if (!HTML_TAG_PATTERN.test(text)) {
-    return text; // No HTML tags found, return original string
-  }
-
-  // Use regex with negative lookbehind to escape only non-escaped characters
-  let result = text.replace(LESS_THAN_PATTERN, '&lt;');
-  result = result.replace(GREATER_THAN_PATTERN, '&gt;');
-
-  return result;
+  return text.replace(HTML_TAG_PATTERN, tag => tag.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
 }
 
 /**
