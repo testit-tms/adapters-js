@@ -1,4 +1,5 @@
 import { ConfigComposer } from "./config.helper";
+import { Utils } from "../../common/utils/utils";
 
 describe("ConfigComposer sync-storage defaults", () => {
   const env = process.env;
@@ -9,6 +10,7 @@ describe("ConfigComposer sync-storage defaults", () => {
     delete process.env.TMS_SYNC_STORAGE_ENABLED;
     delete process.env.TMS_SYNC_STORAGE_PORT;
     delete process.env.TMS_IMPORT_REALTIME;
+    delete process.env.TMS_CONFIG_FILE;
   });
 
   afterAll(() => {
@@ -75,5 +77,36 @@ describe("ConfigComposer sync-storage defaults", () => {
     );
 
     expect(config.importRealtime).toBe(true);
+  });
+
+  it("should remove trailing slashes from URLs in env and file configs", () => {
+    const composer = new ConfigComposer();
+    const base = {
+      url: "http://localhost:8080///",
+      privateToken: "token",
+      projectId: "11111111-1111-1111-1111-111111111111",
+      configurationId: "22222222-2222-2222-2222-222222222222",
+      testRunId: "33333333-3333-3333-3333-333333333333",
+    };
+
+    expect(composer.merge({ TMS_URL: "http://localhost:8080/" }, base).url).toBe("http://localhost:8080");
+    expect(composer.mergeAll({ ...base, url: "http://localhost:8080///" }).url).toBe("http://localhost:8080");
+  });
+
+  it("should fail with the config filename and JSON parse error", () => {
+    process.env.TMS_CONFIG_FILE = "invalid-config.json";
+    const readFile = jest.spyOn(Utils, "readFile").mockReturnValue('{"url":,}');
+    const consoleError = jest.spyOn(console, "error").mockImplementation();
+
+    expect(() => new ConfigComposer().compose()).toThrow(
+      'Failed to parse configuration file "invalid-config.json":'
+    );
+    expect(consoleError).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.stringContaining('Failed to parse configuration file "invalid-config.json":')
+    );
+
+    readFile.mockRestore();
+    consoleError.mockRestore();
   });
 });

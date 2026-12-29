@@ -1,5 +1,6 @@
 import * as dotenv from "dotenv";
-import { Utils, AdapterConfig, EnvironmentOptions, AdapterMode, Link } from "../../common";
+import { Utils } from "../../common/utils/utils";
+import { AdapterConfig, EnvironmentOptions, AdapterMode, Link } from "../../common/types";
 import { IConfigComposer } from "./config.type";
 import { parseTestRunLinks, parseTestRunTags } from "./test-run-metadata.util";
 import logger from "../../logger";
@@ -11,11 +12,20 @@ export class ConfigComposer implements IConfigComposer {
     const processEnvironment: Partial<EnvironmentOptions> = parseProcessEnvConfig();
     const dotEnvironment: Partial<EnvironmentOptions> | undefined = parseDotEnvConfig();
     const environment: Partial<EnvironmentOptions> = this.mergeEnv(dotEnvironment, processEnvironment);
-    const content: string = Utils.readFile(dotEnvironment?.TMS_CONFIG_FILE ?? processEnvironment.TMS_CONFIG_FILE ?? DEFAULT_CONFIG_FILE);
+    const configPath = dotEnvironment?.TMS_CONFIG_FILE ?? processEnvironment.TMS_CONFIG_FILE ?? DEFAULT_CONFIG_FILE;
+    const content: string = Utils.readFile(configPath);
     let config: AdapterConfig;
 
     if (content !== "") {
-      const fileConfig: AdapterConfig = JSON.parse(content);
+      let fileConfig: AdapterConfig;
+      try {
+        fileConfig = JSON.parse(content);
+      } catch (error) {
+        const detail = error instanceof Error ? error.message : String(error);
+        const message = `Failed to parse configuration file "${configPath}": ${detail}`;
+        logger.error(message);
+        throw new Error(message);
+      }
 
       if (fileConfig.privateToken) {
         logger.warn(`
@@ -45,7 +55,7 @@ export class ConfigComposer implements IConfigComposer {
 
   public mergeAll(file: AdapterConfig, env?: Partial<EnvironmentOptions>, base?: Partial<AdapterConfig>): AdapterConfig {
     return {
-      url: this.resolveAllProperties(file.url, env?.TMS_URL, base?.url),
+      url: normalizeUrl(this.resolveAllProperties(file.url, env?.TMS_URL, base?.url)),
       projectId: this.resolveAllProperties(file.projectId, env?.TMS_PROJECT_ID, base?.projectId),
       testRunId: this.resolveAllProperties(file.testRunId, env?.TMS_TEST_RUN_ID, base?.testRunId),
       testRunName: this.resolveAllProperties(file.testRunName, env?.TMS_TEST_RUN_NAME, base?.testRunName) == "" ? undefined : this.resolveAllProperties(file.testRunName, env?.TMS_TEST_RUN_NAME, base?.testRunName),
@@ -65,7 +75,7 @@ export class ConfigComposer implements IConfigComposer {
 
   public merge(env?: Partial<EnvironmentOptions>, base?: Partial<AdapterConfig>): AdapterConfig {
     return {
-      url: this.resolveProperties(env?.TMS_URL, base?.url),
+      url: normalizeUrl(this.resolveProperties(env?.TMS_URL, base?.url)),
       projectId: this.resolveProperties(env?.TMS_PROJECT_ID, base?.projectId),
       testRunId: this.resolveProperties(env?.TMS_TEST_RUN_ID, base?.testRunId),
       testRunName: this.resolveProperties(env?.TMS_TEST_RUN_NAME, base?.testRunName) == "" ? undefined : this.resolveProperties(env?.TMS_TEST_RUN_NAME, base?.testRunName),
@@ -189,6 +199,10 @@ export class ConfigComposer implements IConfigComposer {
       }
     }
   }
+}
+
+function normalizeUrl(url: string): string {
+  return url.replace(/\/+$/, "");
 }
 
 function parseDotEnvConfig(): Partial<EnvironmentOptions> | undefined {

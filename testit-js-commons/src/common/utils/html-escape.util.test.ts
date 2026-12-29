@@ -9,19 +9,19 @@ describe('HtmlEscapeUtils', () => {
   describe('escapeHtmlTags', () => {
     it('should escape < and > characters', () => {
       const input = 'Hello <script>alert("XSS")</script> world';
-      const expected = 'Hello &lt;script&gt;alert("XSS")</script> world';
+      const expected = 'Hello &lt;script&gt;alert("XSS")&lt;/script&gt; world';
       expect(escapeHtmlTags(input)).toBe(expected);
     });
 
     it('should not escape already escaped characters', () => {
       const input = 'Already \\<escaped\\> tags';
-      const expected = 'Already \\&lt;escaped\\&gt; tags';
+      const expected = 'Already \\<escaped\\> tags';
       expect(escapeHtmlTags(input)).toBe(expected);
     });
 
     it('should handle mixed escaped and unescaped characters', () => {
       const input = 'Mixed \\<escaped\\> and <unescaped> tags';
-      const expected = 'Mixed \\&lt;escaped\\&gt; and <unescaped> tags';
+      const expected = 'Mixed \\<escaped\\> and &lt;unescaped&gt; tags';
       expect(escapeHtmlTags(input)).toBe(expected);
     });
 
@@ -54,7 +54,7 @@ describe('HtmlEscapeUtils', () => {
 
     it('should escape only when HTML tags are present', () => {
       const input = 'Price < $100 and <script>alert("test")</script>';
-      const expected = 'Price &lt; $100 and <script&gt;alert("test")</script>';
+      const expected = 'Price < $100 and &lt;script&gt;alert("test")&lt;/script&gt;';
       expect(escapeHtmlTags(input)).toBe(expected);
     });
 
@@ -66,7 +66,24 @@ describe('HtmlEscapeUtils', () => {
 
     it('should detect tags with attributes', () => {
       const input = 'Link: <a href="http://example.com">click here</a>';
-      const expected = 'Link: &lt;a href="http://example.com"&gt;click here</a>';
+      const expected = 'Link: &lt;a href="http://example.com"&gt;click here&lt;/a&gt;';
+      expect(escapeHtmlTags(input)).toBe(expected);
+    });
+
+    it('should escape tags with quoted attributes containing angle brackets', () => {
+      const input = `<a title="first > value" data-label='second > value'>link</a>`;
+      const expected = `&lt;a title="first &gt; value" data-label='second &gt; value'&gt;link&lt;/a&gt;`;
+      expect(escapeHtmlTags(input)).toBe(expected);
+    });
+
+    it('should leave numeric comparisons unchanged', () => {
+      const input = 'Expected <5> values';
+      expect(escapeHtmlTags(input)).toBe(input);
+    });
+
+    it('should preserve surrounding text and Python traceback tokens', () => {
+      const input = 'in <module>: value < 10 and <b>bold</b> and value > 1';
+      const expected = 'in <module>: value < 10 and &lt;b&gt;bold&lt;/b&gt; and value > 1';
       expect(escapeHtmlTags(input)).toBe(expected);
     });
 
@@ -102,7 +119,7 @@ describe('HtmlEscapeUtils', () => {
 
       expect(result.externalId).toBe('<test>');
       expect(result.autoTestExternalId).toBe('<auto>');
-      expect(result.name).toBe('Name &lt;b&gt;bold</b>');
+      expect(result.name).toBe('Name &lt;b&gt;bold&lt;/b&gt;');
     });
 
     it('should handle nested objects', () => {
@@ -300,7 +317,7 @@ describe('HtmlEscapeUtils', () => {
       const result = escapeHtmlInObject(mixedContent);
       
       expect(result.safeText).toBe('Price: 10 < 20'); // No escaping
-      expect(result.htmlContent).toBe('Click &lt;button&gt;here</button>'); // Escaped
+      expect(result.htmlContent).toBe('Click &lt;button&gt;here&lt;/button&gt;'); // Escaped
       expect(result.mathExpression).toBe('Result: x > 5'); // No escaping
     });
   });
